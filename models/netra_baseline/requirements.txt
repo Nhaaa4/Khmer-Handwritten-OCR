@@ -1,0 +1,4 @@
+# extra dependencies for models/netra_baseline
+torch
+safetensors
+huggingface_hub   # only to download the weights

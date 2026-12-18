@@ -1,0 +1,6 @@
+{
+ "selected": "svtrv2_pretrained_finetune",
+ "criterion": "min validation CER",
+ "val_cer": 0.08651439299123904,
+ "epoch": 76
+}

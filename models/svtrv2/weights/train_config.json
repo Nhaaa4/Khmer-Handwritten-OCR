@@ -1,0 +1,52 @@
+{
+ "experiment": "svtrv2_pretrained_finetune",
+ "init": "pretrained",
+ "epochs": 80,
+ "patience": 15,
+ "min_delta": 0.0001,
+ "lr": {
+  "head": 0.001,
+  "neck": 0.0003,
+  "enc_stage3": 0.0002,
+  "enc_stage2": 0.00015,
+  "enc_stem_stage1": 0.0001
+ },
+ "unfreeze_epoch": {
+  "head": 0,
+  "neck": 0,
+  "enc_stage3": 3,
+  "enc_stage2": 6,
+  "enc_stem_stage1": 9
+ },
+ "warmup_epochs": 1.0,
+ "rewarm_epochs": 1.0,
+ "min_lr_ratio": 0.02,
+ "weight_decay": 0.05,
+ "betas": [
+  0.9,
+  0.999
+ ],
+ "grad_clip": 5.0,
+ "amp": true,
+ "batch_max": 32,
+ "pixel_budget": 589824,
+ "gold_oversample": 1,
+ "transfer_shared_rows": true,
+ "img_h": 48,
+ "max_w": 1280,
+ "grayscale": true,
+ "autocontrast": true,
+ "time_stride": 4,
+ "max_train_hours": 10.5,
+ "log_every": 50,
+ "seed": 42,
+ "openocr_commit": "7573a6a7527deae9012a7e0721ecc6f0fb5c3a61",
+ "checkpoint": "openocr_svtrv2_ch.pth",
+ "checkpoint_md5": "4e79d43b6225bf1c6fdff891de85e208",
+ "base_config": "configs/rec/svtrv2/svtrv2_ch.yml",
+ "arch_modifications": [
+  "Decoder.out_channels=len(khmer vocab)",
+  "Decoder.svtr_encoder.use_guide=False",
+  "CTC neck pool_h_2 -> mean over height only (T = W/4)"
+ ]
+}

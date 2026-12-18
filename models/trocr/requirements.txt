@@ -1,0 +1,1 @@
+# extra dependencies for models/trocr: add them here when you implement it

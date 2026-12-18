@@ -1,0 +1,22 @@
+# environment
+.venv/
+.env
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# private class dataset: never commit (only data/README.md)
+data/*
+!data/README.md
+
+# model weights (share through Hugging Face / releases, link them in each model's README)
+*.safetensors
+*.pt
+*.pth
+*.onnx
+
+# third-party code cloned by each model's setup steps
+models/svtrv2/OpenOCR/
+models/netra_baseline/Netra-OCR-V2/

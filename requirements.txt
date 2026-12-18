@@ -1,0 +1,6 @@
+# Shared dependencies: evaluation + demo only. Each model adds its own in models/<name>/requirements.txt
+-e .
+streamlit>=1.40
+python-docx
+pillow
+numpy

@@ -1,0 +1,5 @@
+# extra dependencies for models/svtrv2
+torch
+pyyaml
+opencv-python-headless
+numpy

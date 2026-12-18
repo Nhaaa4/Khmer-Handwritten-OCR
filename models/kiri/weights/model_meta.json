@@ -1,0 +1,19 @@
+{
+  "vocab_path": "vocab.json",
+  "config": {
+    "IMG_H": 48,
+    "IMG_W": 640,
+    "ENC_DIM": 384,
+    "ENC_LAYERS": 6,
+    "ENC_HEADS": 8,
+    "ENC_FF": 1536,
+    "DEC_DIM": 384,
+    "DEC_LAYERS": 4,
+    "DEC_HEADS": 8,
+    "DEC_FF": 1536,
+    "DROPOUT": 0.15,
+    "USE_CTC": true,
+    "USE_FP16": false
+  },
+  "base_model": "mrrtmob/kiri-ocr"
+}

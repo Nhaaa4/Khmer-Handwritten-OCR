@@ -1,0 +1,22 @@
+{
+  "SMOKE": false,
+  "SEED": 42,
+  "EPOCHS": 60,
+  "BATCH_SIZE": 32,
+  "LR_ENCODER": 0.0001,
+  "LR_HEAD": 0.0003,
+  "WEIGHT_DECAY": 0.01,
+  "WARMUP_FRAC": 0.05,
+  "CTC_WEIGHT": 0.5,
+  "DEC_WEIGHT": 0.5,
+  "LABEL_SMOOTHING": 0.1,
+  "AUG_PROB": 0.8,
+  "PATIENCE": 12,
+  "NUM_WORKERS": 2,
+  "CLASS_REPEAT": 2,
+  "MIN_CHARS": 3,
+  "EXTRA_DROP_NON_KHMER": true,
+  "DEDUP_HAMMING": 8,
+  "RUN_TEST": true,
+  "DEVICE": "cuda"
+}

@@ -1,0 +1,1 @@
+{"repos": [{"repoId": "mrrtmob/kiri-ocr", "repoType": "model", "commitHash": "3a3819874ad67a3a9624d5d994c46649060d7dc9", "filePaths": ["config.json", "model.safetensors", "vocab.json"]}]}

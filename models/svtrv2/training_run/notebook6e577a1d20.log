@@ -1,0 +1,1383 @@
+[{"stream_name":"stderr","time":6.804101495,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.804142107,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.804148046,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.804151772,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.36441967,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.364451248,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.364456031,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.364459595,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.985832391,"data":"[ok] pip install khmer-nltk\n"}
+,{"stream_name":"stdout","time":18.708609721,"data":"python       3.13.16\n"}
+,{"stream_name":"stdout","time":18.708646204,"data":"torch        2.11.0+cu130 | cuda 13.0 | device cuda\n"}
+,{"stream_name":"stdout","time":18.708649494,"data":"opencv       4.14.0 | numpy 2.1.3 | pandas 2.3.3\n"}
+,{"stream_name":"stdout","time":18.708651897,"data":"GPU         Tesla T4 | 14.6 GiB | capability 7.5\n"}
+,{"stream_name":"stdout","time":18.708654176,"data":"CPU workers  4 | INPUT_DIR /kaggle/input | WORK_DIR /kaggle/working | SMOKE_TEST False\n"}
+,{"stream_name":"stdout","time":18.708656676,"data":"disk free    19.5 GiB in WORK_DIR\n"}
+,{"stream_name":"stdout","time":439.868256916,"data":"DATA_ROOT     = /kaggle/input/datasets/sovanpanhachheang/khmer-handwritten-datasets\n"}
+,{"stream_name":"stdout","time":439.868328363,"data":"GOLD_ROOT     = /kaggle/input/datasets/sovanpanhachheang/khmer-handwritten-datasets/khmer_hw_ocr_v1.0_gold\n"}
+,{"stream_name":"stdout","time":439.868338839,"data":"extra sources = {'laysopanha': '/kaggle/input/datasets/sovanpanhachheang/khmer-handwritten-datasets/laysopanha', 'soyvitou_4.2k': '/kaggle/input/datasets/sovanpanhachheang/khmer-handwritten-datasets/soyvitou_4.2k', 'thareah': '/kaggle/input/datasets/sovanpanhachheang/khmer-handwritten-datasets/thareah'}\n"}
+,{"stream_name":"stdout","time":439.868343497,"data":"\n"}
+,{"stream_name":"stdout","time":439.868347579,"data":"============================== khmer_hw_ocr_v1.0_gold/README.md ==============================\n"}
+,{"stream_name":"stdout","time":439.868351667,"data":"# Khmer Handwritten Line OCR — CV course dataset v1.0-gold\n"}
+,{"stream_name":"stdout","time":439.868356044,"data":"\n"}
+,{"stream_name":"stdout","time":439.868358822,"data":"Line-level handwritten text from CADT Computer Vision students' own notebooks.\n"}
+,{"stream_name":"stdout","time":439.868361838,"data":"Each page was transcribed independently by two students. **This release keeps only\n"}
+,{"stream_name":"stdout","time":439.868379688,"data":"lines where both transcriptions are exactly identical**, so every label was confirmed\n"}
+,{"stream_name":"stdout","time":439.868385084,"data":"\n"}
+,{"stream_name":"stdout","time":439.8683898,"data":"| split | lines | pages | writers |\n"}
+,{"stream_name":"stdout","time":439.868394442,"data":"|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":439.868399075,"data":"| train | 1606 | 363 | 36 |\n"}
+,{"stream_name":"stdout","time":439.868403454,"data":"| val | 194 | 53 | 6 |\n"}
+,{"stream_name":"stdout","time":439.868407969,"data":"| test | 217 | 51 | 6 |\n"}
+,{"stream_name":"stdout","time":439.868422461,"data":"\n"}
+,{"stream_name":"stdout","time":439.868425753,"data":"Splits are by writer: no writer's handwriting appears in more than one split.\n"}
+,{"stream_name":"stdout","time":439.868429258,"data":"The set is small: fine-tune a pretrained model and/or combine it with the public\n"}
+,{"stream_name":"stdout","time":439.868432685,"data":"Khmer handwriting datasets from the course list. Report final scores on `test`.\n"}
+,{"stream_name":"stdout","time":439.868436037,"data":"\n"}
+,{"stream_name":"stdout","time":439.868439123,"data":"## Files\n"}
+,{"stream_name":"stdout","time":439.868442342,"data":"- `train/`, `val/`, `test/` — line images + `metadata.csv`\n"}
+,{"stream_name":"stdout","time":439.868445736,"data":"  (`file_name, text, script, legibility, page_id, writer_id`)\n"}
+,{"stream_name":"stdout","time":439.868449173,"data":"- `stats.json` — counts\n"}
+,{"stream_name":"stdout","time":439.868452536,"data":"\n"}
+,{"stream_name":"stdout","time":439.868455663,"data":"`tier`: **gold** = both annotators typed exactly the same text; **silver** = the two\n"}
+,{"stream_name":"stdout","time":439.868462591,"data":"versions differed by at most 10% of characters (the more complete one is kept), so\n"}
+,{"stream_name":"stdout","time":439.868464913,"data":"expect small label noise. Train on both; also report test CER on gold lines alone.\n"}
+,{"stream_name":"stdout","time":439.868467162,"data":"\n"}
+,{"stream_name":"stdout","time":439.868469265,"data":"`script` is derived from the characters in the text (khmer / latin / mixed / other).\n"}
+,{"stream_name":"stdout","time":439.868471481,"data":"Text is Unicode NFC with zero-width spaces removed.\n"}
+,{"stream_name":"stdout","time":439.868473679,"data":"\n"}
+,{"stream_name":"stdout","time":439.868475728,"data":"## Load\n"}
+,{"stream_name":"stdout","time":439.868477896,"data":"```python\n"}
+,{"stream_name":"stdout","time":439.868480021,"data":"from datasets import load_dataset\n"}
+,{"stream_name":"stdout","time":439.868482176,"data":"ds = load_dataset(\"imagefolder\", data_dir=\"khmer_hw_ocr_v1.0\")\n"}
+,{"stream_name":"stdout","time":439.868484564,"data":"# ds[\"train\"][0] -\u003e {'image': \u003cPIL\u003e, 'text': '...', 'script': 'khmer', ...}\n"}
+,{"stream_name":"stdout","time":439.86848772,"data":"```\n"}
+,{"stream_name":"stdout","time":439.86851135,"data":"or with pandas: `pd.read_csv(\"khmer_hw_ocr_v1.0/train/metadata.csv\")`.\n"}
+,{"stream_name":"stdout","time":439.868515998,"data":"\n"}
+,{"stream_name":"stdout","time":439.86851955,"data":"## Rules\n"}
+,{"stream_name":"stdout","time":439.868522929,"data":"For this course only. Do not redistribute or upload publicly. Do not try to\n"}
+,{"stream_name":"stdout","time":439.868526307,"data":"identify writers. Report your final scores on `test` only once, after choosing\n"}
+,{"stream_name":"stdout","time":439.868529701,"data":"your model on `val`.\n"}
+,{"stream_name":"stdout","time":439.86853323,"data":"\n"}
+,{"stream_name":"stdout","time":439.868536546,"data":"\n"}
+,{"stream_name":"stdout","time":439.868539614,"data":"============================== khmer_hw_ocr_v1.0_gold/stats.json ==============================\n"}
+,{"stream_name":"stdout","time":439.868543044,"data":"{\n"}
+,{"stream_name":"stdout","time":439.868546146,"data":"  \"version\": \"v1.0-gold\",\n"}
+,{"stream_name":"stdout","time":439.86854955,"data":"  \"splits\": {\n"}
+,{"stream_name":"stdout","time":439.868552795,"data":"    \"train\": {\n"}
+,{"stream_name":"stdout","time":439.868556125,"data":"      \"lines\": 1606,\n"}
+,{"stream_name":"stdout","time":439.868559414,"data":"      \"pages\": 363,\n"}
+,{"stream_name":"stdout","time":439.868567491,"data":"      \"writers\": 36\n"}
+,{"stream_name":"stdout","time":439.868571659,"data":"    },\n"}
+,{"stream_name":"stdout","time":439.86857566,"data":"    \"val\": {\n"}
+,{"stream_name":"stdout","time":439.868579577,"data":"      \"lines\": 194,\n"}
+,{"stream_name":"stdout","time":439.868582937,"data":"      \"pages\": 53,\n"}
+,{"stream_name":"stdout","time":439.868586712,"data":"      \"writers\": 6\n"}
+,{"stream_name":"stdout","time":439.86858998,"data":"    },\n"}
+,{"stream_name":"stdout","time":439.868592937,"data":"    \"test\": {\n"}
+,{"stream_name":"stdout","time":439.868596229,"data":"      \"lines\": 217,\n"}
+,{"stream_name":"stdout","time":439.868599454,"data":"      \"pages\": 51,\n"}
+,{"stream_name":"stdout","time":439.868602509,"data":"      \"writers\": 6\n"}
+,{"stream_name":"stdout","time":439.868605647,"data":"    }\n"}
+,{"stream_name":"stdout","time":439.868608727,"data":"  },\n"}
+,{"stream_name":"stdout","time":439.868611489,"data":"  \"total_lines\": 2017\n"}
+,{"stream_name":"stdout","time":439.868614439,"data":"}\n"}
+,{"stream_name":"stdout","time":439.868617579,"data":"\n"}
+,{"stream_name":"stdout","time":439.868620867,"data":"============================== laysopanha/README.md ==============================\n"}
+,{"stream_name":"stdout","time":439.868623992,"data":"# Khmer Handwritten OCR Dataset\n"}
+,{"stream_name":"stdout","time":439.868627411,"data":"\n"}
+,{"stream_name":"stdout","time":439.86863081,"data":"![Task: OCR](https://img.shields.io/badge/Task-OCR-blue) ![Language: Khmer](https://img.shields.io/badge/Language-Khmer-red) ![Format: JPEG](https://img.shields.io/badge/Format-JPEG-green) ![Origin: CADT_Capstone](https://img.shields.io/badge/Origin-CADT_Capstone-orange)\n"}
+,{"stream_name":"stdout","time":439.868634903,"data":"\n"}
+,{"stream_name":"stdout","time":439.868638344,"data":"A curated collection of Khmer handwritten data sourced from **high school lessons, homework, and exams**. This dataset was compiled and processed by students from the **Cambodia Academy of Digital Technology (CADT)** for a capstone project. It is specifically designed for training Khmer handwritten OCR systems, such as **TrOCR**.\n"}
+,{"stream_name":"stdout","time":439.868643035,"data":"\n"}
+,{"stream_name":"stdout","time":439.868646204,"data":"## Team \u0026 Credits\n"}
+,{"stream_name":"stdout","time":439.868650375,"data":"\n"}
+,{"stream_name":"stdout","time":439.868653644,"data":"This dataset is the result of a collaborative effort by the following members:\n"}
+,{"stream_name":"stdout","time":439.868657305,"data":"\n"}
+,{"stream_name":"stdout","time":439.868660892,"data":"- **Ly Leab** — Main contributor\n"}
+,{"stream_name":"stdout","time":439.868665018,"data":"- **Lay Sopanha** — Compiler and normalizer; built the data engineering pipeline to consolidate formats, clean annotations, and normalize into a unified structure.\n"}
+,{"stream_name":"stdout","time":439.8686842,"data":"- **Narith Sopheakleap** — Contributor\n"}
+,{"stream_name":"stdout","time":439.868691826,"data":"- **Hinge Sothida** — Contributor\n"}
+,{"stream_name":"stdout","time":439.868695538,"data":"- **Sok Sothika** — Contributor\n"}
+,{"stream_name":"stdout","time":439.868699299,"data":"\n"}
+,{"stream_name":"stdout","time":439.868702973,"data":"---\n"}
+,{"stream_name":"stdout","time":439.868706202,"data":"\n"}
+,{"stream_name":"stdout","time":439.86871033,"data":"## Dataset Structure\n"}
+,{"stream_name":"stdout","time":439.868713904,"data":"\n"}
+,{"stream_name":"stdout","time":439.868717677,"data":"The repository is organized as follows:\n"}
+,{"stream_name":"stdout","time":439.868726717,"data":"\n"}
+,{"stream_name":"stdout","time":439.868731081,"data":"```text\n"}
+,{"stream_name":"stdout","time":439.868734909,"data":"khmer-ocr-dataset/\n"}
+,{"stream_name":"stdout","time":439.868738639,"data":"├── crops/                # Directory containing all image files (.jpg)\n"}
+,{"stream_name":"stdout","time":439.868742436,"data":"│   ├── crop_001.jpg\n"}
+,{"stream_name":"stdout","time":439.868745668,"data":"│   ├── crop_002.jpg\n"}
+,{"stream_name":"stdout","time":439.86874899,"data":"│   └── ...\n"}
+,{"stream_name":"stdout","time":439.868753509,"data":"├── labels.csv            # Ground truth mapping (file_name, text)\n"}
+,{"stream_name":"stdout","time":439.868757627,"data":"└── README.md             # This documentation\n"}
+,{"stream_name":"stdout","time":439.868760955,"data":"```\n"}
+,{"stream_name":"stdout","time":439.868764616,"data":"\n"}
+,{"stream_name":"stdout","time":439.868767789,"data":"### Statistics\n"}
+,{"stream_name":"stdout","time":439.868771427,"data":"- **Content source:** High school academic materials (lessons, homework, exams)\n"}
+,{"stream_name":"stdout","time":439.868774933,"data":"- **Total samples:** 154 pages or ~3.9k snippets\n"}
+,{"stream_name":"stdout","time":439.868778713,"data":"- **Vocabulary:** Khmer Unicode (abugida script)\n"}
+,{"stream_name":"stdout","time":439.868781998,"data":"- **Encoding:** UTF-8\n"}
+,{"stream_name":"stdout","time":439.868785312,"data":"\n"}
+,{"stream_name":"stdout","time":439.868789022,"data":"---\n"}
+,{"stream_name":"stdout","time":439.868792561,"data":"\n"}
+,{"stream_name":"stdout","time":439.868795787,"data":"## Data Format\n"}
+,{"stream_name":"stdout","time":439.868799229,"data":"\n"}
+,{"stream_name":"stdout","time":439.868802959,"data":"### Images\n"}
+,{"stream_name":"stdout","time":439.868806435,"data":"- **Format:** RGB JPEG (`.jpg`)\n"}
+,{"stream_name":"stdout","time":439.868809458,"data":"- **Background:** Masked to white (`#FFFFFF`) to reduce noise.\n"}
+,{"stream_name":"stdout","time":439.868813118,"data":"- **Content:** Handwritten Khmer script (lines or individual words).\n"}
+,{"stream_name":"stdout","time":439.868816593,"data":"\n"}
+,{"stream_name":"stdout","time":439.868820017,"data":"### Labels (`labels.csv`)\n"}
+,{"stream_name":"stdout","time":439.868823621,"data":"A CSV file containing the mapping between images and text.\n"}
+,{"stream_name":"stdout","time":439.868827356,"data":"- **Header:** `file_name,text`\n"}
+,{"stream_name":"stdout","time":439.868830859,"data":"- **Encoding:** UTF-8\n"}
+,{"stream_name":"stdout","time":439.868834369,"data":"\n"}
+,{"stream_name":"stdout","time":439.868837575,"data":"**Example:**\n"}
+,{"stream_name":"stdout","time":439.868841304,"data":"\n"}
+,{"stream_name":"stdout","time":439.868852733,"data":"| file_name | text |\n"}
+,{"stream_name":"stdout","time":439.868856637,"data":"| :--- | :--- |\n"}
+,{"stream_name":"stdout","time":439.868860199,"data":"| `img_001.jpg` | សួស្ដី |\n"}
+,{"stream_name":"stdout","time":439.868864085,"data":"| `img_002.jpg` | ព្រះរាជាណាចក្រកម្ពុជា |\n"}
+,{"stream_name":"stdout","time":439.868867966,"data":"| `img_003.jpg` | ខ្ញុំស្រលាញ់អ្នក |\n"}
+,{"stream_name":"stdout","time":439.868871205,"data":"\n"}
+,{"stream_name":"stdout","time":439.868874325,"data":"\u003e **Note:** The dataset does not contain a pre-defined train/test split. It is recommended to shuffle and split the data using a fixed random seed (e.g., `42`) to ensure reproducibility.\n"}
+,{"stream_name":"stdout","time":439.86888234,"data":"\n"}
+,{"stream_name":"stdout","time":439.868885935,"data":"---\n"}
+,{"stream_name":"stdout","time":439.868889192,"data":"\n"}
+,{"stream_name":"stdout","time":439.868892774,"data":"## Usage\n"}
+,{"stream_name":"stdout","time":439.86889614,"data":"\n"}
+,{"stream_name":"stdout","time":439.868899636,"data":"### 1. Installation\n"}
+,{"stream_name":"stdout","time":439.868903257,"data":"Clone the repository. If the dataset contains many images, ensure you have Git LFS installed if applicable.\n"}
+,{"stream_name":"stdout","time":439.868907223,"data":"\n"}
+,{"stream_name":"stdout","time":439.868911042,"data":"```bash\n"}
+,{"stream_name":"stdout","time":439.868914518,"data":"git clone https://github.com/LaySopanha/Khmer-Handwritten-Dataset.git\n"}
+,{"stream_name":"stdout","time":440.182545716,"data":"gold/train: non-image files = ['metadata.csv'] | metadata.csv columns: ['file_name', 'text', 'script', 'legibility', 'page_id', 'writer_id'] rows: 1606\n"}
+,{"stream_name":"stdout","time":440.268663979,"data":"gold/val: non-image files = ['metadata.csv'] | metadata.csv columns: ['file_name', 'text', 'script', 'legibility', 'page_id', 'writer_id'] rows: 194\n"}
+,{"stream_name":"stdout","time":440.370228234,"data":"gold/test: non-image files = ['metadata.csv'] | metadata.csv columns: ['file_name', 'text', 'script', 'legibility', 'page_id', 'writer_id'] rows: 217\n"}
+,{"stream_name":"stdout","time":440.469101717,"data":"\n"}
+,{"stream_name":"stdout","time":440.469134415,"data":"### laysopanha: 4189 image files, annotation candidates: ['labels.csv']\n"}
+,{"stream_name":"stdout","time":440.584568126,"data":"  [usable] labels.csv: 3915 rows\n"}
+,{"stream_name":"stdout","time":440.785119293,"data":"\n"}
+,{"stream_name":"stdout","time":440.785148808,"data":"### soyvitou_4.2k: 4202 image files, annotation candidates: ['metadata.csv']\n"}
+,{"stream_name":"stdout","time":440.804223891,"data":"  [usable] metadata.csv: 4202 rows\n"}
+,{"stream_name":"stdout","time":440.831422903,"data":"\n"}
+,{"stream_name":"stdout","time":440.831446617,"data":"### thareah: 2891 image files, annotation candidates: ['metadata.csv']\n"}
+,{"stream_name":"stdout","time":441.010615558,"data":"  [usable] metadata.csv: 2891 rows\n"}
+,{"stream_name":"stdout","time":574.422987036,"data":"laysopanha: 274 images have no label | filenames containing Khmer characters: 0 | examples: ['2025_10_19 15_32 Office Lens (13)_0000.jpg', '2025_10_19 15_32 Office Lens (13)_0001.jpg', '2025_10_19 15_32 Office Lens (13)_0002.jpg']\n"}
+,{"stream_name":"stdout","time":626.060210831,"data":"probed 13025 labelled images in 42.7s\n"}
+,{"stream_name":"stdout","time":626.060271102,"data":"corrupted / unreadable images: 0\n"}
+,{"stream_name":"stdout","time":626.207641909,"data":"gold             test :    0 duplicated-image groups (0 rows), 0 with conflicting labels\n"}
+,{"stream_name":"stdout","time":626.207700528,"data":"gold             train:    0 duplicated-image groups (0 rows), 0 with conflicting labels\n"}
+,{"stream_name":"stdout","time":626.207707987,"data":"gold             val  :    0 duplicated-image groups (0 rows), 0 with conflicting labels\n"}
+,{"stream_name":"stdout","time":626.207712636,"data":"laysopanha       train:    0 duplicated-image groups (0 rows), 0 with conflicting labels\n"}
+,{"stream_name":"stdout","time":626.207717159,"data":"soyvitou_4.2k    train:    0 duplicated-image groups (0 rows), 0 with conflicting labels\n"}
+,{"stream_name":"stdout","time":626.207721612,"data":"thareah          train:    0 duplicated-image groups (0 rows), 0 with conflicting labels\n"}
+,{"stream_name":"stdout","time":626.207725983,"data":"\n"}
+,{"stream_name":"stdout","time":626.207744099,"data":"writers per split: {'train': 36, 'val': 6, 'test': 6} | train∩val: 0 | train∩test: 0 | val∩test: 0\n"}
+,{"stream_name":"stdout","time":626.311238757,"data":"sanity: gold train lines flagged as near-duplicates of gold val/test (should be ~0): 0\n"}
+,{"stream_name":"stdout","time":626.311281816,"data":"\n"}
+,{"stream_name":"stdout","time":626.311286347,"data":"gold train ∩ val : 0 | gold train ∩ test: 0 | val ∩ test: 0\n"}
+,{"stream_name":"stdout","time":626.678178485,"data":"laysopanha       labelled ∩ gold val: 0 | ∩ gold test: 0 | ∩ gold train: 0 | near-duplicates (dHash) of gold val/test: 0\n"}
+,{"stream_name":"stdout","time":626.944494741,"data":"soyvitou_4.2k    labelled ∩ gold val: 0 | ∩ gold test: 0 | ∩ gold train: 0 | near-duplicates (dHash) of gold val/test: 0\n"}
+,{"stream_name":"stdout","time":626.944578367,"data":"thareah          labelled ∩ gold val: 0 | ∩ gold test: 0 | ∩ gold train: 0 | near-duplicates (dHash) of gold val/test: 0\n"}
+,{"stream_name":"stdout","time":627.919327201,"data":"\n"}
+,{"stream_name":"stdout","time":627.919386732,"data":"unlabelled laysopanha: 274 files | identical to images of other sources: none | identical to a gold val/test image: 0\n"}
+,{"stream_name":"stdout","time":627.919393188,"data":"\n"}
+,{"stream_name":"stdout","time":627.919397671,"data":"identical transcriptions  gold train∩val: 1 | gold train∩test: 5\n"}
+,{"stream_name":"stdout","time":627.919402153,"data":"  laysopanha       ∩ val: 3 | ∩ test: 3\n"}
+,{"stream_name":"stdout","time":627.919406367,"data":"  soyvitou_4.2k    ∩ val: 2 | ∩ test: 2\n"}
+,{"stream_name":"stdout","time":627.919410207,"data":"  thareah          ∩ val: 0 | ∩ test: 2\n"}
+,{"stream_name":"stdout","time":628.73762304,"data":"kept 13025 / 13025 usable rows | removed leakage: 0 | removed duplicate training images: 0\n"}
+,{"stream_name":"stdout","time":631.064647753,"data":"Khmer block codepoints with a Unicode decomposition: none -\u003e NFC == NFD for Khmer\n"}
+,{"stream_name":"stdout","time":631.064699382,"data":"labels changed by normalization: 43 / 13025; invisible chars removed: {'U+200B': 1}\n"}
+,{"stream_name":"stdout","time":631.065016936,"data":"labels not NFC before normalization: 0\n"}
+,{"stream_name":"stdout","time":631.180788416,"data":"subscript consonants (COENG + consonant) in training labels: 26164\n"}
+,{"stream_name":"stdout","time":631.27613188,"data":"example label : សកម្មភាពពាណិជ្ជកម្មយ៉ាងមមាញឹក\n"}
+,{"stream_name":"stdout","time":631.276174064,"data":"codepoints    : 29 ['U+179F', 'U+1780', 'U+1798', 'U+17D2', 'U+1798', 'U+1797', 'U+17B6', 'U+1796', 'U+1796', 'U+17B6', 'U+178E', 'U+17B7', 'U+1787', 'U+17D2', 'U+1787', 'U+1780'] ...\n"}
+,{"stream_name":"stdout","time":631.276180278,"data":"clusters      : 16 ['ស', 'ក', 'ម្ម', 'ភា', 'ព', 'ពា', 'ណិ', 'ជ្ជ', 'ក', 'ម្ម', 'យ៉ា', 'ង'] ...\n"}
+,{"stream_name":"stdout","time":631.27618507,"data":"space-phrases : ['សកម្មភាពពាណិជ្ជកម្មយ៉ាងមមាញឹក']\n"}
+,{"stream_name":"stdout","time":631.338470472,"data":"distinct chars in training labels: 192 | added standard Khmer letters never seen in training: 8\n"}
+,{"stream_name":"stdout","time":631.338496868,"data":"  added: ឝឞឨ៑៙៚ៜ៝\n"}
+,{"stream_name":"stdout","time":631.338501913,"data":"classifier output dimension (incl. blank): 201\n"}
+,{"stream_name":"stdout","time":631.338505565,"data":"validation chars outside the vocabulary (unrecognizable): {}  -\u003e 0 of 6392 chars\n"}
+,{"stream_name":"stdout","time":631.338509126,"data":"validation chars in vocab but never seen in training: {}\n"}
+,{"stream_name":"stdout","time":631.338522526,"data":"saved /kaggle/working/vocab.json\n"}
+,{"stream_name":"stdout","time":631.451898609,"data":"encode/decode round-trip OK for all training labels\n"}
+,{"stream_name":"stderr","time":632.716306544,"data":"| 2026-12-17 03:57:46,364 | \u001b[1;32mINFO\u001b[0m | khmer-nltk | Loaded model from /usr/local/lib/python3.13/dist-packages/khmernltk/word_tokenize/sklearn_crf_ner_10000.sav |\n"}
+,{"stream_name":"stderr","time":632.716344323,"data":"\n"}
+,{"stream_name":"stderr","time":632.716349847,"data":"| 2026-12-17 03:57:46,364 | \u001b[1;32mINFO\u001b[0m | khmer-nltk | Loaded model from /usr/local/lib/python3.13/dist-packages/khmernltk/word_tokenize/sklearn_crf_ner_10000.sav |\n"}
+,{"stream_name":"stdout","time":632.722268789,"data":"metric self-test: {'cer': 0.0625, 'mean_sample_cer': 0.0385, 'wer_space': 0.3333, 'seq_acc': 0.5, 'S': 0, 'D': 1, 'I': 0, 'n_chars': 16, 'n': 2, 'cluster_cer': 0.125, 'cer_da_ta_merged': 0.0625, 'wer_word': 0.3333}\n"}
+,{"stream_name":"stdout","time":779.928964014,"data":"OpenOCR at /kaggle/working/OpenOCR [cloned pinned commit 7573a6a752] commit=7573a6a7527deae9012a7e0721ecc6f0fb5c3a61\n"}
+,{"stream_name":"stdout","time":779.929012659,"data":"  verified: build_model          \u003c- openrec/modeling/__init__.py\n"}
+,{"stream_name":"stdout","time":779.929019634,"data":"  verified: SVTRv2LNConvTwo33    \u003c- openrec/modeling/encoders/svtrv2_lnconv_two33.py\n"}
+,{"stream_name":"stdout","time":779.929024318,"data":"  verified: CTCDecoder           \u003c- openrec/modeling/decoders/ctc_decoder.py\n"}
+,{"stream_name":"stdout","time":779.929028607,"data":"  verified: EncoderWithSVTR      \u003c- openrec/modeling/decoders/ctc_decoder.py\n"}
+,{"stream_name":"stdout","time":779.929032973,"data":"  verified: CTCLoss              \u003c- openrec/losses/ctc_loss.py\n"}
+,{"stream_name":"stdout","time":779.929045161,"data":"SVTRv2 configs available: ['repsvtr_ch.yml', 'svtrv2_ch.yml', 'svtrv2_ctc.yml', 'svtrv2_rctc.yml', 'svtrv2_small_rctc.yml', 'svtrv2_smtr_gtc_rctc.yml', 'svtrv2_smtr_gtc_rctc_ch.yml', 'svtrv2_smtr_gtc_rctc_infer.yml', 'svtrv2_tiny_rctc.yml']\n"}
+,{"stream_name":"stdout","time":779.98253965,"data":"checkpoint name (from tools/infer_rec.py): openocr_svtrv2_ch.pth\n"}
+,{"stream_name":"stdout","time":779.98259217,"data":"checkpoint URL  (from tools/infer_rec.py): https://github.com/Topdu/OpenOCR/releases/download/develop0.0.1/openocr_svtrv2_ch.pth\n"}
+,{"stream_name":"stdout","time":779.982598501,"data":"paired config   (from tools/infer_rec.py): configs/rec/svtrv2/svtrv2_ch.yml\n"}
+,{"stream_name":"stdout","time":779.982602971,"data":"\n"}
+,{"stream_name":"stdout","time":779.982607267,"data":"Architecture section of the official config:\n"}
+,{"stream_name":"stdout","time":779.982611439,"data":"model_type: rec\n"}
+,{"stream_name":"stdout","time":779.982617263,"data":"algorithm: SVTRv2_server\n"}
+,{"stream_name":"stdout","time":779.982625223,"data":"Transform: null\n"}
+,{"stream_name":"stdout","time":779.982628111,"data":"Encoder:\n"}
+,{"stream_name":"stdout","time":779.9826308,"data":"  name: SVTRv2LNConvTwo33\n"}
+,{"stream_name":"stdout","time":779.982633463,"data":"  use_pos_embed: false\n"}
+,{"stream_name":"stdout","time":779.982636495,"data":"  out_channels: 256\n"}
+,{"stream_name":"stdout","time":779.982639129,"data":"  dims:\n"}
+,{"stream_name":"stdout","time":779.98264189,"data":"  - 128\n"}
+,{"stream_name":"stdout","time":779.982644467,"data":"  - 256\n"}
+,{"stream_name":"stdout","time":779.982647127,"data":"  - 384\n"}
+,{"stream_name":"stdout","time":779.982649824,"data":"  depths:\n"}
+,{"stream_name":"stdout","time":779.982652584,"data":"  - 6\n"}
+,{"stream_name":"stdout","time":779.982663549,"data":"  - 6\n"}
+,{"stream_name":"stdout","time":779.982665822,"data":"  - 6\n"}
+,{"stream_name":"stdout","time":779.982667898,"data":"  num_heads:\n"}
+,{"stream_name":"stdout","time":779.982670008,"data":"  - 4\n"}
+,{"stream_name":"stdout","time":779.982703102,"data":"  - 8\n"}
+,{"stream_name":"stdout","time":779.982707101,"data":"  - 12\n"}
+,{"stream_name":"stdout","time":779.982710733,"data":"  mixer:\n"}
+,{"stream_name":"stdout","time":779.982714755,"data":"  - - Conv\n"}
+,{"stream_name":"stdout","time":779.982717888,"data":"    - Conv\n"}
+,{"stream_name":"stdout","time":779.982720771,"data":"    - Conv\n"}
+,{"stream_name":"stdout","time":779.98272372,"data":"    - Conv\n"}
+,{"stream_name":"stdout","time":779.982726633,"data":"    - Conv\n"}
+,{"stream_name":"stdout","time":779.982729642,"data":"    - Conv\n"}
+,{"stream_name":"stdout","time":779.982732696,"data":"  - - Conv\n"}
+,{"stream_name":"stdout","time":779.982736226,"data":"    - Conv\n"}
+,{"stream_name":"stdout","time":779.982740359,"data":"    - FGlobal\n"}
+,{"stream_name":"stdout","time":779.982743562,"data":"    - Global\n"}
+,{"stream_name":"stdout","time":779.98274636,"data":"    - Global\n"}
+,{"stream_name":"stdout","time":779.982749946,"data":"    - Global\n"}
+,{"stream_name":"stdout","time":779.98275286,"data":"  - - Global\n"}
+,{"stream_name":"stdout","time":779.982755813,"data":"    - Global\n"}
+,{"stream_name":"stdout","time":779.982759225,"data":"    - Global\n"}
+,{"stream_name":"stdout","time":779.982762566,"data":"    - Global\n"}
+,{"stream_name":"stdout","time":779.982765913,"data":"    - Global\n"}
+,{"stream_name":"stdout","time":779.982769547,"data":"    - Global\n"}
+,{"stream_name":"stdout","time":779.982773275,"data":"  kernel_sizes:\n"}
+,{"stream_name":"stdout","time":779.982815589,"data":"  - - 5\n"}
+,{"stream_name":"stdout","time":779.98281993,"data":"    - 5\n"}
+,{"stream_name":"stdout","time":779.982823287,"data":"    - 5\n"}
+,{"stream_name":"stdout","time":779.982826535,"data":"    - 5\n"}
+,{"stream_name":"stdout","time":779.982829763,"data":"    - 5\n"}
+,{"stream_name":"stdout","time":779.982833027,"data":"    - 5\n"}
+,{"stream_name":"stdout","time":779.982836121,"data":"  - - 5\n"}
+,{"stream_name":"stdout","time":779.98283936,"data":"    - 5\n"}
+,{"stream_name":"stdout","time":779.982842558,"data":"    - 5\n"}
+,{"stream_name":"stdout","time":779.982845542,"data":"    - 5\n"}
+,{"stream_name":"stdout","time":779.982848958,"data":"    - 5\n"}
+,{"stream_name":"stdout","time":779.982852123,"data":"    - 5\n"}
+,{"stream_name":"stdout","time":779.982855407,"data":"  - - -1\n"}
+,{"stream_name":"stdout","time":779.982858774,"data":"  num_convs:\n"}
+,{"stream_name":"stdout","time":779.98286206,"data":"  - - 1\n"}
+,{"stream_name":"stdout","time":779.982871916,"data":"    - 1\n"}
+,{"stream_name":"stdout","time":779.98287523,"data":"    - 1\n"}
+,{"stream_name":"stdout","time":779.982878721,"data":"    - 1\n"}
+,{"stream_name":"stdout","time":779.982881957,"data":"    - 1\n"}
+,{"stream_name":"stdout","time":779.982885157,"data":"    - 1\n"}
+,{"stream_name":"stdout","time":779.982888423,"data":"  - - 1\n"}
+,{"stream_name":"stdout","time":779.98289169,"data":"    - 1\n"}
+,{"stream_name":"stdout","time":779.982895172,"data":"    - 1\n"}
+,{"stream_name":"stdout","time":779.982898488,"data":"    - 1\n"}
+,{"stream_name":"stdout","time":779.982901688,"data":"    - 1\n"}
+,{"stream_name":"stdout","time":779.982911229,"data":"    - 1\n"}
+,{"stream_name":"stdout","time":779.982914625,"data":"  - - -1\n"}
+,{"stream_name":"stdout","time":779.982917917,"data":"  sub_k:\n"}
+,{"stream_name":"stdout","time":779.982921169,"data":"  - - 2\n"}
+,{"stream_name":"stdout","time":779.982924353,"data":"    - 1\n"}
+,{"stream_name":"stdout","time":779.982927546,"data":"  - - 2\n"}
+,{"stream_name":"stdout","time":779.982931203,"data":"    - 1\n"}
+,{"stream_name":"stdout","time":779.982934458,"data":"  - - -1\n"}
+,{"stream_name":"stdout","time":779.982937693,"data":"    - -1\n"}
+,{"stream_name":"stdout","time":779.982940988,"data":"  last_stage: false\n"}
+,{"stream_name":"stdout","time":779.98294433,"data":"  feat2d: true\n"}
+,{"stream_name":"stdout","time":779.982947852,"data":"  pope_bias: true\n"}
+,{"stream_name":"stdout","time":779.982951208,"data":"Decoder:\n"}
+,{"stream_name":"stdout","time":779.982954541,"data":"  name: CTCDecoder\n"}
+,{"stream_name":"stdout","time":779.982957921,"data":"  svtr_encoder:\n"}
+,{"stream_name":"stdout","time":779.982961278,"data":"    dims: 256\n"}
+,{"stream_name":"stdout","time":779.982964653,"data":"    depth: 2\n"}
+,{"stream_name":"stdout","time":779.982967983,"data":"    hidden_dims: 256\n"}
+,{"stream_name":"stdout","time":779.982971394,"data":"    kernel_size:\n"}
+,{"stream_name":"stdout","time":779.982974729,"data":"    - 1\n"}
+,{"stream_name":"stdout","time":779.982978284,"data":"    - 3\n"}
+,{"stream_name":"stdout","time":779.982981545,"data":"    use_guide: true\n"}
+,{"stream_name":"stdout","time":779.982984912,"data":"\n"}
+,{"stream_name":"stdout","time":779.982988156,"data":"Global.character_dict_path: ./tools/utils/ppocr_keys_v1.txt | use_space_char: True\n"}
+,{"stream_name":"stdout","time":779.982991629,"data":"Train resize: [{'RecTVResize': {'image_shape': [48, 320], 'padding': True}}]\n"}
+,{"stream_name":"stdout","time":779.982995345,"data":"Eval  resize: [{'RecDynamicResize': {'image_shape': [48, 320], 'padding': False}}]\n"}
+,{"stream_name":"stdout","time":779.982998948,"data":"\n"}
+,{"stream_name":"stdout","time":779.983002141,"data":"CTC neck forward (official source):\n"}
+,{"stream_name":"stdout","time":779.983005446,"data":"    def forward(self, x):\n"}
+,{"stream_name":"stdout","time":779.983008751,"data":"\n"}
+,{"stream_name":"stdout","time":779.983011961,"data":"        if self.use_pool:\n"}
+,{"stream_name":"stdout","time":779.983015418,"data":"            x = self.pool_h_2(x)\n"}
+,{"stream_name":"stdout","time":779.983018758,"data":"\n"}
+,{"stream_name":"stdout","time":779.983022096,"data":"        # for use guide\n"}
+,{"stream_name":"stdout","time":779.983025681,"data":"        if self.use_guide:\n"}
+,{"stream_name":"stdout","time":779.983028871,"data":"            z = x.detach()\n"}
+,{"stream_name":"stdout","time":779.983032289,"data":"        else:\n"}
+,{"stream_name":"stdout","time":779.983035603,"data":"            z = x\n"}
+,{"stream_name":"stdout","time":779.983038931,"data":"        # for short cut\n"}
+,{"stream_name":"stdout","time":779.983042286,"data":"        h = z\n"}
+,{"stream_name":"stdout","time":779.983045498,"data":"        # reduce dim\n"}
+,{"stream_name":"stdout","time":779.983048826,"data":"        z = self.conv1(z)\n"}
+,{"stream_name":"stdout","time":779.983052336,"data":"        z = self.conv2(z)\n"}
+,{"stream_name":"stdout","time":779.983055293,"data":"        # SVTR global block\n"}
+,{"stream_name":"stdout","time":779.983058793,"data":"        B, C, H, W = z.shape\n"}
+,{"stream_name":"stdout","time":779.983061808,"data":"        z = z.flatten(2).transpose(1, 2).contiguous()\n"}
+,{"stream_name":"stdout","time":779.983068359,"data":"        for blk in self.svtr_block:\n"}
+,{"stream_name":"stdout","time":779.983072012,"data":"            z = blk(z)\n"}
+,{"stream_name":"stdout","time":779.983077423,"data":"        z = self.norm(z)\n"}
+,{"stream_name":"stdout","time":779.983080808,"data":"        # last stage\n"}
+,{"stream_name":"stdout","time":779.983084198,"data":"        z = z.reshape(-1, H, W, C).permute(0, 3, 1, 2)\n"}
+,{"stream_name":"stdout","time":779.983087477,"data":"        z = self.conv3(z)\n"}
+,{"stream_name":"stdout","time":779.983090574,"data":"        z = torch.concat((h, z), dim=1)\n"}
+,{"stream_name":"stdout","time":779.983094016,"data":"        z = self.conv1x1(self.conv4(z))\n"}
+,{"stream_name":"stdout","time":779.983097498,"data":"        return z\n"}
+,{"stream_name":"stdout","time":779.983100843,"data":"\n"}
+,{"stream_name":"stdout","time":927.748102368,"data":"checkpoint: /kaggle/working/pretrained/openocr_svtrv2_ch.pth [downloaded from GitHub release] size=118.2 MiB md5=4e79d43b6225bf1c6fdff891de85e208\n"}
+,{"stream_name":"stdout","time":927.748148953,"data":"top-level object: dict | keys: ['state_dict']\n"}
+,{"stream_name":"stdout","time":927.748157044,"data":"tensors in state_dict: 316 | parameters: 30.96 M\n"}
+,{"stream_name":"stdout","time":927.750402189,"data":"decoder.fc.weight: (6625, 256) -\u003e pretrained output classes = 6625\n"}
+,{"stream_name":"stdout","time":927.932099168,"data":"pretrained vocabulary: 6625 classes (blank + 6624 chars from ppocr_keys_v1.txt)\n"}
+,{"stream_name":"stdout","time":927.932128496,"data":"Khmer characters in the pretrained vocabulary: 0\n"}
+,{"stream_name":"stdout","time":927.932132487,"data":"characters shared with our Khmer vocabulary (99): ' !\"#%\u0026\\'()*+,-./0123456789:;=\u003e?@ABCDEFGHIJKLMNOPQRSTUVWYZ[]_abcdefghijklmnopqrstuvwxyz{}~°»÷—‘’“”•…→'\n"}
+,{"stream_name":"stdout","time":928.257447237,"data":"\n"}
+,{"stream_name":"stdout","time":928.257491641,"data":"original architecture \u003c- checkpoint\n"}
+,{"stream_name":"stdout","time":928.257498708,"data":"  missing keys   : none\n"}
+,{"stream_name":"stdout","time":928.257503462,"data":"  unexpected keys: 43 under ['decoder.before_gtc', 'decoder.gtc_head']\n"}
+,{"stream_name":"stdout","time":928.257508156,"data":"  -\u003e the unexpected tensors belong to the training-only semantic-guidance (GTC/SGM) branch, which the\n"}
+,{"stream_name":"stdout","time":928.257513202,"data":"     CTC inference architecture in svtrv2_ch.yml does not build; they cannot be used by a CTC-only model.\n"}
+,{"stream_name":"stdout","time":928.666468886,"data":"loaded 271 / 280 model tensors from the checkpoint\n"}
+,{"stream_name":"stdout","time":928.666504752,"data":"shape-mismatched (replaced by new init): [('decoder.fc.weight', (6625, 256), (201, 256)), ('decoder.fc.bias', (6625,), (201,))]\n"}
+,{"stream_name":"stdout","time":928.666511926,"data":"model tensors not taken from the checkpoint: ['encoder.pope.patch_embed.0.norm.num_batches_tracked', 'encoder.pope.patch_embed.1.norm.num_batches_tracked', 'decoder.svtr_encoder.conv1.norm.num_batches_tracked', 'decoder.svtr_encoder.conv2.norm.num_batches_tracked', 'decoder.svtr_encoder.conv3.norm.num_batches_tracked', 'decoder.svtr_encoder.conv4.norm.num_batches_tracked', 'decoder.svtr_encoder.conv1x1.norm.num_batches_tracked', 'decoder.fc.weight', 'decoder.fc.bias']\n"}
+,{"stream_name":"stdout","time":928.666519989,"data":"checkpoint tensors not used (43): ['decoder.before_gtc', 'decoder.gtc_head']\n"}
+,{"stream_name":"stdout","time":928.666524643,"data":"classifier rows copied from the pretrained head: 100 / 201 -\u003e '∅ !\"#%\u0026\\'()*+,-./0123456789:;=\u003e?@ABCDEFGHIJKLMNOPQRSTUVWYZ[]_abcdefghijklmnopqrstuvwxyz{}~°»÷—‘’“”•…→'\n"}
+,{"stream_name":"stdout","time":928.865938374,"data":"parameters: 19.33 M total | 19.28 M (99.7%) initialized from the pretrained checkpoint\n"}
+,{"stream_name":"stdout","time":929.218407509,"data":"input (2,3,48,  48) -\u003e encoder (1, 384, 3, 12) -\u003e logits (2, 12, 201)\n"}
+,{"stream_name":"stdout","time":929.525490225,"data":"input (2,3,48, 320) -\u003e encoder (1, 384, 3, 80) -\u003e logits (2, 80, 201)\n"}
+,{"stream_name":"stdout","time":930.572650683,"data":"input (2,3,48, 644) -\u003e encoder (1, 384, 3, 161) -\u003e logits (2, 161, 201)\n"}
+,{"stream_name":"stdout","time":933.421286143,"data":"input (2,3,48,1024) -\u003e encoder (1, 384, 3, 256) -\u003e logits (2, 256, 201)\n"}
+,{"stream_name":"stdout","time":933.429913019,"data":"forward_logits matches the official CTCDecoder forward (softmax in eval mode)\n"}
+,{"stream_name":"stdout","time":934.045284019,"data":"official neck pooling (T = W/8)   :   664 / 12614 training labels (5.3%) are longer than the available CTC frames\n"}
+,{"stream_name":"stdout","time":934.045328817,"data":"height-only pooling (T = W/4)     :     3 / 12614 training labels (0.0%) are longer than the available CTC frames\n"}
+,{"stream_name":"stdout","time":934.045337089,"data":"-\u003e with T = W/4, the remaining infeasible training lines are widened just enough (min_w = 4·required frames)\n"}
+,{"stream_name":"stdout","time":934.244747035,"data":"training rows by source: {'soyvitou_4.2k': 4202, 'laysopanha': 3915, 'thareah': 2891, 'gold': 1606} | validation rows: 194\n"}
+,{"stream_name":"stdout","time":934.267629508,"data":"train batches/epoch: 540 | val batches: 7 | val chars dropped from loss targets (OOV): 0\n"}
+,{"stream_name":"stdout","time":935.242352434,"data":"images         (27, 3, 48, 424) torch.float32 range [-1.00, 1.00]\n"}
+,{"stream_name":"stdout","time":935.242388458,"data":"input_lengths  [83, 93, 93, 91, 89, 90, 81, 82, 100, 94, 84, 95, 104, 79, 92, 85, 82, 80, 85, 91, 106, 85, 93, 94, 93, 80, 82]\n"}
+,{"stream_name":"stdout","time":935.242394664,"data":"target_lengths [49, 30, 52, 36, 35, 20, 37, 33, 32, 41, 31, 48, 35, 33, 39, 34, 30, 44, 44, 37, 27, 31, 9, 44, 30, 26, 57]\n"}
+,{"stream_name":"stdout","time":935.24239919,"data":"CTC compatibility check passed: input_lengths \u003e= required frames for every sample; targets never use the blank index\n"}
+,{"stream_name":"stdout","time":939.519470612,"data":"logits (27, 106, 201) = (batch, T = W/4, classes) | expected T = 106 | classes = 201\n"}
+,{"stream_name":"stdout","time":939.519524348,"data":"initial CTC loss (mean over batch) = 631.32; per-sample min/max = 317.0/6452.2\n"}
+,{"stream_name":"stdout","time":940.33934845,"data":"gradient norm per group (all \u003e 0 confirms gradients reach the encoder): {'enc_stem_stage1': 3078.6741, 'enc_stage2': 1463.6842, 'enc_stage3': 1579.658, 'neck': 2293.6043, 'head': 321.6793}\n"}
+,{"stream_name":"stdout","time":940.339380566,"data":"untrained-head greedy decode (expected to be meaningless): ['ឦឯ៥៍ឯឬឯឧ៍ឯឧឯឧ៚ឯ–ឬឧ៍ឯឧឯឪឯឬឯ៊ឧៈឬឧឯឧឯឧ–ឧឪែឯឧឯ–ឦឫ៍', 'ឯ៍ឯោ៨៍៊ៗ៕ឯ៊័ឱ៍៨ព៨ែឮ៦៖ត៕ឯ៍ឯៗ–ោ–ែ៌៨៍ោ០ោឱោ–១ឯន៤តឯឱឲ៊ឨឋន«ោេើឱ៌ឱោើ៕ម៍៊ោ៨ឯោឯៜុ០ោ៦ឯ៊ណោ']\n"}
+,{"stream_name":"stdout","time":940.434450554,"data":"{\n"}
+,{"stream_name":"stdout","time":940.434482653,"data":" \"experiment\": \"svtrv2_pretrained_finetune\",\n"}
+,{"stream_name":"stdout","time":940.434487333,"data":" \"init\": \"pretrained\",\n"}
+,{"stream_name":"stdout","time":940.434490919,"data":" \"epochs\": 80,\n"}
+,{"stream_name":"stdout","time":940.434503753,"data":" \"patience\": 15,\n"}
+,{"stream_name":"stdout","time":940.434507682,"data":" \"min_delta\": 0.0001,\n"}
+,{"stream_name":"stdout","time":940.434511627,"data":" \"lr\": {\n"}
+,{"stream_name":"stdout","time":940.434515468,"data":"  \"head\": 0.001,\n"}
+,{"stream_name":"stdout","time":940.43451898,"data":"  \"neck\": 0.0003,\n"}
+,{"stream_name":"stdout","time":940.434523014,"data":"  \"enc_stage3\": 0.0002,\n"}
+,{"stream_name":"stdout","time":940.434526451,"data":"  \"enc_stage2\": 0.00015,\n"}
+,{"stream_name":"stdout","time":940.43452977,"data":"  \"enc_stem_stage1\": 0.0001\n"}
+,{"stream_name":"stdout","time":940.434533097,"data":" },\n"}
+,{"stream_name":"stdout","time":940.434536296,"data":" \"unfreeze_epoch\": {\n"}
+,{"stream_name":"stdout","time":940.434539522,"data":"  \"head\": 0,\n"}
+,{"stream_name":"stdout","time":940.434542772,"data":"  \"neck\": 0,\n"}
+,{"stream_name":"stdout","time":940.434545964,"data":"  \"enc_stage3\": 3,\n"}
+,{"stream_name":"stdout","time":940.434549181,"data":"  \"enc_stage2\": 6,\n"}
+,{"stream_name":"stdout","time":940.43455239,"data":"  \"enc_stem_stage1\": 9\n"}
+,{"stream_name":"stdout","time":940.434555653,"data":" },\n"}
+,{"stream_name":"stdout","time":940.434558772,"data":" \"warmup_epochs\": 1.0,\n"}
+,{"stream_name":"stdout","time":940.434562037,"data":" \"rewarm_epochs\": 1.0,\n"}
+,{"stream_name":"stdout","time":940.434565272,"data":" \"min_lr_ratio\": 0.02,\n"}
+,{"stream_name":"stdout","time":940.434568519,"data":" \"weight_decay\": 0.05,\n"}
+,{"stream_name":"stdout","time":940.434572004,"data":" \"betas\": [\n"}
+,{"stream_name":"stdout","time":940.434575233,"data":"  0.9,\n"}
+,{"stream_name":"stdout","time":940.434578379,"data":"  0.999\n"}
+,{"stream_name":"stdout","time":940.434581449,"data":" ],\n"}
+,{"stream_name":"stdout","time":940.434586148,"data":" \"grad_clip\": 5.0,\n"}
+,{"stream_name":"stdout","time":940.434608223,"data":" \"amp\": true,\n"}
+,{"stream_name":"stdout","time":940.434612231,"data":" \"batch_max\": 32,\n"}
+,{"stream_name":"stdout","time":940.434615994,"data":" \"pixel_budget\": 589824,\n"}
+,{"stream_name":"stdout","time":940.434619726,"data":" \"gold_oversample\": 1,\n"}
+,{"stream_name":"stdout","time":940.434623527,"data":" \"transfer_shared_rows\": true,\n"}
+,{"stream_name":"stdout","time":940.434626838,"data":" \"img_h\": 48,\n"}
+,{"stream_name":"stdout","time":940.434629997,"data":" \"max_w\": 1280,\n"}
+,{"stream_name":"stdout","time":940.43463323,"data":" \"grayscale\": true,\n"}
+,{"stream_name":"stdout","time":940.43463646,"data":" \"autocontrast\": true,\n"}
+,{"stream_name":"stdout","time":940.434639679,"data":" \"time_stride\": 4,\n"}
+,{"stream_name":"stdout","time":940.434642947,"data":" \"max_train_hours\": 10.5,\n"}
+,{"stream_name":"stdout","time":940.434646151,"data":" \"log_every\": 50,\n"}
+,{"stream_name":"stdout","time":940.434649397,"data":" \"seed\": 42,\n"}
+,{"stream_name":"stdout","time":940.434652599,"data":" \"openocr_commit\": \"7573a6a7527deae9012a7e0721ecc6f0fb5c3a61\",\n"}
+,{"stream_name":"stdout","time":940.434656124,"data":" \"checkpoint\": \"openocr_svtrv2_ch.pth\",\n"}
+,{"stream_name":"stdout","time":940.434659455,"data":" \"checkpoint_md5\": \"4e79d43b6225bf1c6fdff891de85e208\",\n"}
+,{"stream_name":"stdout","time":940.43466288,"data":" \"base_config\": \"configs/rec/svtrv2/svtrv2_ch.yml\",\n"}
+,{"stream_name":"stdout","time":940.434666277,"data":" \"arch_modifications\": [\n"}
+,{"stream_name":"stdout","time":940.434669512,"data":"  \"Decoder.out_channels=len(khmer vocab)\",\n"}
+,{"stream_name":"stdout","time":940.434677511,"data":"  \"Decoder.svtr_encoder.use_guide=False\",\n"}
+,{"stream_name":"stdout","time":940.434681638,"data":"  \"CTC neck pool_h_2 -\u003e mean over height only (T = W/4)\"\n"}
+,{"stream_name":"stdout","time":940.43469801,"data":" ]\n"}
+,{"stream_name":"stdout","time":940.434704456,"data":"}\n"}
+,{"stream_name":"stdout","time":940.434707787,"data":"AMP dtype: torch.float16\n"}
+,{"stream_name":"stdout","time":941.303187319,"data":"[svtrv2_pretrained_finetune] pretrained tensors loaded: 271/280; new: ['decoder.fc.weight', 'decoder.fc.bias']\n"}
+,{"stream_name":"stdout","time":955.73097473,"data":"  ep 0 [50/540] loss 501.629\n"}
+,{"stream_name":"stdout","time":962.994028686,"data":"  ep 0 [100/540] loss 386.202\n"}
+,{"stream_name":"stdout","time":969.737934625,"data":"  ep 0 [150/540] loss 305.577\n"}
+,{"stream_name":"stdout","time":976.862042559,"data":"  ep 0 [200/540] loss 260.051\n"}
+,{"stream_name":"stdout","time":984.57651618,"data":"  ep 0 [250/540] loss 235.284\n"}
+,{"stream_name":"stdout","time":991.424747436,"data":"  ep 0 [300/540] loss 210.750\n"}
+,{"stream_name":"stdout","time":998.486790017,"data":"  ep 0 [350/540] loss 192.933\n"}
+,{"stream_name":"stdout","time":1005.335233917,"data":"  ep 0 [400/540] loss 179.646\n"}
+,{"stream_name":"stdout","time":1012.644382885,"data":"  ep 0 [450/540] loss 170.597\n"}
+,{"stream_name":"stdout","time":1018.943431506,"data":"  ep 0 [500/540] loss 161.206\n"}
+,{"stream_name":"stdout","time":1026.567142457,"data":"ep   0 | head+neck                                     | train 156.652 | val loss 113.092 | val CER 0.7638 | WER-space 1.000 | acc 0.000 | 1.3 min *\n"}
+,{"stream_name":"stdout","time":1033.836598895,"data":"  ep 1 [50/541] loss 70.539\n"}
+,{"stream_name":"stdout","time":1040.585564597,"data":"  ep 1 [100/541] loss 68.643\n"}
+,{"stream_name":"stdout","time":1047.641108781,"data":"  ep 1 [150/541] loss 67.421\n"}
+,{"stream_name":"stdout","time":1054.338301415,"data":"  ep 1 [200/541] loss 65.705\n"}
+,{"stream_name":"stdout","time":1061.18595704,"data":"  ep 1 [250/541] loss 63.094\n"}
+,{"stream_name":"stdout","time":1068.506070941,"data":"  ep 1 [300/541] loss 62.884\n"}
+,{"stream_name":"stdout","time":1077.542725747,"data":"  ep 1 [350/541] loss 64.190\n"}
+,{"stream_name":"stdout","time":1083.731241723,"data":"  ep 1 [400/541] loss 61.416\n"}
+,{"stream_name":"stdout","time":1090.388571754,"data":"  ep 1 [450/541] loss 59.542\n"}
+,{"stream_name":"stdout","time":1097.155547292,"data":"  ep 1 [500/541] loss 58.370\n"}
+,{"stream_name":"stdout","time":1103.959142024,"data":"ep   1 | head+neck                                     | train 57.079 | val loss 59.055 | val CER 0.4726 | WER-space 0.994 | acc 0.000 | 1.3 min *\n"}
+,{"stream_name":"stdout","time":1110.819415041,"data":"  ep 2 [50/542] loss 39.901\n"}
+,{"stream_name":"stdout","time":1118.382862349,"data":"  ep 2 [100/542] loss 46.350\n"}
+,{"stream_name":"stdout","time":1124.837292568,"data":"  ep 2 [150/542] loss 44.463\n"}
+,{"stream_name":"stdout","time":1131.009160709,"data":"  ep 2 [200/542] loss 43.468\n"}
+,{"stream_name":"stdout","time":1137.870658612,"data":"  ep 2 [250/542] loss 43.212\n"}
+,{"stream_name":"stdout","time":1145.575873398,"data":"  ep 2 [300/542] loss 44.105\n"}
+,{"stream_name":"stdout","time":1152.723430308,"data":"  ep 2 [350/542] loss 44.190\n"}
+,{"stream_name":"stdout","time":1160.473652442,"data":"  ep 2 [400/542] loss 44.754\n"}
+,{"stream_name":"stdout","time":1167.501824581,"data":"  ep 2 [450/542] loss 44.557\n"}
+,{"stream_name":"stdout","time":1173.665123397,"data":"  ep 2 [500/542] loss 43.697\n"}
+,{"stream_name":"stdout","time":1181.064171462,"data":"ep   2 | head+neck                                     | train 43.574 | val loss 49.296 | val CER 0.4283 | WER-space 0.984 | acc 0.000 | 1.3 min *\n"}
+,{"stream_name":"stdout","time":1192.570649872,"data":"  ep 3 [50/541] loss 41.582\n"}
+,{"stream_name":"stdout","time":1202.895168548,"data":"  ep 3 [100/541] loss 40.343\n"}
+,{"stream_name":"stdout","time":1212.643453831,"data":"  ep 3 [150/541] loss 37.027\n"}
+,{"stream_name":"stdout","time":1224.71396226,"data":"  ep 3 [200/541] loss 39.126\n"}
+,{"stream_name":"stdout","time":1234.984362017,"data":"  ep 3 [250/541] loss 38.011\n"}
+,{"stream_name":"stdout","time":1245.618357875,"data":"  ep 3 [300/541] loss 37.760\n"}
+,{"stream_name":"stdout","time":1256.221551509,"data":"  ep 3 [350/541] loss 37.252\n"}
+,{"stream_name":"stdout","time":1267.850593496,"data":"  ep 3 [400/541] loss 37.458\n"}
+,{"stream_name":"stdout","time":1277.802078953,"data":"  ep 3 [450/541] loss 36.498\n"}
+,{"stream_name":"stdout","time":1287.301249459,"data":"  ep 3 [500/541] loss 35.682\n"}
+,{"stream_name":"stdout","time":1296.368760882,"data":"ep   3 | head+neck+enc_stage3                          | train 35.274 | val loss 36.588 | val CER 0.3437 | WER-space 0.980 | acc 0.010 | 1.9 min *\n"}
+,{"stream_name":"stdout","time":1307.775603131,"data":"  ep 4 [50/541] loss 30.810\n"}
+,{"stream_name":"stdout","time":1317.890985829,"data":"  ep 4 [100/541] loss 29.025\n"}
+,{"stream_name":"stdout","time":1328.403360964,"data":"  ep 4 [150/541] loss 29.407\n"}
+,{"stream_name":"stdout","time":1339.442321409,"data":"  ep 4 [200/541] loss 30.043\n"}
+,{"stream_name":"stdout","time":1350.448649221,"data":"  ep 4 [250/541] loss 29.939\n"}
+,{"stream_name":"stdout","time":1362.388884059,"data":"  ep 4 [300/541] loss 30.429\n"}
+,{"stream_name":"stdout","time":1372.196222475,"data":"  ep 4 [350/541] loss 29.595\n"}
+,{"stream_name":"stdout","time":1382.420215632,"data":"  ep 4 [400/541] loss 28.714\n"}
+,{"stream_name":"stdout","time":1392.59854419,"data":"  ep 4 [450/541] loss 28.405\n"}
+,{"stream_name":"stdout","time":1402.674917169,"data":"  ep 4 [500/541] loss 27.849\n"}
+,{"stream_name":"stdout","time":1412.678234256,"data":"ep   4 | head+neck+enc_stage3                          | train 27.800 | val loss 28.253 | val CER 0.2599 | WER-space 0.903 | acc 0.010 | 1.9 min *\n"}
+,{"stream_name":"stdout","time":1423.511484803,"data":"  ep 5 [50/541] loss 22.370\n"}
+,{"stream_name":"stdout","time":1434.283195339,"data":"  ep 5 [100/541] loss 23.354\n"}
+,{"stream_name":"stdout","time":1445.094366922,"data":"  ep 5 [150/541] loss 23.406\n"}
+,{"stream_name":"stdout","time":1456.757241018,"data":"  ep 5 [200/541] loss 24.217\n"}
+,{"stream_name":"stdout","time":1468.279226234,"data":"  ep 5 [250/541] loss 25.185\n"}
+,{"stream_name":"stdout","time":1479.277566493,"data":"  ep 5 [300/541] loss 25.389\n"}
+,{"stream_name":"stdout","time":1489.212232341,"data":"  ep 5 [350/541] loss 24.636\n"}
+,{"stream_name":"stdout","time":1499.111650679,"data":"  ep 5 [400/541] loss 24.035\n"}
+,{"stream_name":"stdout","time":1509.002267697,"data":"  ep 5 [450/541] loss 23.748\n"}
+,{"stream_name":"stdout","time":1520.011251884,"data":"  ep 5 [500/541] loss 23.793\n"}
+,{"stream_name":"stdout","time":1529.361641013,"data":"ep   5 | head+neck+enc_stage3                          | train 23.444 | val loss 25.311 | val CER 0.2278 | WER-space 0.897 | acc 0.021 | 1.9 min *\n"}
+,{"stream_name":"stdout","time":1546.052995399,"data":"  ep 6 [50/541] loss 21.036\n"}
+,{"stream_name":"stdout","time":1562.116867191,"data":"  ep 6 [100/541] loss 21.867\n"}
+,{"stream_name":"stdout","time":1580.048437979,"data":"  ep 6 [150/541] loss 23.613\n"}
+,{"stream_name":"stdout","time":1597.498572269,"data":"  ep 6 [200/541] loss 23.566\n"}
+,{"stream_name":"stdout","time":1612.711872276,"data":"  ep 6 [250/541] loss 22.804\n"}
+,{"stream_name":"stdout","time":1626.615685232,"data":"  ep 6 [300/541] loss 21.803\n"}
+,{"stream_name":"stdout","time":1640.268799905,"data":"  ep 6 [350/541] loss 20.742\n"}
+,{"stream_name":"stdout","time":1655.76989297,"data":"  ep 6 [400/541] loss 20.493\n"}
+,{"stream_name":"stdout","time":1670.209401853,"data":"  ep 6 [450/541] loss 20.221\n"}
+,{"stream_name":"stdout","time":1686.924697962,"data":"  ep 6 [500/541] loss 20.457\n"}
+,{"stream_name":"stdout","time":1699.64213211,"data":"ep   6 | head+neck+enc_stage3+enc_stage2               | train 19.878 | val loss 22.289 | val CER 0.2045 | WER-space 0.847 | acc 0.052 | 2.8 min *\n"}
+,{"stream_name":"stdout","time":1718.745630781,"data":"  ep 7 [50/541] loss 21.508\n"}
+,{"stream_name":"stdout","time":1732.391544999,"data":"  ep 7 [100/541] loss 17.832\n"}
+,{"stream_name":"stdout","time":1747.755314636,"data":"  ep 7 [150/541] loss 18.589\n"}
+,{"stream_name":"stdout","time":1762.202164604,"data":"  ep 7 [200/541] loss 17.759\n"}
+,{"stream_name":"stdout","time":1774.826795872,"data":"  ep 7 [250/541] loss 16.413\n"}
+,{"stream_name":"stdout","time":1790.470862541,"data":"  ep 7 [300/541] loss 16.759\n"}
+,{"stream_name":"stdout","time":1806.524268375,"data":"  ep 7 [350/541] loss 16.945\n"}
+,{"stream_name":"stdout","time":1822.709437566,"data":"  ep 7 [400/541] loss 17.176\n"}
+,{"stream_name":"stdout","time":1840.550081907,"data":"  ep 7 [450/541] loss 17.484\n"}
+,{"stream_name":"stdout","time":1856.271037098,"data":"  ep 7 [500/541] loss 17.624\n"}
+,{"stream_name":"stdout","time":1869.753594985,"data":"ep   7 | head+neck+enc_stage3+enc_stage2               | train 17.518 | val loss 19.586 | val CER 0.1774 | WER-space 0.857 | acc 0.046 | 2.8 min *\n"}
+,{"stream_name":"stdout","time":1884.330111652,"data":"  ep 8 [50/542] loss 12.546\n"}
+,{"stream_name":"stdout","time":1901.061652666,"data":"  ep 8 [100/542] loss 14.838\n"}
+,{"stream_name":"stdout","time":1916.120612962,"data":"  ep 8 [150/542] loss 14.446\n"}
+,{"stream_name":"stdout","time":1932.872827831,"data":"  ep 8 [200/542] loss 15.580\n"}
+,{"stream_name":"stdout","time":1948.855931485,"data":"  ep 8 [250/542] loss 15.700\n"}
+,{"stream_name":"stdout","time":1964.646998413,"data":"  ep 8 [300/542] loss 15.744\n"}
+,{"stream_name":"stdout","time":1980.418004753,"data":"  ep 8 [350/542] loss 15.763\n"}
+,{"stream_name":"stdout","time":1995.218349434,"data":"  ep 8 [400/542] loss 15.784\n"}
+,{"stream_name":"stdout","time":2010.019051664,"data":"  ep 8 [450/542] loss 15.695\n"}
+,{"stream_name":"stdout","time":2024.815240989,"data":"  ep 8 [500/542] loss 15.547\n"}
+,{"stream_name":"stdout","time":2040.71699254,"data":"ep   8 | head+neck+enc_stage3+enc_stage2               | train 15.765 | val loss 17.080 | val CER 0.1507 | WER-space 0.776 | acc 0.057 | 2.8 min *\n"}
+,{"stream_name":"stdout","time":2058.126565292,"data":"  ep 9 [50/541] loss 12.948\n"}
+,{"stream_name":"stdout","time":2075.604253071,"data":"  ep 9 [100/541] loss 14.285\n"}
+,{"stream_name":"stdout","time":2095.702445341,"data":"  ep 9 [150/541] loss 14.580\n"}
+,{"stream_name":"stdout","time":2115.549835251,"data":"  ep 9 [200/541] loss 15.010\n"}
+,{"stream_name":"stdout","time":2136.17662712,"data":"  ep 9 [250/541] loss 15.425\n"}
+,{"stream_name":"stdout","time":2154.391574994,"data":"  ep 9 [300/541] loss 15.159\n"}
+,{"stream_name":"stdout","time":2170.851311044,"data":"  ep 9 [350/541] loss 14.752\n"}
+,{"stream_name":"stdout","time":2189.674352514,"data":"  ep 9 [400/541] loss 15.003\n"}
+,{"stream_name":"stdout","time":2206.54661971,"data":"  ep 9 [450/541] loss 14.534\n"}
+,{"stream_name":"stdout","time":2224.451272773,"data":"  ep 9 [500/541] loss 14.616\n"}
+,{"stream_name":"stdout","time":2240.502939576,"data":"ep   9 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 14.457 | val loss 15.209 | val CER 0.1381 | WER-space 0.768 | acc 0.082 | 3.3 min *\n"}
+,{"stream_name":"stdout","time":2257.275806059,"data":"  ep 10 [50/542] loss 9.381\n"}
+,{"stream_name":"stdout","time":2277.480809066,"data":"  ep 10 [100/542] loss 12.638\n"}
+,{"stream_name":"stdout","time":2296.534076256,"data":"  ep 10 [150/542] loss 14.010\n"}
+,{"stream_name":"stdout","time":2312.687786363,"data":"  ep 10 [200/542] loss 12.986\n"}
+,{"stream_name":"stdout","time":2329.658328678,"data":"  ep 10 [250/542] loss 12.488\n"}
+,{"stream_name":"stdout","time":2351.672782147,"data":"  ep 10 [300/542] loss 13.414\n"}
+,{"stream_name":"stdout","time":2369.876602191,"data":"  ep 10 [350/542] loss 13.540\n"}
+,{"stream_name":"stdout","time":2388.374475146,"data":"  ep 10 [400/542] loss 13.495\n"}
+,{"stream_name":"stdout","time":2404.274777105,"data":"  ep 10 [450/542] loss 13.040\n"}
+,{"stream_name":"stdout","time":2422.878930136,"data":"  ep 10 [500/542] loss 13.227\n"}
+,{"stream_name":"stdout","time":2440.437415192,"data":"ep  10 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 13.265 | val loss 15.353 | val CER 0.1363 | WER-space 0.730 | acc 0.093 | 3.3 min *\n"}
+,{"stream_name":"stdout","time":2456.280537254,"data":"  ep 11 [50/541] loss 7.597\n"}
+,{"stream_name":"stdout","time":2476.333009061,"data":"  ep 11 [100/541] loss 10.203\n"}
+,{"stream_name":"stdout","time":2493.293471148,"data":"  ep 11 [150/541] loss 10.039\n"}
+,{"stream_name":"stdout","time":2511.606703514,"data":"  ep 11 [200/541] loss 10.846\n"}
+,{"stream_name":"stdout","time":2529.816997426,"data":"  ep 11 [250/541] loss 11.215\n"}
+,{"stream_name":"stdout","time":2547.039099043,"data":"  ep 11 [300/541] loss 11.158\n"}
+,{"stream_name":"stdout","time":2564.442822686,"data":"  ep 11 [350/541] loss 10.928\n"}
+,{"stream_name":"stdout","time":2583.689853365,"data":"  ep 11 [400/541] loss 11.382\n"}
+,{"stream_name":"stdout","time":2604.853760784,"data":"  ep 11 [450/541] loss 12.102\n"}
+,{"stream_name":"stdout","time":2624.143968161,"data":"  ep 11 [500/541] loss 12.356\n"}
+,{"stream_name":"stdout","time":2640.970905632,"data":"ep  11 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 12.440 | val loss 15.858 | val CER 0.1441 | WER-space 0.766 | acc 0.046 | 3.3 min\n"}
+,{"stream_name":"stdout","time":2662.005114248,"data":"  ep 12 [50/541] loss 15.061\n"}
+,{"stream_name":"stdout","time":2681.465702152,"data":"  ep 12 [100/541] loss 14.401\n"}
+,{"stream_name":"stdout","time":2699.665477989,"data":"  ep 12 [150/541] loss 13.323\n"}
+,{"stream_name":"stdout","time":2716.876977966,"data":"  ep 12 [200/541] loss 12.301\n"}
+,{"stream_name":"stdout","time":2733.638696805,"data":"  ep 12 [250/541] loss 11.979\n"}
+,{"stream_name":"stdout","time":2750.9529913,"data":"  ep 12 [300/541] loss 11.602\n"}
+,{"stream_name":"stdout","time":2769.895120527,"data":"  ep 12 [350/541] loss 11.788\n"}
+,{"stream_name":"stdout","time":2785.98702759,"data":"  ep 12 [400/541] loss 11.337\n"}
+,{"stream_name":"stdout","time":2804.803168892,"data":"  ep 12 [450/541] loss 11.409\n"}
+,{"stream_name":"stdout","time":2824.517708207,"data":"  ep 12 [500/541] loss 11.640\n"}
+,{"stream_name":"stdout","time":2841.154293241,"data":"ep  12 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 11.594 | val loss 15.668 | val CER 0.1378 | WER-space 0.780 | acc 0.108 | 3.3 min\n"}
+,{"stream_name":"stdout","time":2859.656007142,"data":"  ep 13 [50/541] loss 10.701\n"}
+,{"stream_name":"stdout","time":2877.758507271,"data":"  ep 13 [100/541] loss 11.029\n"}
+,{"stream_name":"stdout","time":2895.37184012,"data":"  ep 13 [150/541] loss 10.204\n"}
+,{"stream_name":"stdout","time":2914.108787712,"data":"  ep 13 [200/541] loss 10.476\n"}
+,{"stream_name":"stdout","time":2932.410317792,"data":"  ep 13 [250/541] loss 10.517\n"}
+,{"stream_name":"stdout","time":2948.474660379,"data":"  ep 13 [300/541] loss 9.969\n"}
+,{"stream_name":"stdout","time":2967.615761544,"data":"  ep 13 [350/541] loss 10.373\n"}
+,{"stream_name":"stdout","time":2986.107776449,"data":"  ep 13 [400/541] loss 10.658\n"}
+,{"stream_name":"stdout","time":3005.354067351,"data":"  ep 13 [450/541] loss 10.690\n"}
+,{"stream_name":"stdout","time":3025.658163126,"data":"  ep 13 [500/541] loss 11.040\n"}
+,{"stream_name":"stdout","time":3041.317411099,"data":"ep  13 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 10.894 | val loss 14.406 | val CER 0.1184 | WER-space 0.708 | acc 0.160 | 3.3 min *\n"}
+,{"stream_name":"stdout","time":3060.754094703,"data":"  ep 14 [50/542] loss 10.918\n"}
+,{"stream_name":"stdout","time":3078.548018967,"data":"  ep 14 [100/542] loss 10.230\n"}
+,{"stream_name":"stdout","time":3095.352761115,"data":"  ep 14 [150/542] loss 9.625\n"}
+,{"stream_name":"stdout","time":3113.519069864,"data":"  ep 14 [200/542] loss 9.641\n"}
+,{"stream_name":"stdout","time":3131.146474178,"data":"  ep 14 [250/542] loss 9.729\n"}
+,{"stream_name":"stdout","time":3150.550551117,"data":"  ep 14 [300/542] loss 10.067\n"}
+,{"stream_name":"stdout","time":3168.72350838,"data":"  ep 14 [350/542] loss 9.987\n"}
+,{"stream_name":"stdout","time":3186.799037726,"data":"  ep 14 [400/542] loss 10.126\n"}
+,{"stream_name":"stdout","time":3204.567770181,"data":"  ep 14 [450/542] loss 9.979\n"}
+,{"stream_name":"stdout","time":3222.346084897,"data":"  ep 14 [500/542] loss 9.921\n"}
+,{"stream_name":"stdout","time":3240.568344599,"data":"ep  14 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 10.040 | val loss 14.889 | val CER 0.1245 | WER-space 0.718 | acc 0.160 | 3.3 min\n"}
+,{"stream_name":"stdout","time":3260.506316722,"data":"  ep 15 [50/541] loss 9.982\n"}
+,{"stream_name":"stdout","time":3276.40429492,"data":"  ep 15 [100/541] loss 8.566\n"}
+,{"stream_name":"stdout","time":3294.024801255,"data":"  ep 15 [150/541] loss 9.164\n"}
+,{"stream_name":"stdout","time":3313.204550824,"data":"  ep 15 [200/541] loss 9.515\n"}
+,{"stream_name":"stdout","time":3331.713483703,"data":"  ep 15 [250/541] loss 9.369\n"}
+,{"stream_name":"stdout","time":3349.380629904,"data":"  ep 15 [300/541] loss 9.303\n"}
+,{"stream_name":"stdout","time":3366.533100866,"data":"  ep 15 [350/541] loss 9.186\n"}
+,{"stream_name":"stdout","time":3383.790502223,"data":"  ep 15 [400/541] loss 9.147\n"}
+,{"stream_name":"stdout","time":3402.441484262,"data":"  ep 15 [450/541] loss 9.176\n"}
+,{"stream_name":"stdout","time":3421.769276716,"data":"  ep 15 [500/541] loss 9.302\n"}
+,{"stream_name":"stdout","time":3440.448832989,"data":"ep  15 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 9.585 | val loss 14.194 | val CER 0.1208 | WER-space 0.712 | acc 0.139 | 3.3 min\n"}
+,{"stream_name":"stdout","time":3463.399810533,"data":"  ep 16 [50/541] loss 12.704\n"}
+,{"stream_name":"stdout","time":3480.589748429,"data":"  ep 16 [100/541] loss 9.802\n"}
+,{"stream_name":"stdout","time":3500.974758172,"data":"  ep 16 [150/541] loss 10.387\n"}
+,{"stream_name":"stdout","time":3518.101484418,"data":"  ep 16 [200/541] loss 9.917\n"}
+,{"stream_name":"stdout","time":3534.905884312,"data":"  ep 16 [250/541] loss 9.269\n"}
+,{"stream_name":"stdout","time":3552.297759394,"data":"  ep 16 [300/541] loss 9.075\n"}
+,{"stream_name":"stdout","time":3569.776356252,"data":"  ep 16 [350/541] loss 9.008\n"}
+,{"stream_name":"stdout","time":3587.926890212,"data":"  ep 16 [400/541] loss 9.051\n"}
+,{"stream_name":"stdout","time":3605.323456212,"data":"  ep 16 [450/541] loss 8.884\n"}
+,{"stream_name":"stdout","time":3623.447597819,"data":"  ep 16 [500/541] loss 8.880\n"}
+,{"stream_name":"stdout","time":3639.497740769,"data":"ep  16 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 8.876 | val loss 15.939 | val CER 0.1283 | WER-space 0.724 | acc 0.134 | 3.3 min\n"}
+,{"stream_name":"stdout","time":3658.014487948,"data":"  ep 17 [50/542] loss 7.920\n"}
+,{"stream_name":"stdout","time":3675.418165108,"data":"  ep 17 [100/542] loss 7.244\n"}
+,{"stream_name":"stdout","time":3692.34220212,"data":"  ep 17 [150/542] loss 7.023\n"}
+,{"stream_name":"stdout","time":3712.72275913,"data":"  ep 17 [200/542] loss 7.822\n"}
+,{"stream_name":"stdout","time":3734.695836702,"data":"  ep 17 [250/542] loss 8.776\n"}
+,{"stream_name":"stdout","time":3754.995671994,"data":"  ep 17 [300/542] loss 8.963\n"}
+,{"stream_name":"stdout","time":3772.10921453,"data":"  ep 17 [350/542] loss 8.741\n"}
+,{"stream_name":"stdout","time":3789.72714162,"data":"  ep 17 [400/542] loss 8.671\n"}
+,{"stream_name":"stdout","time":3809.351503806,"data":"  ep 17 [450/542] loss 8.946\n"}
+,{"stream_name":"stdout","time":3824.691136339,"data":"  ep 17 [500/542] loss 8.605\n"}
+,{"stream_name":"stdout","time":3840.343241394,"data":"ep  17 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 8.446 | val loss 13.780 | val CER 0.1173 | WER-space 0.700 | acc 0.134 | 3.3 min *\n"}
+,{"stream_name":"stdout","time":3856.852423503,"data":"  ep 18 [50/541] loss 6.095\n"}
+,{"stream_name":"stdout","time":3878.129245299,"data":"  ep 18 [100/541] loss 8.354\n"}
+,{"stream_name":"stdout","time":3897.1283446,"data":"  ep 18 [150/541] loss 8.505\n"}
+,{"stream_name":"stdout","time":3914.762287623,"data":"  ep 18 [200/541] loss 8.013\n"}
+,{"stream_name":"stdout","time":3932.009761445,"data":"  ep 18 [250/541] loss 7.755\n"}
+,{"stream_name":"stdout","time":3948.780362758,"data":"  ep 18 [300/541] loss 7.533\n"}
+,{"stream_name":"stdout","time":3967.416481291,"data":"  ep 18 [350/541] loss 7.620\n"}
+,{"stream_name":"stdout","time":3987.737216479,"data":"  ep 18 [400/541] loss 7.859\n"}
+,{"stream_name":"stdout","time":4006.98612293,"data":"  ep 18 [450/541] loss 7.939\n"}
+,{"stream_name":"stdout","time":4025.147769963,"data":"  ep 18 [500/541] loss 7.883\n"}
+,{"stream_name":"stdout","time":4041.001994015,"data":"ep  18 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 7.856 | val loss 16.015 | val CER 0.1223 | WER-space 0.681 | acc 0.165 | 3.3 min\n"}
+,{"stream_name":"stdout","time":4059.089121155,"data":"  ep 19 [50/542] loss 5.532\n"}
+,{"stream_name":"stdout","time":4076.561964349,"data":"  ep 19 [100/542] loss 5.455\n"}
+,{"stream_name":"stdout","time":4096.912879987,"data":"  ep 19 [150/542] loss 6.214\n"}
+,{"stream_name":"stdout","time":4113.870001546,"data":"  ep 19 [200/542] loss 6.171\n"}
+,{"stream_name":"stdout","time":4131.407829938,"data":"  ep 19 [250/542] loss 6.316\n"}
+,{"stream_name":"stdout","time":4150.285733025,"data":"  ep 19 [300/542] loss 6.742\n"}
+,{"stream_name":"stdout","time":4170.394080241,"data":"  ep 19 [350/542] loss 7.129\n"}
+,{"stream_name":"stdout","time":4187.894789443,"data":"  ep 19 [400/542] loss 7.288\n"}
+,{"stream_name":"stdout","time":4204.556423245,"data":"  ep 19 [450/542] loss 7.232\n"}
+,{"stream_name":"stdout","time":4222.964262459,"data":"  ep 19 [500/542] loss 7.292\n"}
+,{"stream_name":"stdout","time":4242.986434232,"data":"ep  19 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 7.539 | val loss 14.807 | val CER 0.1176 | WER-space 0.685 | acc 0.175 | 3.4 min\n"}
+,{"stream_name":"stdout","time":4263.730987736,"data":"  ep 20 [50/541] loss 7.978\n"}
+,{"stream_name":"stdout","time":4283.31877191,"data":"  ep 20 [100/541] loss 7.609\n"}
+,{"stream_name":"stdout","time":4301.751368952,"data":"  ep 20 [150/541] loss 7.497\n"}
+,{"stream_name":"stdout","time":4321.163692698,"data":"  ep 20 [200/541] loss 7.643\n"}
+,{"stream_name":"stdout","time":4339.673900403,"data":"  ep 20 [250/541] loss 7.607\n"}
+,{"stream_name":"stdout","time":4358.064613277,"data":"  ep 20 [300/541] loss 7.543\n"}
+,{"stream_name":"stdout","time":4375.087780176,"data":"  ep 20 [350/541] loss 7.247\n"}
+,{"stream_name":"stdout","time":4394.113828473,"data":"  ep 20 [400/541] loss 7.273\n"}
+,{"stream_name":"stdout","time":4411.808159385,"data":"  ep 20 [450/541] loss 7.186\n"}
+,{"stream_name":"stdout","time":4429.351450249,"data":"  ep 20 [500/541] loss 7.131\n"}
+,{"stream_name":"stdout","time":4443.846506913,"data":"ep  20 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 6.968 | val loss 14.864 | val CER 0.1101 | WER-space 0.657 | acc 0.196 | 3.3 min *\n"}
+,{"stream_name":"stdout","time":4462.215062551,"data":"  ep 21 [50/541] loss 7.409\n"}
+,{"stream_name":"stdout","time":4479.486883944,"data":"  ep 21 [100/541] loss 6.305\n"}
+,{"stream_name":"stdout","time":4500.555598224,"data":"  ep 21 [150/541] loss 6.997\n"}
+,{"stream_name":"stdout","time":4517.147430805,"data":"  ep 21 [200/541] loss 6.562\n"}
+,{"stream_name":"stdout","time":4534.123651809,"data":"  ep 21 [250/541] loss 6.376\n"}
+,{"stream_name":"stdout","time":4548.592840153,"data":"  ep 21 [300/541] loss 5.999\n"}
+,{"stream_name":"stdout","time":4568.742336091,"data":"  ep 21 [350/541] loss 6.237\n"}
+,{"stream_name":"stdout","time":4588.08876134,"data":"  ep 21 [400/541] loss 6.426\n"}
+,{"stream_name":"stdout","time":4607.144595186,"data":"  ep 21 [450/541] loss 6.491\n"}
+,{"stream_name":"stdout","time":4626.158432242,"data":"  ep 21 [500/541] loss 6.635\n"}
+,{"stream_name":"stdout","time":4643.885139952,"data":"ep  21 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 6.707 | val loss 14.798 | val CER 0.1109 | WER-space 0.663 | acc 0.201 | 3.3 min\n"}
+,{"stream_name":"stdout","time":4662.592215148,"data":"  ep 22 [50/542] loss 5.302\n"}
+,{"stream_name":"stdout","time":4679.572889864,"data":"  ep 22 [100/542] loss 5.485\n"}
+,{"stream_name":"stdout","time":4700.961623224,"data":"  ep 22 [150/542] loss 6.125\n"}
+,{"stream_name":"stdout","time":4718.077362043,"data":"  ep 22 [200/542] loss 6.254\n"}
+,{"stream_name":"stdout","time":4737.86661942,"data":"  ep 22 [250/542] loss 6.464\n"}
+,{"stream_name":"stdout","time":4755.545289092,"data":"  ep 22 [300/542] loss 6.401\n"}
+,{"stream_name":"stdout","time":4773.708109277,"data":"  ep 22 [350/542] loss 6.358\n"}
+,{"stream_name":"stdout","time":4790.717443502,"data":"  ep 22 [400/542] loss 6.258\n"}
+,{"stream_name":"stdout","time":4810.014418066,"data":"  ep 22 [450/542] loss 6.312\n"}
+,{"stream_name":"stdout","time":4825.517531606,"data":"  ep 22 [500/542] loss 6.056\n"}
+,{"stream_name":"stdout","time":4843.670163835,"data":"ep  22 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 6.184 | val loss 14.281 | val CER 0.1105 | WER-space 0.673 | acc 0.139 | 3.3 min\n"}
+,{"stream_name":"stdout","time":4861.76417461,"data":"  ep 23 [50/541] loss 5.424\n"}
+,{"stream_name":"stdout","time":4880.240550173,"data":"  ep 23 [100/541] loss 5.548\n"}
+,{"stream_name":"stdout","time":4898.641333852,"data":"  ep 23 [150/541] loss 5.491\n"}
+,{"stream_name":"stdout","time":4917.55275019,"data":"  ep 23 [200/541] loss 5.648\n"}
+,{"stream_name":"stdout","time":4935.911824261,"data":"  ep 23 [250/541] loss 5.637\n"}
+,{"stream_name":"stdout","time":4955.387137245,"data":"  ep 23 [300/541] loss 5.832\n"}
+,{"stream_name":"stdout","time":4971.894618238,"data":"  ep 23 [350/541] loss 5.692\n"}
+,{"stream_name":"stdout","time":4990.445898433,"data":"  ep 23 [400/541] loss 5.722\n"}
+,{"stream_name":"stdout","time":5011.366094902,"data":"  ep 23 [450/541] loss 5.995\n"}
+,{"stream_name":"stdout","time":5028.097042859,"data":"  ep 23 [500/541] loss 5.960\n"}
+,{"stream_name":"stdout","time":5044.570549574,"data":"ep  23 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 5.912 | val loss 14.827 | val CER 0.1083 | WER-space 0.679 | acc 0.139 | 3.3 min *\n"}
+,{"stream_name":"stdout","time":5064.360274387,"data":"  ep 24 [50/542] loss 5.206\n"}
+,{"stream_name":"stdout","time":5081.733154709,"data":"  ep 24 [100/542] loss 5.415\n"}
+,{"stream_name":"stdout","time":5100.294245548,"data":"  ep 24 [150/542] loss 5.658\n"}
+,{"stream_name":"stdout","time":5118.270126683,"data":"  ep 24 [200/542] loss 5.694\n"}
+,{"stream_name":"stdout","time":5138.197149758,"data":"  ep 24 [250/542] loss 5.884\n"}
+,{"stream_name":"stdout","time":5158.68496938,"data":"  ep 24 [300/542] loss 5.941\n"}
+,{"stream_name":"stdout","time":5176.414305963,"data":"  ep 24 [350/542] loss 5.785\n"}
+,{"stream_name":"stdout","time":5192.958248201,"data":"  ep 24 [400/542] loss 5.521\n"}
+,{"stream_name":"stdout","time":5209.930832455,"data":"  ep 24 [450/542] loss 5.467\n"}
+,{"stream_name":"stdout","time":5228.963531832,"data":"  ep 24 [500/542] loss 5.473\n"}
+,{"stream_name":"stdout","time":5245.868389633,"data":"ep  24 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 5.495 | val loss 16.780 | val CER 0.1147 | WER-space 0.690 | acc 0.165 | 3.3 min\n"}
+,{"stream_name":"stdout","time":5264.278848143,"data":"  ep 25 [50/542] loss 4.686\n"}
+,{"stream_name":"stdout","time":5284.902399288,"data":"  ep 25 [100/542] loss 5.409\n"}
+,{"stream_name":"stdout","time":5302.333846515,"data":"  ep 25 [150/542] loss 4.879\n"}
+,{"stream_name":"stdout","time":5321.368650018,"data":"  ep 25 [200/542] loss 5.047\n"}
+,{"stream_name":"stdout","time":5338.657895043,"data":"  ep 25 [250/542] loss 5.108\n"}
+,{"stream_name":"stdout","time":5356.982037864,"data":"  ep 25 [300/542] loss 5.260\n"}
+,{"stream_name":"stdout","time":5374.91826016,"data":"  ep 25 [350/542] loss 5.248\n"}
+,{"stream_name":"stdout","time":5391.683697758,"data":"  ep 25 [400/542] loss 5.308\n"}
+,{"stream_name":"stdout","time":5410.360896998,"data":"  ep 25 [450/542] loss 5.315\n"}
+,{"stream_name":"stdout","time":5428.954472651,"data":"  ep 25 [500/542] loss 5.320\n"}
+,{"stream_name":"stdout","time":5445.453586738,"data":"ep  25 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 5.310 | val loss 15.298 | val CER 0.1086 | WER-space 0.679 | acc 0.191 | 3.3 min\n"}
+,{"stream_name":"stdout","time":5462.836669148,"data":"  ep 26 [50/541] loss 3.587\n"}
+,{"stream_name":"stdout","time":5481.109998956,"data":"  ep 26 [100/541] loss 3.764\n"}
+,{"stream_name":"stdout","time":5497.022387768,"data":"  ep 26 [150/541] loss 3.887\n"}
+,{"stream_name":"stdout","time":5514.871722538,"data":"  ep 26 [200/541] loss 4.035\n"}
+,{"stream_name":"stdout","time":5532.497458845,"data":"  ep 26 [250/541] loss 4.143\n"}
+,{"stream_name":"stdout","time":5551.207937465,"data":"  ep 26 [300/541] loss 4.327\n"}
+,{"stream_name":"stdout","time":5571.897244725,"data":"  ep 26 [350/541] loss 4.648\n"}
+,{"stream_name":"stdout","time":5591.095124593,"data":"  ep 26 [400/541] loss 4.747\n"}
+,{"stream_name":"stdout","time":5609.879743423,"data":"  ep 26 [450/541] loss 4.905\n"}
+,{"stream_name":"stdout","time":5628.314627368,"data":"  ep 26 [500/541] loss 4.886\n"}
+,{"stream_name":"stdout","time":5645.309473004,"data":"ep  26 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 4.942 | val loss 16.424 | val CER 0.1089 | WER-space 0.651 | acc 0.170 | 3.3 min\n"}
+,{"stream_name":"stdout","time":5666.300881193,"data":"  ep 27 [50/542] loss 5.612\n"}
+,{"stream_name":"stdout","time":5684.304511979,"data":"  ep 27 [100/542] loss 5.250\n"}
+,{"stream_name":"stdout","time":5703.765294203,"data":"  ep 27 [150/542] loss 5.310\n"}
+,{"stream_name":"stdout","time":5723.912261631,"data":"  ep 27 [200/542] loss 5.313\n"}
+,{"stream_name":"stdout","time":5743.024592943,"data":"  ep 27 [250/542] loss 5.520\n"}
+,{"stream_name":"stdout","time":5760.701347954,"data":"  ep 27 [300/542] loss 5.252\n"}
+,{"stream_name":"stdout","time":5776.89199717,"data":"  ep 27 [350/542] loss 4.905\n"}
+,{"stream_name":"stdout","time":5795.96412017,"data":"  ep 27 [400/542] loss 4.952\n"}
+,{"stream_name":"stdout","time":5814.090790011,"data":"  ep 27 [450/542] loss 4.996\n"}
+,{"stream_name":"stdout","time":5829.344226021,"data":"  ep 27 [500/542] loss 4.770\n"}
+,{"stream_name":"stdout","time":5845.918383268,"data":"ep  27 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 4.678 | val loss 16.620 | val CER 0.1067 | WER-space 0.643 | acc 0.206 | 3.3 min *\n"}
+,{"stream_name":"stdout","time":5865.328416507,"data":"  ep 28 [50/541] loss 4.666\n"}
+,{"stream_name":"stdout","time":5882.138889741,"data":"  ep 28 [100/541] loss 4.077\n"}
+,{"stream_name":"stdout","time":5902.556717934,"data":"  ep 28 [150/541] loss 4.449\n"}
+,{"stream_name":"stdout","time":5916.993608701,"data":"  ep 28 [200/541] loss 3.996\n"}
+,{"stream_name":"stdout","time":5931.743845142,"data":"  ep 28 [250/541] loss 3.763\n"}
+,{"stream_name":"stdout","time":5949.496896106,"data":"  ep 28 [300/541] loss 3.953\n"}
+,{"stream_name":"stdout","time":5970.816372609,"data":"  ep 28 [350/541] loss 4.136\n"}
+,{"stream_name":"stdout","time":5989.116922762,"data":"  ep 28 [400/541] loss 4.190\n"}
+,{"stream_name":"stdout","time":6009.356616055,"data":"  ep 28 [450/541] loss 4.265\n"}
+,{"stream_name":"stdout","time":6027.781087159,"data":"  ep 28 [500/541] loss 4.303\n"}
+,{"stream_name":"stdout","time":6045.176901973,"data":"ep  28 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 4.384 | val loss 15.804 | val CER 0.1040 | WER-space 0.639 | acc 0.175 | 3.3 min *\n"}
+,{"stream_name":"stdout","time":6063.182624135,"data":"  ep 29 [50/541] loss 3.725\n"}
+,{"stream_name":"stdout","time":6079.52236895,"data":"  ep 29 [100/541] loss 3.556\n"}
+,{"stream_name":"stdout","time":6098.572861834,"data":"  ep 29 [150/541] loss 3.712\n"}
+,{"stream_name":"stdout","time":6115.262775246,"data":"  ep 29 [200/541] loss 3.535\n"}
+,{"stream_name":"stdout","time":6133.261598269,"data":"  ep 29 [250/541] loss 3.708\n"}
+,{"stream_name":"stdout","time":6150.165977575,"data":"  ep 29 [300/541] loss 3.687\n"}
+,{"stream_name":"stdout","time":6169.463204072,"data":"  ep 29 [350/541] loss 3.804\n"}
+,{"stream_name":"stdout","time":6190.25636026,"data":"  ep 29 [400/541] loss 3.903\n"}
+,{"stream_name":"stdout","time":6208.765636157,"data":"  ep 29 [450/541] loss 3.863\n"}
+,{"stream_name":"stdout","time":6228.136356344,"data":"  ep 29 [500/541] loss 4.032\n"}
+,{"stream_name":"stdout","time":6246.826440136,"data":"ep  29 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 4.102 | val loss 16.031 | val CER 0.1062 | WER-space 0.657 | acc 0.191 | 3.4 min\n"}
+,{"stream_name":"stdout","time":6263.929768632,"data":"  ep 30 [50/541] loss 3.087\n"}
+,{"stream_name":"stdout","time":6282.007508102,"data":"  ep 30 [100/541] loss 3.186\n"}
+,{"stream_name":"stdout","time":6298.81231963,"data":"  ep 30 [150/541] loss 3.198\n"}
+,{"stream_name":"stdout","time":6318.213129417,"data":"  ep 30 [200/541] loss 3.367\n"}
+,{"stream_name":"stdout","time":6336.629105487,"data":"  ep 30 [250/541] loss 3.450\n"}
+,{"stream_name":"stdout","time":6355.73782441,"data":"  ep 30 [300/541] loss 3.560\n"}
+,{"stream_name":"stdout","time":6375.652523084,"data":"  ep 30 [350/541] loss 3.719\n"}
+,{"stream_name":"stdout","time":6394.234558834,"data":"  ep 30 [400/541] loss 3.746\n"}
+,{"stream_name":"stdout","time":6411.900221069,"data":"  ep 30 [450/541] loss 3.769\n"}
+,{"stream_name":"stdout","time":6427.821120193,"data":"  ep 30 [500/541] loss 3.784\n"}
+,{"stream_name":"stdout","time":6447.555907367,"data":"ep  30 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 3.918 | val loss 16.439 | val CER 0.1090 | WER-space 0.659 | acc 0.175 | 3.3 min\n"}
+,{"stream_name":"stdout","time":6465.421742853,"data":"  ep 31 [50/541] loss 3.386\n"}
+,{"stream_name":"stdout","time":6483.799082197,"data":"  ep 31 [100/541] loss 3.641\n"}
+,{"stream_name":"stdout","time":6502.635919744,"data":"  ep 31 [150/541] loss 3.589\n"}
+,{"stream_name":"stdout","time":6523.183729502,"data":"  ep 31 [200/541] loss 3.921\n"}
+,{"stream_name":"stdout","time":6541.780577079,"data":"  ep 31 [250/541] loss 3.872\n"}
+,{"stream_name":"stdout","time":6558.342456804,"data":"  ep 31 [300/541] loss 3.750\n"}
+,{"stream_name":"stdout","time":6575.577680145,"data":"  ep 31 [350/541] loss 3.649\n"}
+,{"stream_name":"stdout","time":6594.638826086,"data":"  ep 31 [400/541] loss 3.637\n"}
+,{"stream_name":"stdout","time":6613.829609545,"data":"  ep 31 [450/541] loss 3.650\n"}
+,{"stream_name":"stdout","time":6632.1705367,"data":"  ep 31 [500/541] loss 3.709\n"}
+,{"stream_name":"stdout","time":6647.908462823,"data":"ep  31 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 3.657 | val loss 16.543 | val CER 0.1075 | WER-space 0.661 | acc 0.211 | 3.3 min\n"}
+,{"stream_name":"stdout","time":6666.478027557,"data":"  ep 32 [50/541] loss 3.632\n"}
+,{"stream_name":"stdout","time":6684.751409535,"data":"  ep 32 [100/541] loss 3.559\n"}
+,{"stream_name":"stdout","time":6705.01153541,"data":"  ep 32 [150/541] loss 3.806\n"}
+,{"stream_name":"stdout","time":6723.627850626,"data":"  ep 32 [200/541] loss 3.552\n"}
+,{"stream_name":"stdout","time":6741.819554974,"data":"  ep 32 [250/541] loss 3.541\n"}
+,{"stream_name":"stdout","time":6760.446826699,"data":"  ep 32 [300/541] loss 3.501\n"}
+,{"stream_name":"stdout","time":6777.819593841,"data":"  ep 32 [350/541] loss 3.438\n"}
+,{"stream_name":"stdout","time":6795.289051279,"data":"  ep 32 [400/541] loss 3.393\n"}
+,{"stream_name":"stdout","time":6812.715090015,"data":"  ep 32 [450/541] loss 3.397\n"}
+,{"stream_name":"stdout","time":6831.111491815,"data":"  ep 32 [500/541] loss 3.456\n"}
+,{"stream_name":"stdout","time":6847.326183168,"data":"ep  32 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 3.462 | val loss 15.865 | val CER 0.1058 | WER-space 0.667 | acc 0.196 | 3.3 min\n"}
+,{"stream_name":"stdout","time":6865.530444544,"data":"  ep 33 [50/542] loss 2.956\n"}
+,{"stream_name":"stdout","time":6883.3392678,"data":"  ep 33 [100/542] loss 3.029\n"}
+,{"stream_name":"stdout","time":6900.51749688,"data":"  ep 33 [150/542] loss 3.013\n"}
+,{"stream_name":"stdout","time":6918.363277993,"data":"  ep 33 [200/542] loss 3.017\n"}
+,{"stream_name":"stdout","time":6937.686308326,"data":"  ep 33 [250/542] loss 3.084\n"}
+,{"stream_name":"stdout","time":6956.753051972,"data":"  ep 33 [300/542] loss 3.162\n"}
+,{"stream_name":"stdout","time":6972.112665841,"data":"  ep 33 [350/542] loss 3.104\n"}
+,{"stream_name":"stdout","time":6992.96174292,"data":"  ep 33 [400/542] loss 3.230\n"}
+,{"stream_name":"stdout","time":7010.242959916,"data":"  ep 33 [450/542] loss 3.132\n"}
+,{"stream_name":"stdout","time":7029.284443655,"data":"  ep 33 [500/542] loss 3.210\n"}
+,{"stream_name":"stdout","time":7047.404449325,"data":"ep  33 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 3.286 | val loss 16.472 | val CER 0.1009 | WER-space 0.647 | acc 0.186 | 3.3 min *\n"}
+,{"stream_name":"stdout","time":7067.815028618,"data":"  ep 34 [50/541] loss 3.469\n"}
+,{"stream_name":"stdout","time":7086.846212729,"data":"  ep 34 [100/541] loss 3.105\n"}
+,{"stream_name":"stdout","time":7103.494170649,"data":"  ep 34 [150/541] loss 2.894\n"}
+,{"stream_name":"stdout","time":7122.0077753,"data":"  ep 34 [200/541] loss 2.791\n"}
+,{"stream_name":"stdout","time":7138.988489023,"data":"  ep 34 [250/541] loss 2.854\n"}
+,{"stream_name":"stdout","time":7155.275745894,"data":"  ep 34 [300/541] loss 2.830\n"}
+,{"stream_name":"stdout","time":7174.301698821,"data":"  ep 34 [350/541] loss 2.832\n"}
+,{"stream_name":"stdout","time":7193.114732914,"data":"  ep 34 [400/541] loss 2.937\n"}
+,{"stream_name":"stdout","time":7209.770215963,"data":"  ep 34 [450/541] loss 2.907\n"}
+,{"stream_name":"stdout","time":7228.135621765,"data":"  ep 34 [500/541] loss 2.958\n"}
+,{"stream_name":"stdout","time":7246.174784855,"data":"ep  34 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 3.107 | val loss 18.240 | val CER 0.1090 | WER-space 0.641 | acc 0.201 | 3.3 min\n"}
+,{"stream_name":"stdout","time":7265.770139238,"data":"  ep 35 [50/541] loss 2.245\n"}
+,{"stream_name":"stdout","time":7286.910546509,"data":"  ep 35 [100/541] loss 2.982\n"}
+,{"stream_name":"stdout","time":7305.812146792,"data":"  ep 35 [150/541] loss 2.961\n"}
+,{"stream_name":"stdout","time":7323.691479612,"data":"  ep 35 [200/541] loss 2.872\n"}
+,{"stream_name":"stdout","time":7343.112721097,"data":"  ep 35 [250/541] loss 2.846\n"}
+,{"stream_name":"stdout","time":7361.651717961,"data":"  ep 35 [300/541] loss 2.971\n"}
+,{"stream_name":"stdout","time":7377.019455645,"data":"  ep 35 [350/541] loss 2.820\n"}
+,{"stream_name":"stdout","time":7397.373933788,"data":"  ep 35 [400/541] loss 2.914\n"}
+,{"stream_name":"stdout","time":7414.658972661,"data":"  ep 35 [450/541] loss 2.933\n"}
+,{"stream_name":"stdout","time":7431.510327492,"data":"  ep 35 [500/541] loss 2.925\n"}
+,{"stream_name":"stdout","time":7447.231584197,"data":"ep  35 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 2.902 | val loss 16.238 | val CER 0.1039 | WER-space 0.681 | acc 0.134 | 3.3 min\n"}
+,{"stream_name":"stdout","time":7466.112353492,"data":"  ep 36 [50/541] loss 2.567\n"}
+,{"stream_name":"stdout","time":7482.856215181,"data":"  ep 36 [100/541] loss 2.392\n"}
+,{"stream_name":"stdout","time":7501.212287104,"data":"  ep 36 [150/541] loss 2.539\n"}
+,{"stream_name":"stdout","time":7519.975082117,"data":"  ep 36 [200/541] loss 2.784\n"}
+,{"stream_name":"stdout","time":7539.680197402,"data":"  ep 36 [250/541] loss 2.914\n"}
+,{"stream_name":"stdout","time":7558.612285616,"data":"  ep 36 [300/541] loss 2.983\n"}
+,{"stream_name":"stdout","time":7577.429317125,"data":"  ep 36 [350/541] loss 2.916\n"}
+,{"stream_name":"stdout","time":7596.389501381,"data":"  ep 36 [400/541] loss 2.849\n"}
+,{"stream_name":"stdout","time":7614.016762651,"data":"  ep 36 [450/541] loss 2.812\n"}
+,{"stream_name":"stdout","time":7630.425819699,"data":"  ep 36 [500/541] loss 2.767\n"}
+,{"stream_name":"stdout","time":7648.294437674,"data":"ep  36 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 2.769 | val loss 17.501 | val CER 0.1059 | WER-space 0.651 | acc 0.180 | 3.3 min\n"}
+,{"stream_name":"stdout","time":7666.953281415,"data":"  ep 37 [50/541] loss 2.763\n"}
+,{"stream_name":"stdout","time":7684.506159123,"data":"  ep 37 [100/541] loss 2.821\n"}
+,{"stream_name":"stdout","time":7706.29065187,"data":"  ep 37 [150/541] loss 2.866\n"}
+,{"stream_name":"stdout","time":7725.4900963,"data":"  ep 37 [200/541] loss 2.977\n"}
+,{"stream_name":"stdout","time":7744.047346909,"data":"  ep 37 [250/541] loss 3.048\n"}
+,{"stream_name":"stdout","time":7763.070433751,"data":"  ep 37 [300/541] loss 2.992\n"}
+,{"stream_name":"stdout","time":7779.097302239,"data":"  ep 37 [350/541] loss 2.812\n"}
+,{"stream_name":"stdout","time":7794.56782956,"data":"  ep 37 [400/541] loss 2.669\n"}
+,{"stream_name":"stdout","time":7815.769020972,"data":"  ep 37 [450/541] loss 2.814\n"}
+,{"stream_name":"stdout","time":7831.617693785,"data":"  ep 37 [500/541] loss 2.720\n"}
+,{"stream_name":"stdout","time":7848.214398323,"data":"ep  37 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 2.708 | val loss 17.642 | val CER 0.1056 | WER-space 0.665 | acc 0.175 | 3.3 min\n"}
+,{"stream_name":"stdout","time":7869.098485638,"data":"  ep 38 [50/542] loss 2.685\n"}
+,{"stream_name":"stdout","time":7885.595395282,"data":"  ep 38 [100/542] loss 2.645\n"}
+,{"stream_name":"stdout","time":7901.928847311,"data":"  ep 38 [150/542] loss 2.525\n"}
+,{"stream_name":"stdout","time":7920.152688455,"data":"  ep 38 [200/542] loss 2.407\n"}
+,{"stream_name":"stdout","time":7940.095016607,"data":"  ep 38 [250/542] loss 2.480\n"}
+,{"stream_name":"stdout","time":7957.470491589,"data":"  ep 38 [300/542] loss 2.430\n"}
+,{"stream_name":"stdout","time":7976.10776433,"data":"  ep 38 [350/542] loss 2.480\n"}
+,{"stream_name":"stdout","time":7995.589078405,"data":"  ep 38 [400/542] loss 2.470\n"}
+,{"stream_name":"stdout","time":8012.599650693,"data":"  ep 38 [450/542] loss 2.501\n"}
+,{"stream_name":"stdout","time":8032.038361722,"data":"  ep 38 [500/542] loss 2.561\n"}
+,{"stream_name":"stdout","time":8048.739803844,"data":"ep  38 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 2.569 | val loss 17.556 | val CER 0.1058 | WER-space 0.649 | acc 0.170 | 3.3 min\n"}
+,{"stream_name":"stdout","time":8067.775086188,"data":"  ep 39 [50/541] loss 2.097\n"}
+,{"stream_name":"stdout","time":8084.858508701,"data":"  ep 39 [100/541] loss 2.337\n"}
+,{"stream_name":"stdout","time":8100.459542082,"data":"  ep 39 [150/541] loss 2.118\n"}
+,{"stream_name":"stdout","time":8121.814897713,"data":"  ep 39 [200/541] loss 2.406\n"}
+,{"stream_name":"stdout","time":8141.638255005,"data":"  ep 39 [250/541] loss 2.457\n"}
+,{"stream_name":"stdout","time":8158.726556692,"data":"  ep 39 [300/541] loss 2.392\n"}
+,{"stream_name":"stdout","time":8178.179609445,"data":"  ep 39 [350/541] loss 2.450\n"}
+,{"stream_name":"stdout","time":8196.837928056,"data":"  ep 39 [400/541] loss 2.494\n"}
+,{"stream_name":"stdout","time":8214.758562955,"data":"  ep 39 [450/541] loss 2.507\n"}
+,{"stream_name":"stdout","time":8232.131089967,"data":"  ep 39 [500/541] loss 2.460\n"}
+,{"stream_name":"stdout","time":8248.68605591,"data":"ep  39 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 2.431 | val loss 17.178 | val CER 0.0989 | WER-space 0.621 | acc 0.222 | 3.3 min *\n"}
+,{"stream_name":"stdout","time":8265.692569978,"data":"  ep 40 [50/541] loss 1.454\n"}
+,{"stream_name":"stdout","time":8282.785230662,"data":"  ep 40 [100/541] loss 2.016\n"}
+,{"stream_name":"stdout","time":8300.546756689,"data":"  ep 40 [150/541] loss 1.922\n"}
+,{"stream_name":"stdout","time":8317.975587442,"data":"  ep 40 [200/541] loss 1.922\n"}
+,{"stream_name":"stdout","time":8335.926495799,"data":"  ep 40 [250/541] loss 1.955\n"}
+,{"stream_name":"stdout","time":8353.361603515,"data":"  ep 40 [300/541] loss 1.992\n"}
+,{"stream_name":"stdout","time":8374.691746004,"data":"  ep 40 [350/541] loss 2.095\n"}
+,{"stream_name":"stdout","time":8393.092238215,"data":"  ep 40 [400/541] loss 2.240\n"}
+,{"stream_name":"stdout","time":8411.943889948,"data":"  ep 40 [450/541] loss 2.206\n"}
+,{"stream_name":"stdout","time":8429.897260168,"data":"  ep 40 [500/541] loss 2.236\n"}
+,{"stream_name":"stdout","time":8447.603961165,"data":"ep  40 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 2.283 | val loss 16.875 | val CER 0.1000 | WER-space 0.613 | acc 0.227 | 3.3 min\n"}
+,{"stream_name":"stdout","time":8469.243299114,"data":"  ep 41 [50/542] loss 2.626\n"}
+,{"stream_name":"stdout","time":8486.329323488,"data":"  ep 41 [100/542] loss 2.326\n"}
+,{"stream_name":"stdout","time":8504.708829852,"data":"  ep 41 [150/542] loss 2.364\n"}
+,{"stream_name":"stdout","time":8523.117537714,"data":"  ep 41 [200/542] loss 2.266\n"}
+,{"stream_name":"stdout","time":8539.36397658,"data":"  ep 41 [250/542] loss 2.127\n"}
+,{"stream_name":"stdout","time":8557.678448206,"data":"  ep 41 [300/542] loss 2.035\n"}
+,{"stream_name":"stdout","time":8573.629001989,"data":"  ep 41 [350/542] loss 2.018\n"}
+,{"stream_name":"stdout","time":8591.332717549,"data":"  ep 41 [400/542] loss 2.034\n"}
+,{"stream_name":"stdout","time":8611.395456882,"data":"  ep 41 [450/542] loss 2.122\n"}
+,{"stream_name":"stdout","time":8629.234847819,"data":"  ep 41 [500/542] loss 2.129\n"}
+,{"stream_name":"stdout","time":8648.037887543,"data":"ep  41 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 2.182 | val loss 17.409 | val CER 0.1065 | WER-space 0.629 | acc 0.191 | 3.3 min\n"}
+,{"stream_name":"stdout","time":8666.406050121,"data":"  ep 42 [50/541] loss 1.526\n"}
+,{"stream_name":"stdout","time":8684.422988467,"data":"  ep 42 [100/541] loss 1.545\n"}
+,{"stream_name":"stdout","time":8702.212592128,"data":"  ep 42 [150/541] loss 1.751\n"}
+,{"stream_name":"stdout","time":8720.586988806,"data":"  ep 42 [200/541] loss 1.874\n"}
+,{"stream_name":"stdout","time":8740.556575696,"data":"  ep 42 [250/541] loss 1.956\n"}
+,{"stream_name":"stdout","time":8759.414882677,"data":"  ep 42 [300/541] loss 1.977\n"}
+,{"stream_name":"stdout","time":8778.766852214,"data":"  ep 42 [350/541] loss 2.065\n"}
+,{"stream_name":"stdout","time":8796.395831633,"data":"  ep 42 [400/541] loss 2.089\n"}
+,{"stream_name":"stdout","time":8815.115063619,"data":"  ep 42 [450/541] loss 2.075\n"}
+,{"stream_name":"stdout","time":8832.801650301,"data":"  ep 42 [500/541] loss 2.106\n"}
+,{"stream_name":"stdout","time":8848.569159575,"data":"ep  42 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 2.079 | val loss 16.719 | val CER 0.0997 | WER-space 0.609 | acc 0.237 | 3.3 min\n"}
+,{"stream_name":"stdout","time":8866.041875214,"data":"  ep 43 [50/540] loss 1.733\n"}
+,{"stream_name":"stdout","time":8882.643371493,"data":"  ep 43 [100/540] loss 1.774\n"}
+,{"stream_name":"stdout","time":8901.425543189,"data":"  ep 43 [150/540] loss 2.046\n"}
+,{"stream_name":"stdout","time":8921.511376442,"data":"  ep 43 [200/540] loss 2.149\n"}
+,{"stream_name":"stdout","time":8941.747608973,"data":"  ep 43 [250/540] loss 2.142\n"}
+,{"stream_name":"stdout","time":8961.155765969,"data":"  ep 43 [300/540] loss 2.132\n"}
+,{"stream_name":"stdout","time":8980.08045058,"data":"  ep 43 [350/540] loss 2.060\n"}
+,{"stream_name":"stdout","time":8997.681412898,"data":"  ep 43 [400/540] loss 2.110\n"}
+,{"stream_name":"stdout","time":9016.402808379,"data":"  ep 43 [450/540] loss 2.070\n"}
+,{"stream_name":"stdout","time":9032.884163519,"data":"  ep 43 [500/540] loss 1.972\n"}
+,{"stream_name":"stdout","time":9047.986284852,"data":"ep  43 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 1.980 | val loss 17.615 | val CER 0.1033 | WER-space 0.619 | acc 0.206 | 3.3 min\n"}
+,{"stream_name":"stdout","time":9065.90692351,"data":"  ep 44 [50/542] loss 1.699\n"}
+,{"stream_name":"stdout","time":9084.655326852,"data":"  ep 44 [100/542] loss 1.914\n"}
+,{"stream_name":"stdout","time":9103.12676053,"data":"  ep 44 [150/542] loss 1.944\n"}
+,{"stream_name":"stdout","time":9124.136207408,"data":"  ep 44 [200/542] loss 1.965\n"}
+,{"stream_name":"stdout","time":9142.145102601,"data":"  ep 44 [250/542] loss 1.941\n"}
+,{"stream_name":"stdout","time":9160.760114088,"data":"  ep 44 [300/542] loss 1.912\n"}
+,{"stream_name":"stdout","time":9179.321925611,"data":"  ep 44 [350/542] loss 1.982\n"}
+,{"stream_name":"stdout","time":9196.555658372,"data":"  ep 44 [400/542] loss 1.950\n"}
+,{"stream_name":"stdout","time":9213.593574894,"data":"  ep 44 [450/542] loss 1.885\n"}
+,{"stream_name":"stdout","time":9232.146636022,"data":"  ep 44 [500/542] loss 1.930\n"}
+,{"stream_name":"stdout","time":9248.131696294,"data":"ep  44 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 1.927 | val loss 16.731 | val CER 0.0967 | WER-space 0.623 | acc 0.170 | 3.3 min *\n"}
+,{"stream_name":"stdout","time":9265.229197336,"data":"  ep 45 [50/541] loss 1.968\n"}
+,{"stream_name":"stdout","time":9282.69172786,"data":"  ep 45 [100/541] loss 1.751\n"}
+,{"stream_name":"stdout","time":9297.024137488,"data":"  ep 45 [150/541] loss 1.459\n"}
+,{"stream_name":"stdout","time":9315.316382242,"data":"  ep 45 [200/541] loss 1.527\n"}
+,{"stream_name":"stdout","time":9333.768407384,"data":"  ep 45 [250/541] loss 1.572\n"}
+,{"stream_name":"stdout","time":9352.605067483,"data":"  ep 45 [300/541] loss 1.670\n"}
+,{"stream_name":"stdout","time":9368.684835011,"data":"  ep 45 [350/541] loss 1.636\n"}
+,{"stream_name":"stdout","time":9386.642124502,"data":"  ep 45 [400/541] loss 1.634\n"}
+,{"stream_name":"stdout","time":9406.845374358,"data":"  ep 45 [450/541] loss 1.720\n"}
+,{"stream_name":"stdout","time":9429.310341355,"data":"  ep 45 [500/541] loss 1.845\n"}
+,{"stream_name":"stdout","time":9446.769219749,"data":"ep  45 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 1.852 | val loss 16.887 | val CER 0.0961 | WER-space 0.615 | acc 0.237 | 3.3 min *\n"}
+,{"stream_name":"stdout","time":9467.822951697,"data":"  ep 46 [50/541] loss 1.946\n"}
+,{"stream_name":"stdout","time":9487.387337965,"data":"  ep 46 [100/541] loss 1.929\n"}
+,{"stream_name":"stdout","time":9505.517666174,"data":"  ep 46 [150/541] loss 2.177\n"}
+,{"stream_name":"stdout","time":9525.336485611,"data":"  ep 46 [200/541] loss 2.039\n"}
+,{"stream_name":"stdout","time":9541.593171272,"data":"  ep 46 [250/541] loss 1.828\n"}
+,{"stream_name":"stdout","time":9559.725395619,"data":"  ep 46 [300/541] loss 1.793\n"}
+,{"stream_name":"stdout","time":9576.706726578,"data":"  ep 46 [350/541] loss 1.759\n"}
+,{"stream_name":"stdout","time":9593.361206021,"data":"  ep 46 [400/541] loss 1.724\n"}
+,{"stream_name":"stdout","time":9612.145952032,"data":"  ep 46 [450/541] loss 1.769\n"}
+,{"stream_name":"stdout","time":9630.102793673,"data":"  ep 46 [500/541] loss 1.725\n"}
+,{"stream_name":"stdout","time":9646.918417795,"data":"ep  46 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 1.731 | val loss 16.767 | val CER 0.1028 | WER-space 0.647 | acc 0.196 | 3.3 min\n"}
+,{"stream_name":"stdout","time":9665.536771147,"data":"  ep 47 [50/541] loss 1.262\n"}
+,{"stream_name":"stdout","time":9683.96244714,"data":"  ep 47 [100/541] loss 1.539\n"}
+,{"stream_name":"stdout","time":9703.876969605,"data":"  ep 47 [150/541] loss 1.559\n"}
+,{"stream_name":"stdout","time":9719.559975492,"data":"  ep 47 [200/541] loss 1.457\n"}
+,{"stream_name":"stdout","time":9739.137724003,"data":"  ep 47 [250/541] loss 1.571\n"}
+,{"stream_name":"stdout","time":9758.671825666,"data":"  ep 47 [300/541] loss 1.546\n"}
+,{"stream_name":"stdout","time":9776.358879579,"data":"  ep 47 [350/541] loss 1.584\n"}
+,{"stream_name":"stdout","time":9793.576573126,"data":"  ep 47 [400/541] loss 1.575\n"}
+,{"stream_name":"stdout","time":9813.232329115,"data":"  ep 47 [450/541] loss 1.675\n"}
+,{"stream_name":"stdout","time":9829.943119451,"data":"  ep 47 [500/541] loss 1.635\n"}
+,{"stream_name":"stdout","time":9846.747480621,"data":"ep  47 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 1.641 | val loss 17.335 | val CER 0.0965 | WER-space 0.605 | acc 0.222 | 3.3 min\n"}
+,{"stream_name":"stdout","time":9867.078136015,"data":"  ep 48 [50/542] loss 1.886\n"}
+,{"stream_name":"stdout","time":9883.85377537,"data":"  ep 48 [100/542] loss 1.775\n"}
+,{"stream_name":"stdout","time":9900.621339139,"data":"  ep 48 [150/542] loss 1.612\n"}
+,{"stream_name":"stdout","time":9919.995424315,"data":"  ep 48 [200/542] loss 1.654\n"}
+,{"stream_name":"stdout","time":9936.931232325,"data":"  ep 48 [250/542] loss 1.585\n"}
+,{"stream_name":"stdout","time":9953.527653481,"data":"  ep 48 [300/542] loss 1.456\n"}
+,{"stream_name":"stdout","time":9973.222123392,"data":"  ep 48 [350/542] loss 1.521\n"}
+,{"stream_name":"stdout","time":9992.764196986,"data":"  ep 48 [400/542] loss 1.518\n"}
+,{"stream_name":"stdout","time":10011.970921034,"data":"  ep 48 [450/542] loss 1.522\n"}
+,{"stream_name":"stdout","time":10030.089268546,"data":"  ep 48 [500/542] loss 1.556\n"}
+,{"stream_name":"stdout","time":10047.429511377,"data":"ep  48 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 1.566 | val loss 17.096 | val CER 0.0964 | WER-space 0.625 | acc 0.201 | 3.3 min\n"}
+,{"stream_name":"stdout","time":10066.879169323,"data":"  ep 49 [50/542] loss 1.185\n"}
+,{"stream_name":"stdout","time":10085.695697519,"data":"  ep 49 [100/542] loss 1.265\n"}
+,{"stream_name":"stdout","time":10106.293331188,"data":"  ep 49 [150/542] loss 1.474\n"}
+,{"stream_name":"stdout","time":10123.877225113,"data":"  ep 49 [200/542] loss 1.377\n"}
+,{"stream_name":"stdout","time":10143.167603841,"data":"  ep 49 [250/542] loss 1.410\n"}
+,{"stream_name":"stdout","time":10160.117179111,"data":"  ep 49 [300/542] loss 1.309\n"}
+,{"stream_name":"stdout","time":10180.932147561,"data":"  ep 49 [350/542] loss 1.471\n"}
+,{"stream_name":"stdout","time":10197.702640667,"data":"  ep 49 [400/542] loss 1.492\n"}
+,{"stream_name":"stdout","time":10214.684735835,"data":"  ep 49 [450/542] loss 1.471\n"}
+,{"stream_name":"stdout","time":10232.783361414,"data":"  ep 49 [500/542] loss 1.497\n"}
+,{"stream_name":"stdout","time":10248.297890205,"data":"ep  49 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 1.492 | val loss 17.666 | val CER 0.0998 | WER-space 0.609 | acc 0.222 | 3.3 min\n"}
+,{"stream_name":"stdout","time":10267.058765285,"data":"  ep 50 [50/541] loss 1.465\n"}
+,{"stream_name":"stdout","time":10286.566901185,"data":"  ep 50 [100/541] loss 1.562\n"}
+,{"stream_name":"stdout","time":10303.964185544,"data":"  ep 50 [150/541] loss 1.398\n"}
+,{"stream_name":"stdout","time":10323.002863667,"data":"  ep 50 [200/541] loss 1.516\n"}
+,{"stream_name":"stdout","time":10340.048467466,"data":"  ep 50 [250/541] loss 1.474\n"}
+,{"stream_name":"stdout","time":10357.507604873,"data":"  ep 50 [300/541] loss 1.451\n"}
+,{"stream_name":"stdout","time":10374.754014617,"data":"  ep 50 [350/541] loss 1.428\n"}
+,{"stream_name":"stdout","time":10393.954998499,"data":"  ep 50 [400/541] loss 1.427\n"}
+,{"stream_name":"stdout","time":10413.38180144,"data":"  ep 50 [450/541] loss 1.428\n"}
+,{"stream_name":"stdout","time":10433.142140402,"data":"  ep 50 [500/541] loss 1.523\n"}
+,{"stream_name":"stdout","time":10447.785000663,"data":"ep  50 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 1.476 | val loss 17.415 | val CER 0.0946 | WER-space 0.635 | acc 0.170 | 3.3 min *\n"}
+,{"stream_name":"stdout","time":10467.8175635,"data":"  ep 51 [50/541] loss 1.279\n"}
+,{"stream_name":"stdout","time":10485.086608373,"data":"  ep 51 [100/541] loss 1.390\n"}
+,{"stream_name":"stdout","time":10503.067707512,"data":"  ep 51 [150/541] loss 1.346\n"}
+,{"stream_name":"stdout","time":10520.621844899,"data":"  ep 51 [200/541] loss 1.323\n"}
+,{"stream_name":"stdout","time":10540.470963452,"data":"  ep 51 [250/541] loss 1.342\n"}
+,{"stream_name":"stdout","time":10558.73269761,"data":"  ep 51 [300/541] loss 1.339\n"}
+,{"stream_name":"stdout","time":10578.597652056,"data":"  ep 51 [350/541] loss 1.385\n"}
+,{"stream_name":"stdout","time":10597.578077562,"data":"  ep 51 [400/541] loss 1.428\n"}
+,{"stream_name":"stdout","time":10613.685937956,"data":"  ep 51 [450/541] loss 1.409\n"}
+,{"stream_name":"stdout","time":10631.118179616,"data":"  ep 51 [500/541] loss 1.390\n"}
+,{"stream_name":"stdout","time":10648.361568535,"data":"ep  51 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 1.391 | val loss 17.507 | val CER 0.0943 | WER-space 0.591 | acc 0.206 | 3.3 min *\n"}
+,{"stream_name":"stdout","time":10667.714022626,"data":"  ep 52 [50/541] loss 1.486\n"}
+,{"stream_name":"stdout","time":10684.563912127,"data":"  ep 52 [100/541] loss 1.477\n"}
+,{"stream_name":"stdout","time":10703.261876703,"data":"  ep 52 [150/541] loss 1.445\n"}
+,{"stream_name":"stdout","time":10720.791327343,"data":"  ep 52 [200/541] loss 1.363\n"}
+,{"stream_name":"stdout","time":10739.555372568,"data":"  ep 52 [250/541] loss 1.386\n"}
+,{"stream_name":"stdout","time":10757.839032521,"data":"  ep 52 [300/541] loss 1.384\n"}
+,{"stream_name":"stdout","time":10776.356127266,"data":"  ep 52 [350/541] loss 1.378\n"}
+,{"stream_name":"stdout","time":10792.255872952,"data":"  ep 52 [400/541] loss 1.329\n"}
+,{"stream_name":"stdout","time":10813.496152324,"data":"  ep 52 [450/541] loss 1.325\n"}
+,{"stream_name":"stdout","time":10830.358304691,"data":"  ep 52 [500/541] loss 1.264\n"}
+,{"stream_name":"stdout","time":10849.512594907,"data":"ep  52 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 1.316 | val loss 17.430 | val CER 0.0948 | WER-space 0.607 | acc 0.186 | 3.3 min\n"}
+,{"stream_name":"stdout","time":10867.263058262,"data":"  ep 53 [50/541] loss 1.119\n"}
+,{"stream_name":"stdout","time":10884.083951922,"data":"  ep 53 [100/541] loss 1.136\n"}
+,{"stream_name":"stdout","time":10902.491455184,"data":"  ep 53 [150/541] loss 1.134\n"}
+,{"stream_name":"stdout","time":10921.946363657,"data":"  ep 53 [200/541] loss 1.211\n"}
+,{"stream_name":"stdout","time":10938.418515309,"data":"  ep 53 [250/541] loss 1.161\n"}
+,{"stream_name":"stdout","time":10957.219719269,"data":"  ep 53 [300/541] loss 1.155\n"}
+,{"stream_name":"stdout","time":10975.79825778,"data":"  ep 53 [350/541] loss 1.178\n"}
+,{"stream_name":"stdout","time":10995.695493545,"data":"  ep 53 [400/541] loss 1.194\n"}
+,{"stream_name":"stdout","time":11015.870447269,"data":"  ep 53 [450/541] loss 1.283\n"}
+,{"stream_name":"stdout","time":11036.273301566,"data":"  ep 53 [500/541] loss 1.301\n"}
+,{"stream_name":"stdout","time":11051.351728323,"data":"ep  53 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 1.255 | val loss 17.846 | val CER 0.0936 | WER-space 0.587 | acc 0.232 | 3.4 min *\n"}
+,{"stream_name":"stdout","time":11070.944260263,"data":"  ep 54 [50/541] loss 1.125\n"}
+,{"stream_name":"stdout","time":11090.938059484,"data":"  ep 54 [100/541] loss 1.183\n"}
+,{"stream_name":"stdout","time":11108.553731834,"data":"  ep 54 [150/541] loss 1.139\n"}
+,{"stream_name":"stdout","time":11127.925754296,"data":"  ep 54 [200/541] loss 1.142\n"}
+,{"stream_name":"stdout","time":11144.757629454,"data":"  ep 54 [250/541] loss 1.110\n"}
+,{"stream_name":"stdout","time":11162.707527579,"data":"  ep 54 [300/541] loss 1.139\n"}
+,{"stream_name":"stdout","time":11179.842610502,"data":"  ep 54 [350/541] loss 1.146\n"}
+,{"stream_name":"stdout","time":11198.93930063,"data":"  ep 54 [400/541] loss 1.169\n"}
+,{"stream_name":"stdout","time":11217.602952248,"data":"  ep 54 [450/541] loss 1.165\n"}
+,{"stream_name":"stdout","time":11234.354687495,"data":"  ep 54 [500/541] loss 1.152\n"}
+,{"stream_name":"stdout","time":11252.018227385,"data":"ep  54 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 1.159 | val loss 17.062 | val CER 0.0920 | WER-space 0.575 | acc 0.237 | 3.3 min *\n"}
+,{"stream_name":"stdout","time":11269.283039168,"data":"  ep 55 [50/541] loss 0.752\n"}
+,{"stream_name":"stdout","time":11287.880637558,"data":"  ep 55 [100/541] loss 1.135\n"}
+,{"stream_name":"stdout","time":11306.489068904,"data":"  ep 55 [150/541] loss 1.131\n"}
+,{"stream_name":"stdout","time":11323.499431189,"data":"  ep 55 [200/541] loss 1.087\n"}
+,{"stream_name":"stdout","time":11342.995049284,"data":"  ep 55 [250/541] loss 1.174\n"}
+,{"stream_name":"stdout","time":11360.380165516,"data":"  ep 55 [300/541] loss 1.128\n"}
+,{"stream_name":"stdout","time":11380.66948195,"data":"  ep 55 [350/541] loss 1.109\n"}
+,{"stream_name":"stdout","time":11397.327389368,"data":"  ep 55 [400/541] loss 1.034\n"}
+,{"stream_name":"stdout","time":11415.182988771,"data":"  ep 55 [450/541] loss 1.065\n"}
+,{"stream_name":"stdout","time":11434.490055566,"data":"  ep 55 [500/541] loss 1.097\n"}
+,{"stream_name":"stdout","time":11451.782963824,"data":"ep  55 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 1.125 | val loss 17.718 | val CER 0.0959 | WER-space 0.629 | acc 0.191 | 3.3 min\n"}
+,{"stream_name":"stdout","time":11469.303567608,"data":"  ep 56 [50/542] loss 0.598\n"}
+,{"stream_name":"stdout","time":11488.684735258,"data":"  ep 56 [100/542] loss 1.017\n"}
+,{"stream_name":"stdout","time":11506.080514724,"data":"  ep 56 [150/542] loss 1.041\n"}
+,{"stream_name":"stdout","time":11521.111241365,"data":"  ep 56 [200/542] loss 1.028\n"}
+,{"stream_name":"stdout","time":11540.450331794,"data":"  ep 56 [250/542] loss 1.097\n"}
+,{"stream_name":"stdout","time":11559.572024326,"data":"  ep 56 [300/542] loss 1.027\n"}
+,{"stream_name":"stdout","time":11579.594191305,"data":"  ep 56 [350/542] loss 1.116\n"}
+,{"stream_name":"stdout","time":11597.321787415,"data":"  ep 56 [400/542] loss 1.105\n"}
+,{"stream_name":"stdout","time":11615.114417748,"data":"  ep 56 [450/542] loss 1.099\n"}
+,{"stream_name":"stdout","time":11632.610638432,"data":"  ep 56 [500/542] loss 1.102\n"}
+,{"stream_name":"stdout","time":11652.830423342,"data":"ep  56 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 1.131 | val loss 16.930 | val CER 0.0917 | WER-space 0.605 | acc 0.222 | 3.3 min *\n"}
+,{"stream_name":"stdout","time":11672.551400077,"data":"  ep 57 [50/542] loss 1.387\n"}
+,{"stream_name":"stdout","time":11691.119506435,"data":"  ep 57 [100/542] loss 1.072\n"}
+,{"stream_name":"stdout","time":11707.653363068,"data":"  ep 57 [150/542] loss 1.175\n"}
+,{"stream_name":"stdout","time":11727.011941457,"data":"  ep 57 [200/542] loss 1.207\n"}
+,{"stream_name":"stdout","time":11745.048149136,"data":"  ep 57 [250/542] loss 1.124\n"}
+,{"stream_name":"stdout","time":11763.389762586,"data":"  ep 57 [300/542] loss 1.220\n"}
+,{"stream_name":"stdout","time":11782.614045128,"data":"  ep 57 [350/542] loss 1.210\n"}
+,{"stream_name":"stdout","time":11799.230428911,"data":"  ep 57 [400/542] loss 1.151\n"}
+,{"stream_name":"stdout","time":11817.42998039,"data":"  ep 57 [450/542] loss 1.170\n"}
+,{"stream_name":"stdout","time":11835.240028676,"data":"  ep 57 [500/542] loss 1.157\n"}
+,{"stream_name":"stdout","time":11852.240470085,"data":"ep  57 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 1.173 | val loss 17.262 | val CER 0.0921 | WER-space 0.581 | acc 0.237 | 3.3 min\n"}
+,{"stream_name":"stdout","time":11872.098379717,"data":"  ep 58 [50/542] loss 1.062\n"}
+,{"stream_name":"stdout","time":11890.04664714,"data":"  ep 58 [100/542] loss 1.035\n"}
+,{"stream_name":"stdout","time":11907.733746229,"data":"  ep 58 [150/542] loss 0.990\n"}
+,{"stream_name":"stdout","time":11925.570439934,"data":"  ep 58 [200/542] loss 1.035\n"}
+,{"stream_name":"stdout","time":11945.546124839,"data":"  ep 58 [250/542] loss 1.054\n"}
+,{"stream_name":"stdout","time":11963.274624596,"data":"  ep 58 [300/542] loss 1.002\n"}
+,{"stream_name":"stdout","time":11979.252039913,"data":"  ep 58 [350/542] loss 0.955\n"}
+,{"stream_name":"stdout","time":11999.643852607,"data":"  ep 58 [400/542] loss 1.003\n"}
+,{"stream_name":"stdout","time":12016.700490491,"data":"  ep 58 [450/542] loss 0.966\n"}
+,{"stream_name":"stdout","time":12035.165478671,"data":"  ep 58 [500/542] loss 0.973\n"}
+,{"stream_name":"stdout","time":12053.039032188,"data":"ep  58 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 0.973 | val loss 17.551 | val CER 0.0951 | WER-space 0.613 | acc 0.232 | 3.3 min\n"}
+,{"stream_name":"stdout","time":12072.387320837,"data":"  ep 59 [50/541] loss 1.365\n"}
+,{"stream_name":"stdout","time":12090.667252334,"data":"  ep 59 [100/541] loss 1.042\n"}
+,{"stream_name":"stdout","time":12110.114973867,"data":"  ep 59 [150/541] loss 1.168\n"}
+,{"stream_name":"stdout","time":12127.139398368,"data":"  ep 59 [200/541] loss 1.106\n"}
+,{"stream_name":"stdout","time":12145.419209501,"data":"  ep 59 [250/541] loss 1.085\n"}
+,{"stream_name":"stdout","time":12161.679785335,"data":"  ep 59 [300/541] loss 1.125\n"}
+,{"stream_name":"stdout","time":12179.436627272,"data":"  ep 59 [350/541] loss 1.111\n"}
+,{"stream_name":"stdout","time":12197.907514521,"data":"  ep 59 [400/541] loss 1.088\n"}
+,{"stream_name":"stdout","time":12218.659646597,"data":"  ep 59 [450/541] loss 1.095\n"}
+,{"stream_name":"stdout","time":12236.993583677,"data":"  ep 59 [500/541] loss 1.156\n"}
+,{"stream_name":"stdout","time":12252.185764288,"data":"ep  59 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 1.117 | val loss 16.188 | val CER 0.0911 | WER-space 0.587 | acc 0.237 | 3.3 min *\n"}
+,{"stream_name":"stdout","time":12272.949952721,"data":"  ep 60 [50/541] loss 1.172\n"}
+,{"stream_name":"stdout","time":12290.809034052,"data":"  ep 60 [100/541] loss 0.938\n"}
+,{"stream_name":"stdout","time":12305.450483672,"data":"  ep 60 [150/541] loss 0.805\n"}
+,{"stream_name":"stdout","time":12326.608557532,"data":"  ep 60 [200/541] loss 0.931\n"}
+,{"stream_name":"stdout","time":12343.07512349,"data":"  ep 60 [250/541] loss 0.924\n"}
+,{"stream_name":"stdout","time":12362.335734462,"data":"  ep 60 [300/541] loss 0.929\n"}
+,{"stream_name":"stdout","time":12381.930331224,"data":"  ep 60 [350/541] loss 0.942\n"}
+,{"stream_name":"stdout","time":12399.142973428,"data":"  ep 60 [400/541] loss 0.915\n"}
+,{"stream_name":"stdout","time":12417.033526577,"data":"  ep 60 [450/541] loss 0.918\n"}
+,{"stream_name":"stdout","time":12435.855193509,"data":"  ep 60 [500/541] loss 0.929\n"}
+,{"stream_name":"stdout","time":12451.86094307,"data":"ep  60 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 0.906 | val loss 17.271 | val CER 0.0901 | WER-space 0.585 | acc 0.237 | 3.3 min *\n"}
+,{"stream_name":"stdout","time":12470.147864646,"data":"  ep 61 [50/542] loss 0.898\n"}
+,{"stream_name":"stdout","time":12489.291208939,"data":"  ep 61 [100/542] loss 0.929\n"}
+,{"stream_name":"stdout","time":12508.177906164,"data":"  ep 61 [150/542] loss 0.960\n"}
+,{"stream_name":"stdout","time":12529.494867733,"data":"  ep 61 [200/542] loss 1.127\n"}
+,{"stream_name":"stdout","time":12545.949508803,"data":"  ep 61 [250/542] loss 1.027\n"}
+,{"stream_name":"stdout","time":12565.06045801,"data":"  ep 61 [300/542] loss 1.012\n"}
+,{"stream_name":"stdout","time":12580.623363462,"data":"  ep 61 [350/542] loss 0.948\n"}
+,{"stream_name":"stdout","time":12601.147321293,"data":"  ep 61 [400/542] loss 0.965\n"}
+,{"stream_name":"stdout","time":12620.072041567,"data":"  ep 61 [450/542] loss 0.992\n"}
+,{"stream_name":"stdout","time":12637.250575775,"data":"  ep 61 [500/542] loss 0.972\n"}
+,{"stream_name":"stdout","time":12652.008362888,"data":"ep  61 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 0.946 | val loss 17.605 | val CER 0.0937 | WER-space 0.605 | acc 0.232 | 3.3 min\n"}
+,{"stream_name":"stdout","time":12671.06566223,"data":"  ep 62 [50/541] loss 1.135\n"}
+,{"stream_name":"stdout","time":12689.389051665,"data":"  ep 62 [100/541] loss 1.080\n"}
+,{"stream_name":"stdout","time":12708.359620269,"data":"  ep 62 [150/541] loss 1.067\n"}
+,{"stream_name":"stdout","time":12727.303365151,"data":"  ep 62 [200/541] loss 1.026\n"}
+,{"stream_name":"stdout","time":12744.253323252,"data":"  ep 62 [250/541] loss 0.991\n"}
+,{"stream_name":"stdout","time":12762.410122684,"data":"  ep 62 [300/541] loss 0.978\n"}
+,{"stream_name":"stdout","time":12780.739626093,"data":"  ep 62 [350/541] loss 0.943\n"}
+,{"stream_name":"stdout","time":12798.479477048,"data":"  ep 62 [400/541] loss 0.918\n"}
+,{"stream_name":"stdout","time":12815.659126508,"data":"  ep 62 [450/541] loss 0.893\n"}
+,{"stream_name":"stdout","time":12833.978269442,"data":"  ep 62 [500/541] loss 0.880\n"}
+,{"stream_name":"stdout","time":12850.807371754,"data":"ep  62 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 0.879 | val loss 17.487 | val CER 0.0901 | WER-space 0.603 | acc 0.247 | 3.3 min\n"}
+,{"stream_name":"stdout","time":12870.562455994,"data":"  ep 63 [50/541] loss 0.896\n"}
+,{"stream_name":"stdout","time":12889.962806363,"data":"  ep 63 [100/541] loss 1.045\n"}
+,{"stream_name":"stdout","time":12906.181817086,"data":"  ep 63 [150/541] loss 0.901\n"}
+,{"stream_name":"stdout","time":12925.119891147,"data":"  ep 63 [200/541] loss 0.915\n"}
+,{"stream_name":"stdout","time":12941.927479392,"data":"  ep 63 [250/541] loss 0.914\n"}
+,{"stream_name":"stdout","time":12958.536434824,"data":"  ep 63 [300/541] loss 0.912\n"}
+,{"stream_name":"stdout","time":12978.608051657,"data":"  ep 63 [350/541] loss 0.981\n"}
+,{"stream_name":"stdout","time":12996.839730302,"data":"  ep 63 [400/541] loss 0.994\n"}
+,{"stream_name":"stdout","time":13013.886823254,"data":"  ep 63 [450/541] loss 0.948\n"}
+,{"stream_name":"stdout","time":13032.322632373,"data":"  ep 63 [500/541] loss 0.914\n"}
+,{"stream_name":"stdout","time":13048.941789856,"data":"ep  63 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 0.933 | val loss 17.727 | val CER 0.0903 | WER-space 0.601 | acc 0.253 | 3.3 min\n"}
+,{"stream_name":"stdout","time":13069.547930988,"data":"  ep 64 [50/542] loss 0.665\n"}
+,{"stream_name":"stdout","time":13088.286009133,"data":"  ep 64 [100/542] loss 0.876\n"}
+,{"stream_name":"stdout","time":13106.649162057,"data":"  ep 64 [150/542] loss 0.865\n"}
+,{"stream_name":"stdout","time":13124.000928423,"data":"  ep 64 [200/542] loss 0.788\n"}
+,{"stream_name":"stdout","time":13143.520262679,"data":"  ep 64 [250/542] loss 0.820\n"}
+,{"stream_name":"stdout","time":13158.5321305,"data":"  ep 64 [300/542] loss 0.760\n"}
+,{"stream_name":"stdout","time":13174.765440025,"data":"  ep 64 [350/542] loss 0.695\n"}
+,{"stream_name":"stdout","time":13195.443322553,"data":"  ep 64 [400/542] loss 0.729\n"}
+,{"stream_name":"stdout","time":13213.905866586,"data":"  ep 64 [450/542] loss 0.750\n"}
+,{"stream_name":"stdout","time":13234.06839146,"data":"  ep 64 [500/542] loss 0.771\n"}
+,{"stream_name":"stdout","time":13249.548744068,"data":"ep  64 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 0.750 | val loss 17.150 | val CER 0.0907 | WER-space 0.575 | acc 0.258 | 3.3 min\n"}
+,{"stream_name":"stdout","time":13267.457063984,"data":"  ep 65 [50/541] loss 0.625\n"}
+,{"stream_name":"stdout","time":13286.509694181,"data":"  ep 65 [100/541] loss 0.744\n"}
+,{"stream_name":"stdout","time":13303.957614663,"data":"  ep 65 [150/541] loss 0.784\n"}
+,{"stream_name":"stdout","time":13323.326399877,"data":"  ep 65 [200/541] loss 0.801\n"}
+,{"stream_name":"stdout","time":13342.232356652,"data":"  ep 65 [250/541] loss 0.976\n"}
+,{"stream_name":"stdout","time":13358.515122753,"data":"  ep 65 [300/541] loss 0.939\n"}
+,{"stream_name":"stdout","time":13376.983307368,"data":"  ep 65 [350/541] loss 0.893\n"}
+,{"stream_name":"stdout","time":13395.366284474,"data":"  ep 65 [400/541] loss 0.877\n"}
+,{"stream_name":"stdout","time":13414.308211595,"data":"  ep 65 [450/541] loss 0.906\n"}
+,{"stream_name":"stdout","time":13433.413926726,"data":"  ep 65 [500/541] loss 0.894\n"}
+,{"stream_name":"stdout","time":13449.554092463,"data":"ep  65 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 0.898 | val loss 17.039 | val CER 0.0884 | WER-space 0.581 | acc 0.258 | 3.3 min *\n"}
+,{"stream_name":"stdout","time":13469.222984495,"data":"  ep 66 [50/541] loss 0.613\n"}
+,{"stream_name":"stdout","time":13486.995017944,"data":"  ep 66 [100/541] loss 0.749\n"}
+,{"stream_name":"stdout","time":13505.965566793,"data":"  ep 66 [150/541] loss 0.885\n"}
+,{"stream_name":"stdout","time":13526.23624276,"data":"  ep 66 [200/541] loss 0.936\n"}
+,{"stream_name":"stdout","time":13544.885199839,"data":"  ep 66 [250/541] loss 0.910\n"}
+,{"stream_name":"stdout","time":13561.71252211,"data":"  ep 66 [300/541] loss 0.855\n"}
+,{"stream_name":"stdout","time":13579.305438525,"data":"  ep 66 [350/541] loss 0.843\n"}
+,{"stream_name":"stdout","time":13597.761779323,"data":"  ep 66 [400/541] loss 0.848\n"}
+,{"stream_name":"stdout","time":13615.489167987,"data":"  ep 66 [450/541] loss 0.872\n"}
+,{"stream_name":"stdout","time":13631.665095166,"data":"  ep 66 [500/541] loss 0.881\n"}
+,{"stream_name":"stdout","time":13649.567084588,"data":"ep  66 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 0.909 | val loss 16.992 | val CER 0.0903 | WER-space 0.583 | acc 0.237 | 3.3 min\n"}
+,{"stream_name":"stdout","time":13671.754071636,"data":"  ep 67 [50/541] loss 0.958\n"}
+,{"stream_name":"stdout","time":13688.987545765,"data":"  ep 67 [100/541] loss 0.710\n"}
+,{"stream_name":"stdout","time":13705.013018709,"data":"  ep 67 [150/541] loss 0.602\n"}
+,{"stream_name":"stdout","time":13723.299367918,"data":"  ep 67 [200/541] loss 0.579\n"}
+,{"stream_name":"stdout","time":13740.032413407,"data":"  ep 67 [250/541] loss 0.578\n"}
+,{"stream_name":"stdout","time":13761.195932974,"data":"  ep 67 [300/541] loss 0.659\n"}
+,{"stream_name":"stdout","time":13778.319191625,"data":"  ep 67 [350/541] loss 0.673\n"}
+,{"stream_name":"stdout","time":13794.516480843,"data":"  ep 67 [400/541] loss 0.634\n"}
+,{"stream_name":"stdout","time":13813.784118372,"data":"  ep 67 [450/541] loss 0.652\n"}
+,{"stream_name":"stdout","time":13831.030796875,"data":"  ep 67 [500/541] loss 0.655\n"}
+,{"stream_name":"stdout","time":13849.230882523,"data":"ep  67 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 0.672 | val loss 17.062 | val CER 0.0878 | WER-space 0.589 | acc 0.222 | 3.3 min *\n"}
+,{"stream_name":"stdout","time":13865.737103857,"data":"  ep 68 [50/541] loss 0.602\n"}
+,{"stream_name":"stdout","time":13886.372308927,"data":"  ep 68 [100/541] loss 0.772\n"}
+,{"stream_name":"stdout","time":13904.581235794,"data":"  ep 68 [150/541] loss 0.777\n"}
+,{"stream_name":"stdout","time":13921.717462789,"data":"  ep 68 [200/541] loss 0.781\n"}
+,{"stream_name":"stdout","time":13941.83804497,"data":"  ep 68 [250/541] loss 0.899\n"}
+,{"stream_name":"stdout","time":13958.238870687,"data":"  ep 68 [300/541] loss 0.818\n"}
+,{"stream_name":"stdout","time":13978.358105487,"data":"  ep 68 [350/541] loss 0.820\n"}
+,{"stream_name":"stdout","time":13996.01627975,"data":"  ep 68 [400/541] loss 0.819\n"}
+,{"stream_name":"stdout","time":14012.84886347,"data":"  ep 68 [450/541] loss 0.772\n"}
+,{"stream_name":"stdout","time":14033.385088421,"data":"  ep 68 [500/541] loss 0.785\n"}
+,{"stream_name":"stdout","time":14050.885852385,"data":"ep  68 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 0.798 | val loss 17.642 | val CER 0.0901 | WER-space 0.585 | acc 0.237 | 3.4 min\n"}
+,{"stream_name":"stdout","time":14070.221308708,"data":"  ep 69 [50/542] loss 0.661\n"}
+,{"stream_name":"stdout","time":14088.949413651,"data":"  ep 69 [100/542] loss 0.649\n"}
+,{"stream_name":"stdout","time":14107.344058343,"data":"  ep 69 [150/542] loss 0.764\n"}
+,{"stream_name":"stdout","time":14124.958058902,"data":"  ep 69 [200/542] loss 0.702\n"}
+,{"stream_name":"stdout","time":14143.637794949,"data":"  ep 69 [250/542] loss 0.716\n"}
+,{"stream_name":"stdout","time":14163.377686568,"data":"  ep 69 [300/542] loss 0.751\n"}
+,{"stream_name":"stdout","time":14180.714586678,"data":"  ep 69 [350/542] loss 0.699\n"}
+,{"stream_name":"stdout","time":14199.485234748,"data":"  ep 69 [400/542] loss 0.697\n"}
+,{"stream_name":"stdout","time":14217.882989879,"data":"  ep 69 [450/542] loss 0.716\n"}
+,{"stream_name":"stdout","time":14236.79060488,"data":"  ep 69 [500/542] loss 0.709\n"}
+,{"stream_name":"stdout","time":14252.453826528,"data":"ep  69 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 0.744 | val loss 17.259 | val CER 0.0890 | WER-space 0.575 | acc 0.253 | 3.4 min\n"}
+,{"stream_name":"stdout","time":14271.183667561,"data":"  ep 70 [50/541] loss 0.958\n"}
+,{"stream_name":"stdout","time":14287.716176008,"data":"  ep 70 [100/541] loss 0.786\n"}
+,{"stream_name":"stdout","time":14307.419623227,"data":"  ep 70 [150/541] loss 0.772\n"}
+,{"stream_name":"stdout","time":14328.690337213,"data":"  ep 70 [200/541] loss 0.756\n"}
+,{"stream_name":"stdout","time":14345.745793474,"data":"  ep 70 [250/541] loss 0.735\n"}
+,{"stream_name":"stdout","time":14364.061229582,"data":"  ep 70 [300/541] loss 0.724\n"}
+,{"stream_name":"stdout","time":14381.967482433,"data":"  ep 70 [350/541] loss 0.698\n"}
+,{"stream_name":"stdout","time":14401.497141274,"data":"  ep 70 [400/541] loss 0.701\n"}
+,{"stream_name":"stdout","time":14418.319709694,"data":"  ep 70 [450/541] loss 0.730\n"}
+,{"stream_name":"stdout","time":14434.919441298,"data":"  ep 70 [500/541] loss 0.690\n"}
+,{"stream_name":"stdout","time":14450.29837214,"data":"ep  70 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 0.676 | val loss 17.193 | val CER 0.0881 | WER-space 0.573 | acc 0.237 | 3.3 min\n"}
+,{"stream_name":"stdout","time":14471.120082961,"data":"  ep 71 [50/542] loss 0.999\n"}
+,{"stream_name":"stdout","time":14487.762624026,"data":"  ep 71 [100/542] loss 0.669\n"}
+,{"stream_name":"stdout","time":14503.847775643,"data":"  ep 71 [150/542] loss 0.670\n"}
+,{"stream_name":"stdout","time":14522.782571307,"data":"  ep 71 [200/542] loss 0.770\n"}
+,{"stream_name":"stdout","time":14542.118449137,"data":"  ep 71 [250/542] loss 0.809\n"}
+,{"stream_name":"stdout","time":14560.699669205,"data":"  ep 71 [300/542] loss 0.774\n"}
+,{"stream_name":"stdout","time":14576.828872053,"data":"  ep 71 [350/542] loss 0.719\n"}
+,{"stream_name":"stdout","time":14595.029605886,"data":"  ep 71 [400/542] loss 0.742\n"}
+,{"stream_name":"stdout","time":14610.172968302,"data":"  ep 71 [450/542] loss 0.736\n"}
+,{"stream_name":"stdout","time":14630.944129729,"data":"  ep 71 [500/542] loss 0.762\n"}
+,{"stream_name":"stdout","time":14651.35728005,"data":"ep  71 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 0.765 | val loss 17.002 | val CER 0.0875 | WER-space 0.563 | acc 0.237 | 3.3 min *\n"}
+,{"stream_name":"stdout","time":14671.519324604,"data":"  ep 72 [50/541] loss 0.663\n"}
+,{"stream_name":"stdout","time":14688.942761123,"data":"  ep 72 [100/541] loss 0.502\n"}
+,{"stream_name":"stdout","time":14708.57526901,"data":"  ep 72 [150/541] loss 0.655\n"}
+,{"stream_name":"stdout","time":14726.708017794,"data":"  ep 72 [200/541] loss 0.610\n"}
+,{"stream_name":"stdout","time":14744.314908778,"data":"  ep 72 [250/541] loss 0.602\n"}
+,{"stream_name":"stdout","time":14761.605201397,"data":"  ep 72 [300/541] loss 0.574\n"}
+,{"stream_name":"stdout","time":14780.611581477,"data":"  ep 72 [350/541] loss 0.579\n"}
+,{"stream_name":"stdout","time":14798.194243415,"data":"  ep 72 [400/541] loss 0.585\n"}
+,{"stream_name":"stdout","time":14816.27919461,"data":"  ep 72 [450/541] loss 0.650\n"}
+,{"stream_name":"stdout","time":14834.528723157,"data":"  ep 72 [500/541] loss 0.636\n"}
+,{"stream_name":"stdout","time":14853.160802637,"data":"ep  72 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 0.654 | val loss 17.372 | val CER 0.0896 | WER-space 0.579 | acc 0.247 | 3.4 min\n"}
+,{"stream_name":"stdout","time":14872.629455017,"data":"  ep 73 [50/542] loss 0.547\n"}
+,{"stream_name":"stdout","time":14891.479832036,"data":"  ep 73 [100/542] loss 0.768\n"}
+,{"stream_name":"stdout","time":14908.330746883,"data":"  ep 73 [150/542] loss 0.656\n"}
+,{"stream_name":"stdout","time":14928.317264508,"data":"  ep 73 [200/542] loss 0.650\n"}
+,{"stream_name":"stdout","time":14947.295337718,"data":"  ep 73 [250/542] loss 0.651\n"}
+,{"stream_name":"stdout","time":14964.193834332,"data":"  ep 73 [300/542] loss 0.662\n"}
+,{"stream_name":"stdout","time":14983.076867291,"data":"  ep 73 [350/542] loss 0.638\n"}
+,{"stream_name":"stdout","time":15000.759703648,"data":"  ep 73 [400/542] loss 0.667\n"}
+,{"stream_name":"stdout","time":15019.935891053,"data":"  ep 73 [450/542] loss 0.686\n"}
+,{"stream_name":"stdout","time":15039.077516888,"data":"  ep 73 [500/542] loss 0.668\n"}
+,{"stream_name":"stdout","time":15055.115933772,"data":"ep  73 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 0.680 | val loss 17.573 | val CER 0.0901 | WER-space 0.591 | acc 0.237 | 3.4 min\n"}
+,{"stream_name":"stdout","time":15073.277096612,"data":"  ep 74 [50/541] loss 0.482\n"}
+,{"stream_name":"stdout","time":15092.257069481,"data":"  ep 74 [100/541] loss 0.507\n"}
+,{"stream_name":"stdout","time":15111.359960453,"data":"  ep 74 [150/541] loss 0.592\n"}
+,{"stream_name":"stdout","time":15129.619213282,"data":"  ep 74 [200/541] loss 0.593\n"}
+,{"stream_name":"stdout","time":15147.920433921,"data":"  ep 74 [250/541] loss 0.609\n"}
+,{"stream_name":"stdout","time":15166.702790915,"data":"  ep 74 [300/541] loss 0.596\n"}
+,{"stream_name":"stdout","time":15184.707778489,"data":"  ep 74 [350/541] loss 0.642\n"}
+,{"stream_name":"stdout","time":15200.963592232,"data":"  ep 74 [400/541] loss 0.622\n"}
+,{"stream_name":"stdout","time":15220.893652729,"data":"  ep 74 [450/541] loss 0.620\n"}
+,{"stream_name":"stdout","time":15238.386263295,"data":"  ep 74 [500/541] loss 0.640\n"}
+,{"stream_name":"stdout","time":15255.989817802,"data":"ep  74 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 0.652 | val loss 17.471 | val CER 0.0892 | WER-space 0.589 | acc 0.247 | 3.3 min\n"}
+,{"stream_name":"stdout","time":15272.379039571,"data":"  ep 75 [50/541] loss 1.039\n"}
+,{"stream_name":"stdout","time":15293.94587,"data":"  ep 75 [100/541] loss 0.956\n"}
+,{"stream_name":"stdout","time":15312.694288026,"data":"  ep 75 [150/541] loss 0.764\n"}
+,{"stream_name":"stdout","time":15330.871166991,"data":"  ep 75 [200/541] loss 0.713\n"}
+,{"stream_name":"stdout","time":15349.264633371,"data":"  ep 75 [250/541] loss 0.710\n"}
+,{"stream_name":"stdout","time":15368.685817682,"data":"  ep 75 [300/541] loss 0.714\n"}
+,{"stream_name":"stdout","time":15385.321668519,"data":"  ep 75 [350/541] loss 0.685\n"}
+,{"stream_name":"stdout","time":15404.360758669,"data":"  ep 75 [400/541] loss 0.736\n"}
+,{"stream_name":"stdout","time":15423.812297393,"data":"  ep 75 [450/541] loss 0.774\n"}
+,{"stream_name":"stdout","time":15441.484027209,"data":"  ep 75 [500/541] loss 0.747\n"}
+,{"stream_name":"stdout","time":15456.878898317,"data":"ep  75 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 0.725 | val loss 17.308 | val CER 0.0867 | WER-space 0.567 | acc 0.263 | 3.3 min *\n"}
+,{"stream_name":"stdout","time":15475.806128883,"data":"  ep 76 [50/541] loss 0.940\n"}
+,{"stream_name":"stdout","time":15492.99217664,"data":"  ep 76 [100/541] loss 0.809\n"}
+,{"stream_name":"stdout","time":15512.066443586,"data":"  ep 76 [150/541] loss 0.726\n"}
+,{"stream_name":"stdout","time":15529.795070716,"data":"  ep 76 [200/541] loss 0.641\n"}
+,{"stream_name":"stdout","time":15549.03322571,"data":"  ep 76 [250/541] loss 0.621\n"}
+,{"stream_name":"stdout","time":15566.531547945,"data":"  ep 76 [300/541] loss 0.677\n"}
+,{"stream_name":"stdout","time":15585.65378444,"data":"  ep 76 [350/541] loss 0.691\n"}
+,{"stream_name":"stdout","time":15603.80294783,"data":"  ep 76 [400/541] loss 0.707\n"}
+,{"stream_name":"stdout","time":15622.978312637,"data":"  ep 76 [450/541] loss 0.709\n"}
+,{"stream_name":"stdout","time":15639.285216503,"data":"  ep 76 [500/541] loss 0.678\n"}
+,{"stream_name":"stdout","time":15656.631249769,"data":"ep  76 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 0.682 | val loss 17.006 | val CER 0.0865 | WER-space 0.575 | acc 0.253 | 3.3 min *\n"}
+,{"stream_name":"stdout","time":15675.533637221,"data":"  ep 77 [50/541] loss 0.527\n"}
+,{"stream_name":"stdout","time":15693.664477207,"data":"  ep 77 [100/541] loss 0.580\n"}
+,{"stream_name":"stdout","time":15712.351983679,"data":"  ep 77 [150/541] loss 0.606\n"}
+,{"stream_name":"stdout","time":15731.283381912,"data":"  ep 77 [200/541] loss 0.662\n"}
+,{"stream_name":"stdout","time":15749.425826927,"data":"  ep 77 [250/541] loss 0.665\n"}
+,{"stream_name":"stdout","time":15767.821614143,"data":"  ep 77 [300/541] loss 0.705\n"}
+,{"stream_name":"stdout","time":15783.873053831,"data":"  ep 77 [350/541] loss 0.692\n"}
+,{"stream_name":"stdout","time":15803.970181537,"data":"  ep 77 [400/541] loss 0.695\n"}
+,{"stream_name":"stdout","time":15822.456654389,"data":"  ep 77 [450/541] loss 0.697\n"}
+,{"stream_name":"stdout","time":15840.859130637,"data":"  ep 77 [500/541] loss 0.685\n"}
+,{"stream_name":"stdout","time":15856.879977647,"data":"ep  77 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 0.660 | val loss 17.419 | val CER 0.0881 | WER-space 0.573 | acc 0.253 | 3.3 min\n"}
+,{"stream_name":"stdout","time":15875.879526452,"data":"  ep 78 [50/541] loss 0.779\n"}
+,{"stream_name":"stdout","time":15891.647001378,"data":"  ep 78 [100/541] loss 0.633\n"}
+,{"stream_name":"stdout","time":15910.594131729,"data":"  ep 78 [150/541] loss 0.764\n"}
+,{"stream_name":"stdout","time":15930.151732534,"data":"  ep 78 [200/541] loss 0.745\n"}
+,{"stream_name":"stdout","time":15948.39640749,"data":"  ep 78 [250/541] loss 0.682\n"}
+,{"stream_name":"stdout","time":15966.527200712,"data":"  ep 78 [300/541] loss 0.666\n"}
+,{"stream_name":"stdout","time":15983.479882163,"data":"  ep 78 [350/541] loss 0.651\n"}
+,{"stream_name":"stdout","time":16004.011449584,"data":"  ep 78 [400/541] loss 0.690\n"}
+,{"stream_name":"stdout","time":16023.224256923,"data":"  ep 78 [450/541] loss 0.713\n"}
+,{"stream_name":"stdout","time":16040.330759669,"data":"  ep 78 [500/541] loss 0.692\n"}
+,{"stream_name":"stdout","time":16057.887381097,"data":"ep  78 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 0.684 | val loss 17.374 | val CER 0.0871 | WER-space 0.579 | acc 0.247 | 3.3 min\n"}
+,{"stream_name":"stdout","time":16076.593627673,"data":"  ep 79 [50/541] loss 0.681\n"}
+,{"stream_name":"stdout","time":16092.037656073,"data":"  ep 79 [100/541] loss 0.674\n"}
+,{"stream_name":"stdout","time":16111.286438197,"data":"  ep 79 [150/541] loss 0.783\n"}
+,{"stream_name":"stdout","time":16131.888323092,"data":"  ep 79 [200/541] loss 0.876\n"}
+,{"stream_name":"stdout","time":16151.24458007,"data":"  ep 79 [250/541] loss 0.864\n"}
+,{"stream_name":"stdout","time":16170.164326083,"data":"  ep 79 [300/541] loss 0.826\n"}
+,{"stream_name":"stdout","time":16188.414545881,"data":"  ep 79 [350/541] loss 0.814\n"}
+,{"stream_name":"stdout","time":16205.283601864,"data":"  ep 79 [400/541] loss 0.799\n"}
+,{"stream_name":"stdout","time":16221.395726828,"data":"  ep 79 [450/541] loss 0.775\n"}
+,{"stream_name":"stdout","time":16240.27478698,"data":"  ep 79 [500/541] loss 0.778\n"}
+,{"stream_name":"stdout","time":16258.650715986,"data":"ep  79 | head+neck+enc_stage3+enc_stage2+enc_stem_stage1 | train 0.768 | val loss 17.457 | val CER 0.0873 | WER-space 0.583 | acc 0.247 | 3.3 min\n"}
+,{"stream_name":"stdout","time":16258.650750562,"data":"best val CER 0.0865 at epoch 76\n"}
+,{"stream_name":"stdout","time":16258.842846789,"data":"experiments available: ['svtrv2_pretrained_finetune']\n"}
+,{"stream_name":"stdout","time":16264.870102571,"data":"zero-shot examples (pretrained head decodes with its own Chinese/Latin dictionary):\n"}
+,{"stream_name":"stdout","time":16267.192311426,"data":"MEASURED on validation (lower CER/WER is better; seq_acc = exact line match):\n"}
+,{"stream_name":"stdout","time":16267.19523254,"data":"{'cer': 0.0865, 'mean_sample_cer': 0.0855, 'wer_space': 0.5754, 'seq_acc': 0.2526, 'S': 302, 'D': 164, 'I': 87, 'n_chars': 6392, 'n': 194, 'cluster_cer': 0.1406, 'cer_da_ta_merged': 0.0864, 'wer_word': 0.2824}\n"}
+,{"stream_name":"stdout","time":16267.195265926,"data":"errors: substitutions 302, deletions 164, insertions 87 over 6392 reference codepoints\n"}
+,{"stream_name":"stderr","time":16267.388067378,"data":"/tmp/ipykernel_23/812818.py:3: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.\n"}
+,{"stream_name":"stderr","time":16267.388143549,"data":"  display(vf.groupby('legibility').apply(lambda g: pd.Series(compute_metrics(g.text.tolist(), g.pred.tolist())[0])[['n', 'cer', 'wer_space', 'seq_acc']]))\n"}
+,{"stream_name":"stderr","time":16267.38815108,"data":"\n"}
+,{"stream_name":"stderr","time":16267.38815472,"data":"/tmp/ipykernel_23/812818.py:3: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.\n"}
+,{"stream_name":"stderr","time":16267.388159722,"data":"  display(vf.groupby('legibility').apply(lambda g: pd.Series(compute_metrics(g.text.tolist(), g.pred.tolist())[0])[['n', 'cer', 'wer_space', 'seq_acc']]))\n"}
+,{"stream_name":"stderr","time":16267.473112274,"data":"/tmp/ipykernel_23/812818.py:5: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.\n"}
+,{"stream_name":"stderr","time":16267.473148329,"data":"  display(vf.groupby('len_bin', observed=True).apply(lambda g: pd.Series(compute_metrics(g.text.tolist(), g.pred.tolist())[0])[['n', 'cer', 'seq_acc']]))\n"}
+,{"stream_name":"stderr","time":16267.473153391,"data":"\n"}
+,{"stream_name":"stderr","time":16267.473156994,"data":"/tmp/ipykernel_23/812818.py:5: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.\n"}
+,{"stream_name":"stderr","time":16267.473161707,"data":"  display(vf.groupby('len_bin', observed=True).apply(lambda g: pd.Series(compute_metrics(g.text.tolist(), g.pred.tolist())[0])[['n', 'cer', 'seq_acc']]))\n"}
+,{"stream_name":"stdout","time":16267.53280523,"data":"top-20 edit operations on validation (S = substitution, D = deletion, I = insertion):\n"}
+,{"stream_name":"stdout","time":16267.774764965,"data":"selected: svtrv2_pretrained_finetune (epoch 76, val CER 0.0865) -\u003e /kaggle/working/best_model/best.pth\n"}
+,{"stream_name":"stdout","time":16267.97515612,"data":"test chars not representable: {} (0/7193); in vocab but never trained: {}\n"}
+,{"stream_name":"stdout","time":16270.269040068,"data":"MEASURED on test:\n"}
+,{"stream_name":"stdout","time":16270.269094485,"data":"{'cer': 0.1055, 'mean_sample_cer': 0.1066, 'wer_space': 0.6917, 'seq_acc': 0.1751, 'S': 421, 'D': 215, 'I': 123, 'n_chars': 7193, 'n': 217, 'cluster_cer': 0.1754, 'cer_da_ta_merged': 0.105, 'wer_word': 0.3649}\n"}
+,{"stream_name":"stderr","time":16270.27024346,"data":"/tmp/ipykernel_23/2568389131.py:19: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.\n"}
+,{"stream_name":"stderr","time":16270.270276045,"data":"  display(tf.groupby(col).apply(lambda g: pd.Series(compute_metrics(g.text.tolist(), g.pred.tolist())[0])[['n', 'cer', 'wer_space', 'seq_acc']]).round(4))\n"}
+,{"stream_name":"stderr","time":16270.270296326,"data":"\n"}
+,{"stream_name":"stderr","time":16270.27030069,"data":"/tmp/ipykernel_23/2568389131.py:19: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.\n"}
+,{"stream_name":"stderr","time":16270.270305404,"data":"  display(tf.groupby(col).apply(lambda g: pd.Series(compute_metrics(g.text.tolist(), g.pred.tolist())[0])[['n', 'cer', 'wer_space', 'seq_acc']]).round(4))\n"}
+,{"stream_name":"stderr","time":16270.363242242,"data":"/tmp/ipykernel_23/2568389131.py:19: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.\n"}
+,{"stream_name":"stderr","time":16270.363279481,"data":"  display(tf.groupby(col).apply(lambda g: pd.Series(compute_metrics(g.text.tolist(), g.pred.tolist())[0])[['n', 'cer', 'wer_space', 'seq_acc']]).round(4))\n"}
+,{"stream_name":"stderr","time":16270.36328598,"data":"\n"}
+,{"stream_name":"stderr","time":16270.363289874,"data":"/tmp/ipykernel_23/2568389131.py:19: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.\n"}
+,{"stream_name":"stderr","time":16270.363296238,"data":"  display(tf.groupby(col).apply(lambda g: pd.Series(compute_metrics(g.text.tolist(), g.pred.tolist())[0])[['n', 'cer', 'wer_space', 'seq_acc']]).round(4))\n"}
+,{"stream_name":"stdout","time":16275.623159639,"data":"test CER batched (width-bucketed, padded) 0.1055 | batch size 1 (no padding) 0.1065 | identical predictions: 158/217\n"}
+,{"stream_name":"stdout","time":16283.850236579,"data":"MEASURED inference time per image (batch size 1): {'n': 200, 'device': 'cuda', 'model_ms_mean': np.float64(34.38), 'model_ms_p50': np.float64(20.72), 'end_to_end_ms_mean': np.float64(39.72), 'end_to_end_ms_p95': np.float64(61.98)}\n"}
+,{"stream_name":"stdout","time":16286.174169622,"data":"exported module vs notebook (both batch size 1, fp32): 40/40 identical predictions\n"}
+,{"stream_name":"stdout","time":16286.17420888,"data":"  conf 0.983 | pred ព្រះរាមសុខចត្តចុះចាញ់ ហើយព្រមចាកចេញពីនគរព្រោះតែមិន | gt ព្រះរាមសុខចិត្តចុះចាញ់ ហើយព្រមចាកចេញពីនគរព្រោះតែមិន\n"}
+,{"stream_name":"stdout","time":16286.17422133,"data":"  conf 0.970 | pred ពីនេះទៅទៀតព្រះរាមក៏ឆ្ថាប់បរាជ័យក្រម្វីរដរបស់ក្រុង | gt ពីនេះទៅទៀត ព្រះរាមក៏ធ្លាប់បរាជ័យក្រោមថ្វីដៃរបស់ក្រុង\n"}
+,{"stream_name":"stdout","time":16286.174224683,"data":"  conf 0.961 | pred ភាពុណ៍ផងរដែលនៅពេលដែលព្ះអង្គចាញ់បោកក្រុងកាពណ៍ | gt រាពណ៍ផងដែរ នៅពេលដែលព្រះអង្គចាញ់បោកក្រុងរាពណ៍\n"}
+,{"stream_name":"stderr","time":16286.895644335,"data":"/tmp/ipykernel_23/2923884786.py:15: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html\n"}
+,{"stream_name":"stderr","time":16286.89572413,"data":"  torch.onnx.export(wrapper, (torch.randn(1, 3, IMG_H, 320),), str(onnx_path), dynamo=False, **kw)\n"}
+,{"stream_name":"stderr","time":16286.895730977,"data":"\n"}
+,{"stream_name":"stderr","time":16286.895734106,"data":"/tmp/ipykernel_23/2923884786.py:15: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html\n"}
+,{"stream_name":"stderr","time":16286.89573778,"data":"  torch.onnx.export(wrapper, (torch.randn(1, 3, IMG_H, 320),), str(onnx_path), dynamo=False, **kw)\n"}
+,{"stream_name":"stdout","time":16288.44241748,"data":"ONNX written: /kaggle/working/export/khmer_svtrv2.onnx (74.0 MiB)\n"}
+,{"stream_name":"stdout","time":16288.442450561,"data":"onnxruntime not installed: ONNX numerical check skipped (pip install onnxruntime to run it)\n"}
+,{"stream_name":"stdout","time":16288.442455227,"data":"\n"}
+,{"stream_name":"stdout","time":16288.442458388,"data":"export contents: ['__pycache__', 'architecture.yaml', 'history.csv', 'khmer_svtrv2.onnx', 'khmer_svtrv2_infer.py', 'metrics.json', 'model_state_dict.pt', 'preprocess.json', 'train_config.json', 'vocab.json']\n"}
+,{"stream_name":"stdout","time":16288.70166548,"data":"MEASURED RESULTS (this run)\n"}
+,{"stream_name":"stdout","time":16288.70171202,"data":"RQ1 transfer   : 271/280 tensors (99.7% of parameters) initialized from the pretrained checkpoint. Val CER with encoder frozen (end of head+neck phase): 0.4283; frozen-encoder ablation: n/a; from-scratch ablation: n/a vs fine-tuned 0.0865 (n/a = ablation not run).\n"}
+,{"stream_name":"stdout","time":16288.701717782,"data":"RQ2 head       : zero-shot original head val CER 0.9955 (no Khmer classes) -\u003e new Khmer head, fine-tuned val CER 0.0865; without shared-row transfer: n/a.\n"}
+,{"stream_name":"stdout","time":16288.701722819,"data":"RQ3 fine-tuning: val CER 0.4283 (encoder frozen) -\u003e 0.0865 (best, epoch 76); cluster CER 0.1406, WER-space 0.5754, WER-word 0.2824, exact-line acc 0.2526.\n"}
+,{"stream_name":"stdout","time":16288.701727021,"data":"RQ4 unseen writers (test, evaluated once): CER 0.1055, cluster CER 0.1754, (batch size 1: 0.1065), WER-space 0.6917, WER-word 0.3649, exact-line acc 0.1751; CER if subscript DA/TA are merged: 0.1050; 34.4 ms/img model-only, 39.7 ms/img end-to-end on cuda.\n"}
+,{"stream_name":"stdout","time":16288.701731569,"data":"RQ5 limits     : pretrained vocabulary had 0 Khmer characters; 8 vocabulary letters never appear in training; 0 test characters cannot be represented at all.\n"}
+,{"stream_name":"stderr","time":16294.29904168,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":16294.299089221,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":16294.440733479,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":16294.440761845,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":16295.185903787,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":16295.452138872,"data":"[NbConvertApp] Writing 3430668 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":16297.934039345,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":16299.051534975,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":16299.051571375,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":16299.051956241,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":16299.052269262,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":16299.052574948,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":16299.052811807,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":16299.05303249,"data":"[NbConvertApp] Writing 3074874 bytes to __results__.html\n"}
+]
