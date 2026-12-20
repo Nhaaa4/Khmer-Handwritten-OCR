@@ -1,0 +1,155 @@
+{
+ "created": "2026-12-20 08:14:25",
+ "doctr_version": "1.2.0",
+ "torch_version": "2.11.0+cu130",
+ "architecture": "doctr.models.crnn_vgg16_bn",
+ "device": "cuda",
+ "gpu": "Tesla T4",
+ "training": {
+  "epochs": 60,
+  "patience": 10,
+  "batch_sizes": [
+   32,
+   16,
+   8
+  ],
+  "lr_scratch": 0.001,
+  "lr_ft_body": 0.0003,
+  "lr_ft_head": 0.001,
+  "weight_decay": 0.0001,
+  "warmup_pct": 0.1,
+  "grad_clip": 5.0,
+  "optimizer": "AdamW",
+  "scheduler": "OneCycleLR (cosine anneal, 10% warm-up)",
+  "selection_metric": "val CER (greedy CTC)",
+  "seed": 42
+ },
+ "preprocessing": {
+  "img_h": 32,
+  "min_w": 32,
+  "max_w": 736,
+  "width_multiple": 4,
+  "input": "grayscale replicated to 3 channels (RGB model)",
+  "autocontrast_cutoff_percent": 1,
+  "pad": "white, right side",
+  "resize": "keep aspect ratio to height 32, clip width to [min_w, max_w]",
+  "mean": [
+   0.694,
+   0.695,
+   0.693
+  ],
+  "std": [
+   0.299,
+   0.296,
+   0.301
+  ],
+  "text_normalisation": "NFC + remove U+200B/200C/200D/FEFF + collapse whitespace"
+ },
+ "augmentation": {
+  "train_only": true,
+  "rotation_deg": 2,
+  "shear": 0.12,
+  "h_scale": [
+   0.9,
+   1.1
+  ],
+  "v_pad_px": 4,
+  "brightness": [
+   0.8,
+   1.2
+  ],
+  "contrast": [
+   0.8,
+   1.2
+  ],
+  "blur_px_max": 0.8,
+  "noise_sigma_max": 6
+ },
+ "doctr_max_length_override": 166,
+ "dataset": {
+  "root": "/kaggle/input/datasets/seilamanh/mel-ocr-data-preprocess/data/data",
+  "sources_used": [
+   "laysopanha",
+   "main_train",
+   "soyvitou",
+   "thareah"
+  ],
+  "train": 12614,
+  "val": 194,
+  "test": 217,
+  "train_by_source": {
+   "soyvitou": 4202,
+   "laysopanha": 3915,
+   "thareah": 2891,
+   "main_train": 1606
+  },
+  "near_dup_bits": 12,
+  "verified": {
+   "main_train": "100.0% rows resolve to images, 100.0% non-empty",
+   "main_val": "100.0% rows resolve to images, 100.0% non-empty",
+   "main_test": "100.0% rows resolve to images, 100.0% non-empty",
+   "laysopanha": "100.0% rows resolve to images, 100.0% non-empty",
+   "soyvitou": "100.0% rows resolve to images, 100.0% non-empty",
+   "thareah": "100.0% rows resolve to images, 100.0% non-empty",
+   "gold_extra": "100.0% rows resolve to images, 100.0% non-empty"
+  },
+  "granularity": {
+   "main_train": "text lines (multi-word)",
+   "main_val": "text lines (multi-word)",
+   "main_test": "text lines (multi-word)",
+   "laysopanha": "short text (words / short lines)",
+   "soyvitou": "text lines (multi-word)",
+   "thareah": "text lines (multi-word)",
+   "gold_extra": "text lines (multi-word)"
+  }
+ },
+ "experiments": {
+  "scratch": {
+   "status": "completed",
+   "best_epoch": 57,
+   "best_val_cer": 0.1595744680851064,
+   "best_val_loss": 0.608329328833167,
+   "batch_size": 32,
+   "train_seconds": 3343.789517402649,
+   "epochs_run": 60,
+   "peak_gpu_gib": 2.719334125518799,
+   "tmp_ckpt": "/kaggle/working/doctr_khmer/_tmp/scratch_best.pth",
+   "checkpoint": "/kaggle/working/doctr_khmer/checkpoints/doctr_scratch_best.pth"
+  },
+  "pretrained_finetuned": {
+   "status": "completed",
+   "best_epoch": 59,
+   "best_val_cer": 0.35278473091364204,
+   "best_val_loss": 1.2767019333298673,
+   "batch_size": 32,
+   "train_seconds": 3341.985140800476,
+   "epochs_run": 60,
+   "peak_gpu_gib": 2.7180066108703613,
+   "tmp_ckpt": "/kaggle/working/doctr_khmer/_tmp/pretrained_finetuned_best.pth",
+   "checkpoint": "/kaggle/working/doctr_khmer/checkpoints/doctr_pretrained_finetuned_best.pth"
+  }
+ },
+ "pretrained_adaptation": {
+  "url": "https://doctr-static.mindee.com/models?id=v0.12.0/crnn_vgg16_bn-0417f351.pt&src=0",
+  "pretrained_vocab_size": 126,
+  "reusable": 107,
+  "total": 109,
+  "reusable_fraction": 0.9968674114414228,
+  "shape_mismatch": [
+   [
+    "linear.weight",
+    "(127, 256)",
+    "(193, 256)"
+   ],
+   [
+    "linear.bias",
+    "(127,)",
+    "(193,)"
+   ]
+  ],
+  "unexpected": [],
+  "missing": []
+ },
+ "pretrained_error": null,
+ "seed": 42
+}

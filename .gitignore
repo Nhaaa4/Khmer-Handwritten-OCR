@@ -27,3 +27,9 @@ paper/*
 !paper/README.md
 paper.zip
 models/trocr/weights/
+
+# Hugging Face download bookkeeping inside weights folders
+models/*/weights/.cache/
+
+# raw training export, unpacked into models/doctr
+doctr_khmer.zip

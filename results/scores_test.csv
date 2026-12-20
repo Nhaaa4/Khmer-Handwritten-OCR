@@ -1,2 +1,3 @@
 model,n,cer,wer,cer_khmer,cer_latin,cer_mixed
 trocr,217,0.113722,0.649326,0.114278,,0.057143
+doctr,217,0.199639,0.838150,0.199916,,0.171429

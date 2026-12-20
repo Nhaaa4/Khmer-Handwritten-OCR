@@ -1,0 +1,3 @@
+Model,Initialization,Training data,CER,WER (space),WER (khmercut),Exact accuracy,"Inference time (ms/img, bs=1)"
+DocTR CRNN-VGG16-BN,From scratch,"Verified Khmer data (laysopanha, main_train, soyvitou, thareah; n=12614)",0.1996,0.8382,0.5710,0.1060,9.1
+DocTR CRNN-VGG16-BN,Pretrained + fine-tuned,"Verified Khmer data (laysopanha, main_train, soyvitou, thareah; n=12614)",0.4053,0.9557,0.8980,0.0369,6.3

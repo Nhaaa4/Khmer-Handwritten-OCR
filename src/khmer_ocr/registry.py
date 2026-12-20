@@ -14,6 +14,7 @@ REGISTRY: Dict[str, str] = {
     'trocr': 'models.trocr.recognizer:TrOCRRecognizer',
     'crnn': 'models.crnn_ctc.recognizer:CRNNRecognizer',
     'svtrv2': 'models.svtrv2.recognizer:SVTRv2Recognizer',
+    'doctr': 'models.doctr.recognizer:DocTRRecognizer',
 }
 
 _instances: Dict[str, Recognizer] = {}
