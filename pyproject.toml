@@ -1,0 +1,18 @@
+[project]
+name = "khmer-handwritten-ocr"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "huggingface-hub>=2.8.0",
+    "numpy>=2.5.5",
+    "opencv-python-headless>=5.1.0.95",
+    "pillow>=13.0.0",
+    "python-doctr[torch]>=1.2.0",
+    "python-docx>=1.2.0",
+    "pyyaml>=6.0.5",
+    "regex>=2026.12.19",
+    "safetensors>=0.8.0",
+    "streamlit>=1.40",
+    "torch>=2.16.0",
+    "transformers>=5.27.1",
+]
