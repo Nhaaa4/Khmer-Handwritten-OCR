@@ -20,13 +20,12 @@ data/*
 # third-party code cloned by each model's setup steps
 models/svtrv2/OpenOCR/
 models/netra_baseline/Netra-OCR-V2/
-models/trocr/weights/training_args.bin
 
 # paper and its zip are kept local
 paper/*
 !paper/README.md
 paper.zip
-models/trocr/weights/
+models/*/weights/
 
 # Hugging Face download bookkeeping inside weights folders
 models/*/weights/.cache/

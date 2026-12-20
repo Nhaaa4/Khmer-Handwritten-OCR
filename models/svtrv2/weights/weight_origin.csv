@@ -1,6 +1,0 @@
-group,tensors,from_checkpoint,params_M,initialization
-enc_stem_stage1,72,72,1.78,pretrained
-enc_stage2,72,72,5.508,pretrained
-enc_stage3,72,72,10.647,pretrained
-neck,41,41,1.345,pretrained
-head,2,0,0.052,NEW (shared-class rows copied)

@@ -4,3 +4,4 @@ streamlit>=1.40
 python-docx
 pillow
 numpy
+huggingface_hub   # downloads model weights that are not in models/<name>/weights/

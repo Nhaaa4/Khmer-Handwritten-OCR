@@ -1,34 +1,73 @@
-# SVTRv2 (CTC), fine-tuned
+---
+license: apache-2.0
+datasets:
+- Thareah/khmer-handwriting
+- SoyVitou/khmer-handwritten-dataset-4.2k
+language:
+- km
+pipeline_tag: image-to-text
+base_model: Topdu/OpenOCR
+metrics:
+- cer
+tags:
+- ocr
+- khmer
+- handwriting
+- svtrv2
+- ctc
+---
 
-Registry key `svtrv2`. **Pretrained, then fine-tuned**: it starts from the pretrained OpenOCR SVTRv2 checkpoint and is fine-tuned on the class dataset (`selected: svtrv2_pretrained_finetune`, best epoch 76). CTC decoding, 201-symbol Khmer vocabulary (index 0 = blank), grayscale input of height 48, about 19.3 M parameters.
+# SVTRv2 (CTC) fine-tuned on Khmer handwriting
 
-## Results (our dataset, one line at a time)
-| split | CER | WER (space-split) | exact lines | source |
-|---|---|---|---|---|
-| val  | 8.79% | 57.54% | n/a | `python -m khmer_ocr.evaluate --model svtrv2 --split val` → `results/scores_val.csv` |
-| test | 10.65% | 68.79% | 18.9% | recorded by the training notebook, `weights/metrics.json` (`test_batch_size_1`) |
+The OpenOCR SVTRv2 recognizer, started from its pretrained checkpoint and fine-tuned on handwritten Khmer lines from the CADT Computer Vision course. CTC decoding, 201-symbol Khmer vocabulary (index 0 = blank), grayscale input of height 48, about 19.3 M parameters. It reads **one text line at a time**.
 
-The notebook also logged batched scoring (val CER 8.65%, test CER 10.55%). Batching pads lines to a common width, so batch-1 numbers (used by `evaluate` and the demo) are the reference. Zero-shot (pretrained, no fine-tuning) val CER was 99.5%.
+## Results
+CER, lower is better, one line per image (batch size 1).
 
-## Setup
-```bash
-pip install -r requirements.txt -r models/svtrv2/requirements.txt
-git clone https://github.com/Topdu/OpenOCR models/svtrv2/OpenOCR
-git -C models/svtrv2/OpenOCR checkout 7573a6a7527deae9012a7e0721ecc6f0fb5c3a61   # commit used for training
+| split | CER | WER (space-split) | exact lines |
+|---|---:|---:|---:|
+| val  | 8.79% | 57.54% | n/a |
+| test | 10.65% | 68.79% | 18.9% |
+
+Batched scoring gave val CER 8.65% and test CER 10.55%. Padding changes the numbers slightly, so batch-1 is the reference. Zero-shot (no fine-tuning) val CER was 99.5%.
+
+## Usage
+```python
+from huggingface_hub import snapshot_download
+weights = snapshot_download("nhaZzz/khmer-svtrv2")   # then: export SVTRV2_DIR=<weights>
 ```
-Weights go in `models/svtrv2/weights/` (not committed): `model_state_dict.pt` plus the small `vocab.json`, `preprocess.json`, `architecture.yaml`, `train_config.json`, `metrics.json`, `weight_origin.csv`.
-**HF weights link: _add here_.** Override locations with `SVTRV2_DIR` and `OPENOCR_DIR`.
-
-## Use
+Inference code is in the project repo: [https://github.com/Nhaaa4/Khmer-Handwritten-OCR](https://github.com/Nhaaa4/Khmer-Handwritten-OCR) (`models/svtrv2/predict.py`). It needs the OpenOCR code:
 ```bash
-python -m khmer_ocr.evaluate --model svtrv2 --split val     # scores the whole split
-python models/svtrv2/predict.py my_line.png                 # one image or folder; one LINE per image
+git clone https://github.com/Topdu/OpenOCR
+git -C OpenOCR checkout 7573a6a7527deae9012a7e0721ecc6f0fb5c3a61
 ```
 
-## Train
-`notebooks/svtrv2_train_kaggle.ipynb` (Kaggle GPU). Hyperparameters are in `weights/train_config.json`.
-`training_run/` holds the logs, plots, ONNX export and best checkpoint of that run (not committed).
-Note: both svtrv2 notebooks still contain their original Kaggle paths; edit the paths in their first cells before re-running.
+## Training
+Layer-wise fine-tuning from the pretrained checkpoint, best epoch 76 of up to 80, with progressive unfreezing. All settings are in `train_config.json`. `weight_origin.csv` shows which layers came from the checkpoint and which are new (the head).
+
+## Training data
+Class dataset: 1,606 train, 194 val and 217 test lines. Three public handwriting sets were added to **training only**. The training notebook checked them for copies of, and near-duplicates of, class val and test images (none found).
+
+| Dataset | Source | Licence | Labelled rows |
+|---|---|---|---:|
+| Thareah Khmer handwriting | [`Thareah/khmer-handwriting`](https://huggingface.co/datasets/Thareah/khmer-handwriting) | MIT | 2,891 |
+| SoyVitou Khmer handwritten 4.2k | [`SoyVitou/khmer-handwritten-dataset-4.2k`](https://huggingface.co/datasets/SoyVitou/khmer-handwritten-dataset-4.2k) | MIT | 4,202 |
+| LaySopanha Khmer handwritten | [`LaySopanha/Khmer-Handwritten-Dataset`](https://github.com/LaySopanha/Khmer-Handwritten-Dataset) | CC BY 4.0 | 3,915 |
+
+Row counts are before the notebook's text cleaning, so the number of lines actually trained on is slightly lower. Thanks to the authors of these datasets.
 
 ## Files
-`recognizer.py` implements `Recognizer` (used by evaluate and the app) · `predict.py` + `khmer_svtrv2_infer.py` standalone command line.
+`model_state_dict.pt` weights · `architecture.yaml` model definition · `preprocess.json` · `vocab.json` · `train_config.json` · `metrics.json` · `weight_origin.csv`.
+
+## Limitations
+- Single text lines only.
+- Small training set of student handwriting. Expect higher error on other writers.
+
+## License and attribution
+Released under the **Apache License 2.0**, the same licence as OpenOCR.
+- Architecture and starting checkpoint: SVTRv2 from [OpenOCR](https://github.com/Topdu/OpenOCR) (Apache-2.0). Reference: Du et al., "SVTRv2: CTC Beats Encoder-Decoder Models in Scene Text Recognition".
+- **Changes:** fine-tuned by us on Khmer handwritten lines, with a new 201-symbol Khmer head.
+- The OpenOCR code is not included. Provided "as is", without warranty.
+
+## Acknowledgements
+Thanks to the [OpenOCR](https://github.com/Topdu/OpenOCR) team for SVTRv2 and its pretrained checkpoint, to the authors of the Thareah, SoyVitou and LaySopanha datasets, and to the CADT Computer Vision course and the students who wrote and labelled our class dataset. The Khmer OCR baselines [Kiri-OCR](https://huggingface.co/mrrtmob/kiri-ocr) by mrrtmob and [Netra-OCR](https://huggingface.co/Darayut/khmer-text-recognition) by Darayut shaped our comparisons.

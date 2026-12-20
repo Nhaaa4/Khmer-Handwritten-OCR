@@ -1,6 +1,22 @@
+---
+license: mit
+language:
+- km
+library_name: doctr
+pipeline_tag: image-to-text
+metrics:
+- cer
+tags:
+- ocr
+- doctr
+- crnn
+- khmer
+- handwriting
+---
+
 # docTR CRNN-VGG16-BN (from scratch)
 
-Registry key `doctr`. **Status: ready** (weights are local only, see below).
+Khmer handwritten text-line recognition from the CADT Computer Vision course. The model reads **one text line at a time**. Code: the project's GitHub repository, model folder `models/doctr`, registry key `doctr`.
 
 ## Approach
 `doctr.models.crnn_vgg16_bn`: VGG16-BN feature extractor, BiLSTM, CTC loss, greedy CTC decoding. The line is turned to grayscale, auto-contrasted (1% cutoff), resized to height 32 with the aspect ratio kept (width clipped to 32..736), copied to 3 channels and normalised. Text is normalised to NFC, zero-width characters removed, spaces collapsed.
@@ -20,7 +36,7 @@ Registry key `doctr`. **Status: ready** (weights are local only, see below).
 Predictions: `results/predictions/doctr_val.csv`, `doctr_test.csv`. Note: these two CSVs come from the notebook's own run (`training_results/predictions.csv`), not from `python -m khmer_ocr.evaluate`, because the class data was not on this machine.
 
 ## Weights
-Not committed (`*.pth` is ignored). `weights/doctr_scratch_best.pth` (63 MB) holds the model state, vocabulary, `max_length` and preprocessing. Put it in `models/doctr/weights/` or set `DOCTR_DIR`. Upload to Hugging Face and add the link here (TODO).
+`doctr_scratch_best.pth` (63 MB) holds the model state, vocabulary, `max_length` and preprocessing. `preprocess.json` and `vocab.json` are copies of the settings stored in the checkpoint. The project's `khmer_ocr.hub` downloads them automatically into `models/doctr/weights/` (or `DOCTR_DIR`).
 
 ## Run
 ```
