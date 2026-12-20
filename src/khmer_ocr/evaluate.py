@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Dict, List
 
 from .data import REPO_ROOT, load_split
+from .hub import fetch_weights
 from .metrics import corpus_scores
 from .registry import get_recognizer, keys
 
@@ -62,6 +63,7 @@ def main(argv=None) -> int:
         print('The test split is used once, for the final report. Re-run with --confirm-test if this is it.', file=sys.stderr)
         return 2
 
+    fetch_weights([args.model], log=lambda m: print(m, file=sys.stderr))     # only downloads what is missing
     rec = get_recognizer(args.model)
     status = rec.status()
     if not status.ready:

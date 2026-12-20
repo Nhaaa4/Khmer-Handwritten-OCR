@@ -17,6 +17,7 @@ for p in (ROOT / 'src', ROOT):          # lets the app run even before `pip inst
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
+from khmer_ocr.hub import fetch_weights  # noqa: E402
 from khmer_ocr.registry import all_recognizers  # noqa: E402
 from utils import InvalidImage, load_upload, to_docx  # noqa: E402
 
@@ -27,6 +28,7 @@ st.markdown(f'<style>{(HERE / "static" / "style.css").read_text()}</style>', uns
 @st.cache_resource(show_spinner='Loading models…')
 def get_models():
     """Load every model that can run once per server, so timings exclude weight loading."""
+    fetch_weights()        # downloads any weights missing locally from Hugging Face (nothing is overwritten)
     models = all_recognizers()
     for m in models:
         if m.status().ready:

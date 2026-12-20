@@ -95,17 +95,16 @@ def test_corpus_scores_weights_by_length_and_splits_by_script():
 
 # ---------------------------------------------------------------- registry.py / base.py
 def test_registry_has_the_team_models_and_each_resolves():
-    assert {'netra', 'kiri', 'trocr', 'crnn'} <= set(keys())
+    assert {'netra', 'kiri', 'trocr', 'crnn', 'svtrv2', 'doctr'} <= set(keys())
     for k in keys():
         rec = get_recognizer(k)
         assert rec.name == k and rec.status().state in {'ready', 'unavailable', 'not_implemented'}
 
 
-def test_stub_models_say_so_and_refuse_to_run():
-    for k in ('trocr',):
-        assert get_recognizer(k).status().state == 'not_implemented'
-        with pytest.raises(NotImplementedError):
-            get_recognizer(k).predict(Image.new('RGB', (4, 4)))
+def test_model_without_weights_reports_unavailable(monkeypatch, tmp_path):
+    monkeypatch.setenv('TROCR_DIR', str(tmp_path))                 # an empty folder: no weights
+    status = get_recognizer('trocr').status()
+    assert status.state == 'unavailable' and status.missing
 
 
 def test_unknown_model_is_a_clear_error():
@@ -164,9 +163,10 @@ def test_test_split_needs_explicit_confirmation(capsys):
     assert 'confirm-test' in capsys.readouterr().err
 
 
-def test_evaluate_refuses_models_that_cannot_run(capsys):
+def test_evaluate_refuses_models_that_cannot_run(capsys, monkeypatch, tmp_path):
+    monkeypatch.setenv('TROCR_DIR', str(tmp_path))
     assert evaluate_main(['--model', 'trocr', '--split', 'val']) == 2
-    assert 'Not implemented' in capsys.readouterr().err
+    assert 'cannot run' in capsys.readouterr().err
 
 
 @pytest.mark.skipif(not (SVTR_OK and HAS_DATA), reason='svtrv2 weights or dataset not present')
@@ -182,3 +182,36 @@ def test_evaluate_end_to_end_writes_the_result_files(tmp_path):
 def test_limit_writes_nothing(tmp_path):
     assert evaluate_main(['--model', 'svtrv2', '--split', 'val', '--limit', '3', '--results-dir', str(tmp_path)]) == 0
     assert list(tmp_path.iterdir()) == []
+
+
+# ---------------------------------------------------------------- hub.py
+def test_fetch_weights_downloads_only_missing_files(tmp_path, monkeypatch):
+    import huggingface_hub
+    from khmer_ocr import hub
+    monkeypatch.delenv('KHMER_OCR_NO_DOWNLOAD', raising=False)
+    monkeypatch.setenv('KIRI_DIR', str(tmp_path))
+    (tmp_path / 'vocab.json').write_text('local')                 # already there: must be kept
+    got = []
+    monkeypatch.setattr(huggingface_hub, 'hf_hub_download',
+                        lambda repo, f, local_dir: got.append((repo, f)) or (Path(local_dir) / f).write_text('x'))
+    assert hub.fetch_weights(['kiri'], log=lambda m: None) == {'kiri': 'downloaded'}
+    assert sorted(f for _, f in got) == ['model.safetensors', 'model_meta.json']
+    assert (tmp_path / 'vocab.json').read_text() == 'local'
+    assert hub.fetch_weights(['kiri'], log=lambda m: None) == {'kiri': 'ok'}      # nothing left to fetch
+
+
+def test_fetch_weights_reports_errors_instead_of_raising(tmp_path, monkeypatch):
+    import huggingface_hub
+    from khmer_ocr import hub
+    monkeypatch.delenv('KHMER_OCR_NO_DOWNLOAD', raising=False)
+    monkeypatch.setenv('CRNN_DIR', str(tmp_path))
+    def boom(*a, **k):
+        raise OSError('offline')
+    monkeypatch.setattr(huggingface_hub, 'hf_hub_download', boom)
+    assert 'offline' in hub.fetch_weights(['crnn'], log=lambda m: None)['crnn']
+
+
+def test_fetch_weights_can_be_disabled(monkeypatch):
+    from khmer_ocr import hub
+    monkeypatch.setenv('KHMER_OCR_NO_DOWNLOAD', '1')
+    assert 'disabled' in hub.fetch_weights(['kiri'])['kiri']
