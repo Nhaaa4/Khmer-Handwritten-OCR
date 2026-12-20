@@ -1,20 +1,20 @@
 {
- "created": "2026-12-20 08:14:25",
+ "created": "2026-12-20 14:08:14",
  "doctr_version": "1.2.0",
  "torch_version": "2.11.0+cu130",
  "architecture": "doctr.models.crnn_vgg16_bn",
  "device": "cuda",
  "gpu": "Tesla T4",
  "training": {
-  "epochs": 60,
-  "patience": 10,
+  "epochs": 80,
+  "patience": 12,
   "batch_sizes": [
    32,
    16,
    8
   ],
   "lr_scratch": 0.001,
-  "lr_ft_body": 0.0003,
+  "lr_ft_body": 0.001,
   "lr_ft_head": 0.001,
   "weight_decay": 0.0001,
   "warmup_pct": 0.1,
@@ -25,14 +25,14 @@
   "seed": 42
  },
  "preprocessing": {
-  "img_h": 32,
+  "img_h": 64,
   "min_w": 32,
-  "max_w": 736,
+  "max_w": 1280,
   "width_multiple": 4,
   "input": "grayscale replicated to 3 channels (RGB model)",
   "autocontrast_cutoff_percent": 1,
   "pad": "white, right side",
-  "resize": "keep aspect ratio to height 32, clip width to [min_w, max_w]",
+  "resize": "keep aspect ratio to height img_h, clip width to [min_w, max_w]",
   "mean": [
    0.694,
    0.695,
@@ -67,7 +67,7 @@
  },
  "doctr_max_length_override": 166,
  "dataset": {
-  "root": "/kaggle/input/datasets/seilamanh/mel-ocr-data-preprocess/data/data",
+  "root": "/kaggle/input/datasets/sovanpanhachheang/khmer-handwritten-datasets/khmer_hw_ocr_v1.0_gold",
   "sources_used": [
    "laysopanha",
    "main_train",
@@ -90,8 +90,7 @@
    "main_test": "100.0% rows resolve to images, 100.0% non-empty",
    "laysopanha": "100.0% rows resolve to images, 100.0% non-empty",
    "soyvitou": "100.0% rows resolve to images, 100.0% non-empty",
-   "thareah": "100.0% rows resolve to images, 100.0% non-empty",
-   "gold_extra": "100.0% rows resolve to images, 100.0% non-empty"
+   "thareah": "100.0% rows resolve to images, 100.0% non-empty"
   },
   "granularity": {
    "main_train": "text lines (multi-word)",
@@ -99,32 +98,31 @@
    "main_test": "text lines (multi-word)",
    "laysopanha": "short text (words / short lines)",
    "soyvitou": "text lines (multi-word)",
-   "thareah": "text lines (multi-word)",
-   "gold_extra": "text lines (multi-word)"
+   "thareah": "text lines (multi-word)"
   }
  },
  "experiments": {
   "scratch": {
    "status": "completed",
-   "best_epoch": 57,
-   "best_val_cer": 0.1595744680851064,
-   "best_val_loss": 0.608329328833167,
+   "best_epoch": 54,
+   "best_val_cer": 0.09903003754693367,
+   "best_val_loss": 0.49256479187110036,
    "batch_size": 32,
-   "train_seconds": 3343.789517402649,
-   "epochs_run": 60,
-   "peak_gpu_gib": 2.719334125518799,
+   "train_seconds": 13688.578378677368,
+   "epochs_run": 66,
+   "peak_gpu_gib": 8.281177997589111,
    "tmp_ckpt": "/kaggle/working/doctr_khmer/_tmp/scratch_best.pth",
    "checkpoint": "/kaggle/working/doctr_khmer/checkpoints/doctr_scratch_best.pth"
   },
   "pretrained_finetuned": {
    "status": "completed",
-   "best_epoch": 59,
-   "best_val_cer": 0.35278473091364204,
-   "best_val_loss": 1.2767019333298673,
+   "best_epoch": 49,
+   "best_val_cer": 0.13172715894868586,
+   "best_val_loss": 0.5859585121734855,
    "batch_size": 32,
-   "train_seconds": 3341.985140800476,
-   "epochs_run": 60,
-   "peak_gpu_gib": 2.7180066108703613,
+   "train_seconds": 12607.308074951172,
+   "epochs_run": 61,
+   "peak_gpu_gib": 8.281055927276611,
    "tmp_ckpt": "/kaggle/working/doctr_khmer/_tmp/pretrained_finetuned_best.pth",
    "checkpoint": "/kaggle/working/doctr_khmer/checkpoints/doctr_pretrained_finetuned_best.pth"
   }
@@ -132,10 +130,20 @@
  "pretrained_adaptation": {
   "url": "https://doctr-static.mindee.com/models?id=v0.12.0/crnn_vgg16_bn-0417f351.pt&src=0",
   "pretrained_vocab_size": 126,
-  "reusable": 107,
+  "reusable": 105,
   "total": 109,
-  "reusable_fraction": 0.9968674114414228,
+  "reusable_fraction": 0.932866707853048,
   "shape_mismatch": [
+   [
+    "decoder.weight_ih_l0",
+    "(512, 512)",
+    "(512, 1024)"
+   ],
+   [
+    "decoder.weight_ih_l0_reverse",
+    "(512, 512)",
+    "(512, 1024)"
+   ],
    [
     "linear.weight",
     "(127, 256)",
@@ -151,5 +159,91 @@
   "missing": []
  },
  "pretrained_error": null,
- "seed": 42
+ "seed": 42,
+ "beam_lm": {
+  "params": {
+   "beam": 10,
+   "topk": 6,
+   "prune": -6.0
+  },
+  "grid": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.5
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    0.3,
+    0.0
+   ],
+   [
+    0.3,
+    0.5
+   ],
+   [
+    0.3,
+    1.0
+   ],
+   [
+    0.3,
+    2.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.5
+   ],
+   [
+    0.6,
+    1.0
+   ],
+   [
+    0.6,
+    2.0
+   ],
+   [
+    1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.5
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  "best": {
+   "scratch": {
+    "alpha": 0.6,
+    "beta": 2.0,
+    "val_cer": 0.07259073842302878
+   },
+   "pretrained_finetuned": {
+    "alpha": 0.6,
+    "beta": 2.0,
+    "val_cer": 0.09136420525657071
+   }
+  },
+  "lm": "char 5-gram, train labels only (rebuilt from results/dataset_manifest.csv)"
+ }
 }

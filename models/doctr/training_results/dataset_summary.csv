@@ -3,6 +3,5 @@ Main train,1606,"yes: table:metadata.csv[file_name->text] (100.0% rows resolve t
 Main val,194,"yes: table:metadata.csv[file_name->text] (100.0% rows resolve to images, 100.0% non-empty)",text lines (multi-word),Yes
 Main test,217,"yes: table:metadata.csv[file_name->text] (100.0% rows resolve to images, 100.0% non-empty)",text lines (multi-word),Yes
 Laysopanha,4189,"yes: table:labels.csv[file_name->text] (100.0% rows resolve to images, 100.0% non-empty)",short text (words / short lines),Yes
-Soyvitou,4202,"yes: table:metadata.csv[file_name->text] (100.0% rows resolve to images, 100.0% non-empty)",text lines (multi-word),Yes
-Thareah,2891,"yes: table:metadata.csv[file_name->text] (100.0% rows resolve to images, 100.0% non-empty)",text lines (multi-word),Yes
-Gold data (extra),1606,"yes: table:metadata.csv[file_name->text] (100.0% rows resolve to images, 100.0% non-empty)",text lines (multi-word),Yes
+Soyvitou,4202,"yes: table:metadata.csv[filename->text] (100.0% rows resolve to images, 100.0% non-empty)",text lines (multi-word),Yes
+Thareah,2891,"yes: table:metadata.csv[filename->text] (100.0% rows resolve to images, 100.0% non-empty)",text lines (multi-word),Yes

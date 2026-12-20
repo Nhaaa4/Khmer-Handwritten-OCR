@@ -1,3 +1,5 @@
-Model,Initialization,Training data,CER,WER (space),WER (khmercut),Exact accuracy,"Inference time (ms/img, bs=1)"
-DocTR CRNN-VGG16-BN,From scratch,"Verified Khmer data (laysopanha, main_train, soyvitou, thareah; n=12614)",0.1996,0.8382,0.5710,0.1060,9.1
-DocTR CRNN-VGG16-BN,Pretrained + fine-tuned,"Verified Khmer data (laysopanha, main_train, soyvitou, thareah; n=12614)",0.4053,0.9557,0.8980,0.0369,6.3
+Model,Initialization,Decoding,Training data,CER,WER (space),WER (khmercut),Exact accuracy,Inference time (ms/img)
+DocTR CRNN-VGG16-BN,From scratch,greedy,"Verified Khmer data (laysopanha, main_train, soyvitou, thareah; n=12614)",0.1189,0.7360,0.4166,0.2028,17.6
+DocTR CRNN-VGG16-BN,From scratch,"beam+LM (a=0.6, b=2.0)","Verified Khmer data (laysopanha, main_train, soyvitou, thareah; n=12614)",0.0827,0.6358,0.2564,0.3134,34.2
+DocTR CRNN-VGG16-BN,Pretrained + fine-tuned,greedy,"Verified Khmer data (laysopanha, main_train, soyvitou, thareah; n=12614)",0.1593,0.8247,0.5350,0.1106,16.4
+DocTR CRNN-VGG16-BN,Pretrained + fine-tuned,"beam+LM (a=0.6, b=2.0)","Verified Khmer data (laysopanha, main_train, soyvitou, thareah; n=12614)",0.1057,0.6840,0.3120,0.2212,35.9

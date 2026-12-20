@@ -29,3 +29,5 @@ models/*/weights/.cache/
 
 # raw training export, unpacked into models/doctr
 doctr_khmer.zip
+paper.zip
+models/doctr/training_results/dataset_manifest.csv

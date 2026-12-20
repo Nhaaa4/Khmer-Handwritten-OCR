@@ -19,7 +19,7 @@ CER = character error rate, WER = word error rate (split on spaces). Validation 
 | SVTRv2 | pretrained OpenOCR checkpoint, **fine-tuned** | [`models/svtrv2`](models/svtrv2) | 8.79% | 57.54% | 10.65%† | [HF](https://huggingface.co/nhaZzz/khmer-svtrv2) |
 | Kiri-OCR | pretrained `mrrtmob/kiri-ocr`, **fine-tuned** | [`models/kiri`](models/kiri) | 10.08% | 57.34% | 13.30% | [HF](https://huggingface.co/nhaZzz/kiriocr-handwriting) |
 | TrOCR | ViT + Transformer decoder, **fine-tuned** from `kcsheang/khmerclipper-trocr-khmer` | [`models/trocr`](models/trocr) | 10.48% | 64.48% | 11.37% | [HF](https://huggingface.co/nhaZzz/khmer-trocr) |
-| docTR CRNN-VGG16 | **trained from scratch** on class train + 3 public Khmer sets | [`models/doctr`](models/doctr) | 15.96% | 75.40% | 19.96% | [HF](https://huggingface.co/nhaZzz/khmer-doctr) |
+| docTR CRNN-VGG16 | **trained from scratch** on class train + 3 public Khmer sets | [`models/doctr`](models/doctr) | 10.00% | 63.69% | 11.79% | [HF](https://huggingface.co/nhaZzz/khmer-doctr) |
 | Netra-OCR | **zero-shot baseline**, used as published (trained on printed Khmer) | [`models/netra_baseline`](models/netra_baseline) | 86.14% | 206.35% | 88.28%† | [HF](https://huggingface.co/Darayut/khmer-text-recognition) (third party) |
 
 The validation split has no Latin or mixed lines, so the per-script Latin and mixed CER only fill in on the test split. Each model folder has its own README (the same text as its Hugging Face model card) with the architecture, training data, settings and limits.
@@ -40,16 +40,52 @@ paper/ slides/   report and presentation
 
 ## Setup
 
+You need **Python 3.13 or newer** (tested on 3.14), `git`, an internet connection for the first run, and about 3 GB of free disk space (the TrOCR weights alone are 1.2 GB). No GPU is needed: every model runs on a laptop CPU (a GPU or Apple MPS is used automatically when it exists).
+
+**1. Get the code**
+
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt                       # everything: evaluation, demo and all models
-pip install --no-deps kiri-ocr==0.2.15                # only for the Kiri model; --no-deps keeps your torch
-export PYTHONPATH=src                                 # lets `python -m khmer_ocr...` find the shared code
+git clone https://github.com/Nhaaa4/Khmer-Handwritten-OCR.git
+cd Khmer-Handwritten-OCR
 ```
 
-**Dataset.** Put the data in `data/` (`train/ val/ test/`, each with a `metadata.csv` and the line images), or point `KHMER_OCR_DATA=/path/to/folder` at the folder that contains them. The layout and columns are in [`docs/datasets.md`](docs/datasets.md).
+**2. Install the packages** (choose one)
 
-**Weights.** They are not stored in git. The first time you run the demo or `evaluate`, any missing weights are downloaded from Hugging Face into `models/<name>/weights/` (existing files are never overwritten). Set `KHMER_OCR_NO_DOWNLOAD=1` to switch that off, or `<NAME>_DIR=/path` (`KIRI_DIR`, `CRNN_DIR`, `SVTRV2_DIR`, `TROCR_DIR`, `DOCTR_DIR`, `NETRA_DIR`) to use weights from another folder.
+```bash
+# with uv (recommended: it reads pyproject.toml / uv.lock, so everyone gets the same versions)
+uv sync
+uv pip install --no-deps kiri-ocr==0.2.15      # only for the Kiri model; --no-deps keeps your torch
+
+# or with pip
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+pip install --no-deps kiri-ocr==0.2.15
+```
+
+**3. SVTRv2 only: clone the OpenOCR code** (third-party, not stored in this repository)
+
+```bash
+git clone https://github.com/Topdu/OpenOCR models/svtrv2/OpenOCR
+git -C models/svtrv2/OpenOCR checkout 7573a6a7527deae9012a7e0721ecc6f0fb5c3a61
+```
+
+**4. Weights: nothing to do.** They are not stored in git. The first time you start the demo or run `evaluate`, any missing weights are downloaded from Hugging Face into `models/<name>/weights/` (existing files are never overwritten; the download is about 1.6 GB in total). Set `KHMER_OCR_NO_DOWNLOAD=1` to switch that off, or `<NAME>_DIR=/path` (`KIRI_DIR`, `CRNN_DIR`, `SVTRV2_DIR`, `TROCR_DIR`, `DOCTR_DIR`, `NETRA_DIR`) to use weights from another folder.
+
+**5. Dataset (only needed for `evaluate`, not for the demo).** The class dataset is private and not committed. Put it in `data/` (`train/ val/ test/`, each with a `metadata.csv` and the line images), or point `KHMER_OCR_DATA=/path/to/folder` at the folder that contains them. The layout and columns are in [`docs/datasets.md`](docs/datasets.md).
+
+Commands below are written for an activated environment. With uv, put `uv run` in front (for example `uv run streamlit run app/streamlit_app.py`). The scoring commands need the shared code on the path: `export PYTHONPATH=src` (Windows PowerShell: `$env:PYTHONPATH="src"`). The demo sets the path itself.
+
+**Something not working?**
+
+| symptom | fix |
+|---|---|
+| a model is listed as "unavailable" in the demo | the message names the missing file or package; install it as above, or check your connection so the weights can download |
+| SVTRv2 says `OpenOCR/openrec` is missing | do step 3 |
+| Kiri says a package is missing | run the `kiri-ocr` line of step 2 |
+| `ModuleNotFoundError: khmer_ocr` | `export PYTHONPATH=src` (run from the repository root) |
+| download is blocked or you are offline | download each model folder from the Hugging Face links in the table above, put the files in `models/<name>/weights/`, and set `KHMER_OCR_NO_DOWNLOAD=1` |
+| `evaluate` says the data folder is missing | step 5; the demo does not need the dataset |
+| docTR scores 15.96% val / 19.96% test | you have the first docTR run (32 px). The table above is for the 64 px run (`doctr_scratch_best.pth`, 63 MB, [`models/doctr`](models/doctr)); use that file in `models/doctr/weights/` |
 
 ## Evaluate a model
 
@@ -77,7 +113,7 @@ Training runs on Kaggle (free T4 GPU) from the notebooks below, not locally. Eve
 | docTR CRNN-VGG16 | [`doctr_khmer_from_scratch_kaggle.ipynb`](notebooks/doctr_khmer_from_scratch_kaggle.ipynb) | scratch | class train + 3 public sets (12.6k lines) | `doctr_scratch_best.pth`, metrics, predictions |
 | Netra-OCR | none | published checkpoint | none (zero-shot) | – |
 
-`doctr_khmer_train_kaggle.ipynb` and `doctr_khmer_train_v2_kaggle.ipynb` are earlier docTR attempts, kept for the record.
+`doctr_khmer_train_kaggle.ipynb` and `doctr_khmer_train_v2_kaggle.ipynb` are earlier docTR attempts, kept for the record. `doctr_khmer_from_scratch_kaggle.ipynb` is the first from-scratch run (32 px input). The weights and `training_results/` in `models/doctr` come from the later 64 px run, whose notebook is not in the repository yet.
 
 To reproduce a model:
 1. Create a Kaggle notebook from the file above, turn on a GPU, and add the class dataset (and the public sets named in the model's README) as inputs.
@@ -85,12 +121,12 @@ To reproduce a model:
 3. Download the exported weights, put them in `models/<name>/weights/` (or set `<NAME>_DIR`), then run `evaluate` as above to get the numbers in this README with the shared scoring code.
 4. Upload the weights to Hugging Face and add them to `HUB` in `src/khmer_ocr/hub.py`.
 
-Training data cleaning (de-duplication against the val/test images, dropped or unannotated lines) is described per model; for docTR see `models/doctr/training_results/dropped_samples.csv` and `needs_annotation.csv`.
+Training data cleaning (de-duplication against the val/test images, dropped or unannotated lines) is described per model; for docTR no sample was dropped, and `models/doctr/training_results/needs_annotation.csv` lists the 274 Laysopanha images without a label.
 
 ## Demo
 
 ```bash
-streamlit run app/streamlit_app.py
+streamlit run app/streamlit_app.py        # then open http://localhost:8501
 ```
 
 Upload an image of one handwritten line (or click a sample) and press **Extract text**. Every model that can run reads it and shows its text and time; the others are listed with the reason they cannot run. The first start downloads any missing weights from Hugging Face (several hundred MB in total), so it takes a while.
