@@ -1,7 +1,21 @@
-# Shared dependencies: evaluation + demo only. Each model adds its own in models/<name>/requirements.txt
--e .
+# All dependencies: evaluation, demo and every model. Install with:  pip install -r requirements.txt
+# Run the code from the repo root with PYTHONPATH=src (see README).
+#
+# kiri-ocr is NOT listed: it must be installed without its own dependencies so it never replaces torch:
+#     pip install --no-deps kiri-ocr==0.2.15
+
+# shared: evaluation + demo
 streamlit>=1.40
 python-docx
 pillow
 numpy
-huggingface_hub   # downloads model weights that are not in models/<name>/weights/
+huggingface_hub     # downloads model weights that are not in models/<name>/weights/
+
+# models
+torch               # all models
+transformers        # trocr
+python-doctr[torch] # doctr
+opencv-python-headless  # kiri, svtrv2
+safetensors         # kiri, netra
+regex               # kiri
+pyyaml              # svtrv2

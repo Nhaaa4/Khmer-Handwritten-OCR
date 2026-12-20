@@ -1,6 +1,6 @@
 """Kiri-OCR fine-tuned on the class dataset (transformer encoder + CTC head + autoregressive decoder, beam search).
 
-Fine-tuned from `mrrtmob/kiri-ocr`. Uses the `kiri-ocr` package (version pinned in requirements.txt) for the
+Fine-tuned from `mrrtmob/kiri-ocr`. Uses the `kiri-ocr` package (version pinned in requirements.txt, installed with --no-deps) for the
 architecture and decoding. Preprocessing is copied from notebooks/kiri_04_evaluate.ipynb.
 Weights: models/kiri/weights/{model.safetensors, model_meta.json, vocab.json}   (KIRI_DIR to override)
 """
@@ -34,7 +34,7 @@ class KiriRecognizer(Recognizer):
             try:
                 __import__(pkg)
             except ImportError:
-                return Status('unavailable', f'Python package missing: {pkg}. Run: pip install -r models/kiri/requirements.txt', [pkg])
+                return Status('unavailable', f'Python package missing: {pkg}. Run: pip install -r requirements.txt', [pkg])
         return Status('ready')
 
     def load(self) -> None:

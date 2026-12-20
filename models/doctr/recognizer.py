@@ -41,7 +41,7 @@ class DocTRRecognizer(Recognizer):
             try:
                 __import__(pkg)
             except ImportError:
-                return Status('unavailable', f'Python package missing: {pkg}. Run: pip install -r models/doctr/requirements.txt', [pkg])
+                return Status('unavailable', f'Python package missing: {pkg}. Run: pip install -r requirements.txt', [pkg])
         return Status('ready')
 
     def load(self) -> None:

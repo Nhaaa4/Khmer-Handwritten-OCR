@@ -7,9 +7,8 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 
-# private class dataset: never commit (only data/README.md)
-data/*
-!data/README.md
+# private class dataset: never commit
+data/
 
 # model weights (share through Hugging Face / releases, link them in each model's README)
 *.safetensors
@@ -23,8 +22,6 @@ models/netra_baseline/Netra-OCR-V2/
 
 # paper and its zip are kept local
 paper/*
-!paper/README.md
-paper.zip
 models/*/weights/
 
 # Hugging Face download bookkeeping inside weights folders

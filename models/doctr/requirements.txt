@@ -1,5 +1,0 @@
-# extra dependencies for models/doctr
-python-doctr[torch]
-torch
-pillow
-numpy

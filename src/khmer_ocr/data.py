@@ -1,6 +1,6 @@
 """Dataset access: load splits, clean labels, and load extra datasets.
 
-Expected layout (see data/README.md):  <root>/<split>/metadata.csv  +  <root>/<split>/<images>
+Expected layout (see docs/datasets.md):  <root>/<split>/metadata.csv  +  <root>/<split>/<images>
 `root` defaults to ./data and can be changed with the KHMER_OCR_DATA environment variable.
 """
 import csv
@@ -59,7 +59,7 @@ def load_folder(folder: Path) -> List[Sample]:
     meta = folder / 'metadata.csv'
     if not meta.is_file():
         raise FileNotFoundError(
-            f'{meta} not found. Expected <split>/metadata.csv + images. See data/README.md '
+            f'{meta} not found. Expected <split>/metadata.csv + images. See docs/datasets.md '
             f'(the data folder is not committed; set KHMER_OCR_DATA to its location).')
     samples = []
     with open(meta, encoding='utf-8', newline='') as fh:

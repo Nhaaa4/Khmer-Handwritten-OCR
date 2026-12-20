@@ -12,7 +12,7 @@ My re-run of the validation set gives the same CER as the recorded 86.14%. WER a
 
 ## Setup
 ```bash
-pip install -r models/netra_baseline/requirements.txt
+pip install -r requirements.txt
 python - <<'PY'
 from huggingface_hub import hf_hub_download
 for f in ("model.safetensors", "vocab.json"):

@@ -1,4 +1,0 @@
-# extra dependencies for models/crnn_ctc
-torch
-numpy
-pillow

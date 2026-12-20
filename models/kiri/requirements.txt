@@ -1,8 +1,0 @@
-# extra dependencies for models/kiri (versions as used in the training notebooks)
-torch
-opencv-python-headless
-safetensors
-huggingface_hub
-regex
-# the notebooks install it with --no-deps, so torch is never replaced:  pip install --no-deps kiri-ocr==0.2.15
-kiri-ocr==0.2.15

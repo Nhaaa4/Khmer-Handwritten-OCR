@@ -1,5 +1,4 @@
 {
-  "SMOKE": false,
   "SEED": 42,
   "EPOCHS": 60,
   "BATCH_SIZE": 32,
