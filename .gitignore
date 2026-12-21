@@ -20,8 +20,6 @@ data/
 models/svtrv2/OpenOCR/
 models/netra_baseline/Netra-OCR-V2/
 
-# paper and its zip are kept local
-paper/*
 models/*/weights/
 
 # Hugging Face download bookkeeping inside weights folders
