@@ -1,6 +1,6 @@
 # Advancing Khmer Handwritten Text Recognition through Deep Learning and Transfer Learning
 
-Six ways of reading Khmer handwriting, compared on the same data with the same metrics. The input is one cropped text line (Khmer, Latin or mixed); the output is its transcription. Course project, CADT Computer Vision (2026).
+Six ways of reading Khmer handwriting, compared on the same data with the same metrics. The input is one cropped text line (Khmer, Latin or mixed); the output is its transcription. Course project, CADT Computer Vision (2026). See the [full report](paper/Advancing_Khmer_Handwritten_Text_Recognition_through_Deep_Learning-and-Transfer-Learning.pdf) and [presentation slides](slides/DSG1_Team2-Slides.pdf).
 
 | | |
 |---|---|
@@ -35,7 +35,7 @@ app/             Streamlit demo (+ samples/, static/)
 results/         scores_val.csv, scores_test.csv, predictions/<model>_<split>.csv
 data/            the private class dataset (not committed)
 docs/            datasets.md (all datasets, counts, cleaning), project description
-paper/ slides/   report and presentation
+[paper/](paper/Advancing_Khmer_Handwritten_Text_Recognition_through_Deep_Learning-and-Transfer-Learning.pdf) [slides/](slides/DSG1_Team2-Slides.pdf)   report and presentation
 ```
 
 ## Setup
