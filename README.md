@@ -221,7 +221,7 @@ Upload a cropped handwritten text-line image (or choose a sample) and select **E
 
 <div align="center">
 
-<img src="assets/demo.png.png" alt="Khmer Handwritten Text Recognition — Deep Learning and Transfer Learning" width="100%"/>
+<img src="assets/demo.png" alt="Khmer Handwritten Text Recognition — Deep Learning and Transfer Learning" width="100%"/>
 
 </div>
 
