@@ -181,6 +181,7 @@ Evaluation reports CER, WER, and CER per script, and writes:
 
 Use `--limit 20` for a quick smoke test; it writes no result files. Models with missing weights or packages report the missing requirements rather than returning fabricated scores.
 
+
 ## Train a Model
 
 Training is performed in Kaggle notebooks using a GPU (free T4 was used). Each notebook installs dependencies, loads the class dataset and any additional data, trains, selects the best epoch using **validation only**, then exports weights and a `training_results` folder. The test split is not used for training or model selection.
@@ -218,6 +219,12 @@ Then open [http://localhost:8501](http://localhost:8501).
 
 Upload a cropped handwritten text-line image (or choose a sample) and select **Extract text**. Each available model returns its transcription and processing time; unavailable models show the reason. The first run downloads missing weights, so initial startup may take a while.
 
+<div align="center">
+
+<img src="assets/demo.png.png" alt="Khmer Handwritten Text Recognition — Deep Learning and Transfer Learning" width="100%"/>
+
+</div>
+
 ## Troubleshooting
 
 | Issue | Suggested fix |
@@ -233,10 +240,20 @@ Upload a cropped handwritten text-line image (or choose a sample) and select **E
 ## Acknowledgements
 
 Thanks to the authors and contributors of Kiri-OCR, Netra-OCR, OpenOCR (SVTRv2), TrOCR, docTR, and KhmerClipper; the public Thareah, SoyVitou, and LaySopanha handwriting datasets; and the CADT Computer Vision course and students who created and labelled the class dataset.
-
 ## References
 
 ### Research Papers and Model Documentation
+### Research Papers
+
+- [Graves et al. (2006) — Connectionist Temporal Classification (CTC)](paper/references/papers/%5B1%5D%20graves2006ctc.pdf)
+- [Shi et al. (2017) — CRNN for Scene Text Recognition](paper/references/papers/%5B2%5D%20shi2017crnn.pdf)
+- [Li et al. (2021) — TrOCR](paper/references/papers/%5B4%5D%20li2021trocr.pdf)
+- [Du et al. (2024) — SVTRv2](paper/references/papers/%5B5%5D%20du2024svtrv2.pdf)
+- [Vaswani et al. (2017) — Attention Is All You Need](paper/references/papers/%5B9%5D%20vaswani2017attention.pdf)
+- [Dosovitskiy et al. (2021) — An Image is Worth 16×16 Words: Transformers for Image Recognition at Scale](paper/references/papers/%5B10%5D%20dosovitskiy2021vit.pdf)
+- [Baek et al. (2019) — What Is Wrong With Scene Text Recognition Model Comparisons?](paper/references/papers/%5B11%5D%20baek2019wrong.pdf)
+- [Hannun (2014) — Deep Speech: Scaling Up End-to-End Speech Recognition](paper/references/papers/%5B12%5D%20hannun2014deepspeech.pdf)
+- [Yosinski et al. (2014) — How Transferable Are Features in Deep Neural Networks?](paper/references/papers/%5B13%5D%20yosinski2014transfer.pdf)
 
 - [docTR](paper/references/resources/%5B3%5D%20doctr.md) — Document Text Recognition framework and OCR architecture.
 - [OpenOCR](paper/references/resources/%5B6%5D%20openocr.md) — Open-source OCR framework and SVTRv2 implementation.
@@ -247,6 +264,7 @@ Thanks to the authors and contributors of Kiri-OCR, Netra-OCR, OpenOCR (SVTRv2),
 - [LaySopanha Dataset](paper/references/resources/%5B16%5D%20laysopanha.md) — Khmer handwritten text dataset reference.
 - [KhmerClipper](paper/references/resources/%5B17%5D%20khmerclipper.md) — Khmer OCR and TrOCR pretrained model reference.
 - [docTR Model Documentation](paper/references/resources/doctr_README.md) — Training configuration, model details, and implementation notes.
+- [Khmercut](paper/references/resources/%5B18%5D%20khmercut.md) — Khmer word segmentation toolkit.
 
 ### External Resources
 
